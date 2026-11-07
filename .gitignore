@@ -361,3 +361,10 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# CarHub: local SQLite database (created and seeded automatically on first run)
+*.db
+*.db-shm
+*.db-wal
+
+# CarHub: images uploaded through the admin panel at runtime
+wwwroot/uploads/
