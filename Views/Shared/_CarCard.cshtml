@@ -1,0 +1,37 @@
+@model Car
+
+<div class="car-card h-100">
+    <a asp-area="" asp-controller="Cars" asp-action="Details" asp-route-id="@Model.Id" class="car-card-img">
+        <img src="@Model.DisplayImage" alt="@Model.Title" loading="lazy" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
+        <div class="car-card-tags">
+            @if (Model.IsForSale) { <span class="tag tag-sale">For Sale</span> }
+            @if (Model.IsForRent) { <span class="tag tag-rent">For Rent</span> }        </div>
+    </a>
+    <div class="car-card-body">
+        <div class="d-flex justify-content-between align-items-start mb-1">
+            <h5 class="car-card-title">
+                <a asp-area="" asp-controller="Cars" asp-action="Details" asp-route-id="@Model.Id">@Model.Make @Model.Model</a>
+            </h5>
+            <span class="year-chip">@Model.Year</span>
+        </div>
+        <ul class="car-specs">
+            <li><i class="bi bi-speedometer2"></i>@Model.Mileage.ToString("N0") km</li>
+            <li><i class="bi @Model.FuelType.FuelIcon()"></i>@Model.FuelType</li>
+            <li><i class="bi bi-gear"></i>@Model.Transmission</li>
+            <li><i class="bi bi-people"></i>@Model.Seats seats</li>
+        </ul>
+        <div class="car-card-footer">
+            <div class="car-prices">
+                @if (Model.IsForSale && Model.Price.HasValue)
+                {
+                    <div class="price">@Model.Price.Money()</div>
+                }
+                @if (Model.IsForRent && Model.DailyRate.HasValue)
+                {
+                    <div class="@(Model.IsForSale ? "rate-sub" : "price")">@Model.DailyRate.Money()<small>/day</small></div>
+                }
+            </div>
+            <a asp-area="" asp-controller="Cars" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-dark btn-sm rounded-pill px-3">Details <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>

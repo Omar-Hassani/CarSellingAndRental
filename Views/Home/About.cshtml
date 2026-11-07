@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<section class="page-header">
+    <div class="container position-relative">
+        <h1>About CarHub</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">About</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=1200&q=80" alt="Our showroom" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="section-eyebrow">Our story</div>
+                <h2 class="section-title">Making car ownership and rental effortless</h2>
+                <p class="text-muted">CarHub started with a simple idea: buying or renting a car should be transparent, fast and enjoyable. Today we connect drivers with a curated selection of quality vehicles, from city hatchbacks to luxury SUVs.</p>
+                <p class="text-muted">Every car on our platform is inspected, fairly priced and backed by a team that genuinely cares about getting you on the road safely.</p>
+                <div class="row g-3 mt-2">
+                    <div class="col-6"><div class="feature py-3"><h3 class="text-accent mb-0" style="color:var(--accent)">10+</h3><small class="text-muted">Years of experience</small></div></div>
+                    <div class="col-6"><div class="feature py-3"><h3 class="mb-0" style="color:var(--accent)">5k+</h3><small class="text-muted">Cars delivered</small></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-white">
+    <div class="container">
+        <div class="text-center section-head">
+            <div class="section-eyebrow">Our values</div>
+            <h2 class="section-title">What drives us</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4"><div class="feature"><div class="feature-icon"><i class="bi bi-eye"></i></div><h5>Transparency</h5><p>Full vehicle history and honest pricing on every listing.</p></div></div>
+            <div class="col-md-4"><div class="feature"><div class="feature-icon"><i class="bi bi-hand-thumbs-up"></i></div><h5>Quality</h5><p>Only cars that pass our strict inspection make it to the site.</p></div></div>
+            <div class="col-md-4"><div class="feature"><div class="feature-icon"><i class="bi bi-heart"></i></div><h5>Customer first</h5><p>Friendly support before, during and after your purchase or rental.</p></div></div>
+        </div>
+    </div>
+</section>

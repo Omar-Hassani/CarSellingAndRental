@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g fill="none" stroke="#f97316" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M190 300 L230 220 Q245 192 280 190 L520 190 Q555 192 572 222 L610 300"/>
+    <path d="M160 300 L640 300 Q660 300 660 320 L660 350 Q660 365 645 365 L155 365 Q140 365 140 350 L140 320 Q140 300 160 300 Z"/>
+    <line x1="400" y1="196" x2="400" y2="296"/>
+  </g>
+  <circle cx="250" cy="368" r="38" fill="#0f172a" stroke="#f97316" stroke-width="10"/>
+  <circle cx="550" cy="368" r="38" fill="#0f172a" stroke="#f97316" stroke-width="10"/>
+  <text x="400" y="450" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" fill="#94a3b8">Image coming soon</text>
+</svg>

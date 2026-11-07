@@ -1,0 +1,68 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<section class="page-header">
+    <div class="container position-relative">
+        <h1>My Profile</h1>
+        <p class="mb-0 text-white-50">Member since @Model.JoinedAt.ToLocalTime().ToString("MMMM yyyy")</p>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="form-card text-center">
+                    <div class="avatar-sm mx-auto mb-3" style="width: 84px; height: 84px; font-size: 2rem; color: #fff">@(string.IsNullOrEmpty(Model.FullName) ? "U" : Model.FullName[..1].ToUpper())</div>
+                    <h5 class="mb-0">@Model.FullName</h5>
+                    <p class="text-muted">@Model.Email</p>
+                    <div class="row g-2 mt-2">
+                        <div class="col-6">
+                            <a asp-controller="Rentals" asp-action="Index" class="feature d-block py-3 text-decoration-none text-reset">
+                                <div class="fs-3 fw-bold" style="color: var(--accent)">@Model.RentalCount</div><small class="text-muted">Rentals</small>
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a asp-controller="Purchases" asp-action="Index" class="feature d-block py-3 text-decoration-none text-reset">
+                                <div class="fs-3 fw-bold" style="color: var(--accent)">@Model.PurchaseCount</div><small class="text-muted">Offers</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <h5 class="mb-4">Personal details</h5>
+                    <form asp-action="Profile" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="FullName" class="form-label"></label>
+                                <input asp-for="FullName" class="form-control" />
+                                <span asp-validation-for="FullName"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" disabled />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label"></label>
+                                <input asp-for="PhoneNumber" class="form-control" />
+                                <span asp-validation-for="PhoneNumber"></span>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-accent px-4">Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

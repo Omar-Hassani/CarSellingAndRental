@@ -1,0 +1,49 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="auth-wrap">
+    <div class="auth-side">
+        <h2 class="display-6 fw-bold">Welcome back.</h2>
+        <p class="text-white-50 mb-0" style="max-width: 420px">Sign in to manage your rentals, follow your purchase offers and book your next ride in seconds.</p>
+    </div>
+    <div class="auth-form">
+        <div class="inner">
+            <h2 class="fw-bold mb-1">Sign in</h2>
+            <p class="text-muted mb-4">New to CarHub? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
+
+            <form asp-action="Login" method="post">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <div class="input-icon">
+                        <i class="bi bi-envelope"></i>
+                        <input asp-for="Email" class="form-control" autocomplete="username" placeholder="you@example.com" />
+                    </div>
+                    <span asp-validation-for="Email"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="input-icon">
+                        <i class="bi bi-lock"></i>
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" placeholder="••••••••" />
+                    </div>
+                    <span asp-validation-for="Password"></span>
+                </div>
+                <div class="form-check mb-4">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-accent btn-lg">Sign in</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,90 @@
+@model RentalCreateViewModel
+@{
+    var car = Model.Car!;
+    ViewData["Title"] = $"Book {car.Make} {car.Model}";
+    var booked = ViewBag.BookedRanges as List<Rental> ?? new();
+}
+
+<section class="page-header">
+    <div class="container position-relative">
+        <h1>Book your rental</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index" asp-route-type="Rent">Rentals</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id">@car.Title</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Book</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container">
+        <form asp-action="Create" method="post" id="rental-form" data-rate="@(car.DailyRate!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture))">
+            <input type="hidden" asp-for="CarId" />
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="form-card">
+                        <h4 class="mb-4"><i class="bi bi-calendar-range me-2" style="color: var(--accent)"></i>Choose your dates</h4>
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="StartDate" class="form-label"></label>
+                                <input asp-for="StartDate" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="StartDate"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="EndDate" class="form-label"></label>
+                                <input asp-for="EndDate" class="form-control" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" />
+                                <span asp-validation-for="EndDate"></span>
+                            </div>
+                            <div class="col-12">
+                                <label asp-for="Notes" class="form-label">Notes for our team <span class="text-muted">(optional)</span></label>
+                                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="e.g. child seat, pick-up time, delivery address…"></textarea>
+                            </div>
+                        </div>
+
+                        @if (booked.Any())
+                        {
+                            <div class="mt-4">
+                                <h6 class="text-muted text-uppercase small fw-semibold">Already booked</h6>
+                                <div class="d-flex flex-wrap gap-2">
+                                    @foreach (var r in booked)
+                                    {
+                                        <span class="badge badge-soft-danger">@r.StartDate.ToString("MMM d") – @r.EndDate.ToString("MMM d")</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="form-card">
+                        <div class="d-flex gap-3 align-items-center mb-4">
+                            <img src="@car.DisplayImage" alt="@car.Title" class="rounded-3" style="width: 120px; height: 80px; object-fit: cover" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
+                            <div>
+                                <h5 class="mb-1">@car.Title</h5>
+                                <div class="text-muted small">@car.Transmission · @car.FuelType · @car.Seats seats</div>
+                            </div>
+                        </div>
+                        <div class="booking-summary">
+                            <div class="row-line"><span class="text-muted">Daily rate</span><span>@car.DailyRate.Money()</span></div>
+                            <div class="row-line"><span class="text-muted">Days</span><span id="sum-days">—</span></div>
+                            <div class="row-line"><span class="text-muted">Insurance</span><span class="text-success">Included</span></div>
+                            <div class="row-line total"><span>Total</span><span id="sum-total">—</span></div>
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2-circle me-2"></i>Confirm Booking</button>
+                        </div>
+                        <p class="small text-muted text-center mt-3 mb-0">You won't be charged now. Pay at pick-up.</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

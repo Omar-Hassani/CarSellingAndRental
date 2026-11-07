@@ -1,0 +1,125 @@
+@model CarFormViewModel
+@{
+    var isEdit = Model.Car.Id != 0;
+    ViewData["Title"] = isEdit ? $"Edit {Model.Car.Make} {Model.Car.Model}" : "Add New Car";
+}
+
+<form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Car.Id : null)" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="panel p-4 mb-4">
+                <h5 class="mb-3">Vehicle details</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="Car.Make" class="form-label"></label>
+                        <input asp-for="Car.Make" class="form-control" placeholder="Toyota" />
+                        <span asp-validation-for="Car.Make"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.Model" class="form-label"></label>
+                        <input asp-for="Car.Model" class="form-control" placeholder="Corolla" />
+                        <span asp-validation-for="Car.Model"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.Year" class="form-label"></label>
+                        <input asp-for="Car.Year" class="form-control" />
+                        <span asp-validation-for="Car.Year"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.BodyType" class="form-label"></label>
+                        <select asp-for="Car.BodyType" class="form-select" asp-items="@(new SelectList(Enum.GetNames<BodyType>()))"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.FuelType" class="form-label"></label>
+                        <select asp-for="Car.FuelType" class="form-select" asp-items="@(new SelectList(Enum.GetNames<FuelType>()))"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.Transmission" class="form-label"></label>
+                        <select asp-for="Car.Transmission" class="form-select" asp-items="@(new SelectList(Enum.GetNames<TransmissionType>()))"></select>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.Mileage" class="form-label">Mileage (km)</label>
+                        <input asp-for="Car.Mileage" class="form-control" />
+                        <span asp-validation-for="Car.Mileage"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.Seats" class="form-label"></label>
+                        <input asp-for="Car.Seats" class="form-control" />
+                        <span asp-validation-for="Car.Seats"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="Car.Color" class="form-label"></label>
+                        <input asp-for="Car.Color" class="form-control" />
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Car.Description" class="form-label"></label>
+                        <textarea asp-for="Car.Description" class="form-control" rows="5"></textarea>
+                        <span asp-validation-for="Car.Description"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel p-4">
+                <h5 class="mb-3">Listing & pricing</h5>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label asp-for="Car.ListingType" class="form-label"></label>
+                        <select asp-for="Car.ListingType" class="form-select">
+                            @foreach (var t in Enum.GetValues<ListingType>())
+                            {
+                                <option value="@t" selected="@(t == Model.Car.ListingType)">@t.DisplayName()</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4" id="price-sale">
+                        <label asp-for="Car.Price" class="form-label">Sale price ($)</label>
+                        <input asp-for="Car.Price" class="form-control" step="1" />
+                        <span asp-validation-for="Car.Price"></span>
+                    </div>
+                    <div class="col-md-4" id="price-rent">
+                        <label asp-for="Car.DailyRate" class="form-label">Daily rate ($)</label>
+                        <input asp-for="Car.DailyRate" class="form-control" step="1" />
+                        <span asp-validation-for="Car.DailyRate"></span>
+                    </div>
+                    <div class="col-12 d-flex flex-wrap gap-4">
+                        <div class="form-check form-switch">
+                            <input asp-for="Car.IsAvailable" class="form-check-input" role="switch" />
+                            <label asp-for="Car.IsAvailable" class="form-check-label">Visible on website</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input asp-for="Car.IsFeatured" class="form-check-input" role="switch" />
+                            <label asp-for="Car.IsFeatured" class="form-check-label">Featured on home page</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4">
+            <div class="panel p-4">
+                <h5 class="mb-3">Photo</h5>
+                <img id="image-preview" src="@Model.Car.DisplayImage" class="image-preview mb-3" alt="Preview" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
+                <div class="mb-3">
+                    <label asp-for="ImageFile" class="form-label"></label>
+                    <input asp-for="ImageFile" type="file" accept="image/*" class="form-control" />
+                    <span asp-validation-for="ImageFile"></span>
+                    <div class="form-text">JPG, PNG, WEBP or GIF up to 5 MB.</div>
+                </div>
+                <div class="mb-1">
+                    <label asp-for="Car.ImageUrl" class="form-label">…or image URL</label>
+                    <input asp-for="Car.ImageUrl" class="form-control" placeholder="https://…" />
+                    <span asp-validation-for="Car.ImageUrl"></span>
+                </div>
+            </div>
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2 me-1"></i>@(isEdit ? "Save Changes" : "Add Car")</button>
+                <a asp-action="Index" class="btn btn-light">Cancel</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

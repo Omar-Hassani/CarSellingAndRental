@@ -1,0 +1,115 @@
+@model CarDetailsViewModel
+@{
+    var car = Model.Car;
+    ViewData["Title"] = car.Title;
+}
+
+<section class="page-header">
+    <div class="container position-relative">
+        <h1>@car.Make @car.Model</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index">Cars</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@car.Title</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="gallery-main mb-4">
+                    <img src="@car.DisplayImage" alt="@car.Title" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    @if (car.IsForSale) { <span class="tag tag-sale">For Sale</span> }
+                    @if (car.IsForRent) { <span class="tag tag-rent">For Rent</span> }
+                    @if (!car.IsAvailable) { <span class="badge badge-soft-danger">Currently unavailable</span> }
+                </div>
+
+                <h2 class="mb-3">@car.Title</h2>
+
+                <div class="spec-grid mb-4">
+                    <div class="spec-item"><i class="bi bi-calendar3"></i><div><div class="k">Year</div><div class="v">@car.Year</div></div></div>
+                    <div class="spec-item"><i class="bi bi-speedometer2"></i><div><div class="k">Mileage</div><div class="v">@car.Mileage.ToString("N0") km</div></div></div>
+                    <div class="spec-item"><i class="bi @car.FuelType.FuelIcon()"></i><div><div class="k">Fuel</div><div class="v">@car.FuelType</div></div></div>
+                    <div class="spec-item"><i class="bi bi-gear-wide-connected"></i><div><div class="k">Gearbox</div><div class="v">@car.Transmission</div></div></div>
+                    <div class="spec-item"><i class="bi bi-car-front"></i><div><div class="k">Body</div><div class="v">@car.BodyType</div></div></div>
+                    <div class="spec-item"><i class="bi bi-people"></i><div><div class="k">Seats</div><div class="v">@car.Seats</div></div></div>
+                    @if (!string.IsNullOrEmpty(car.Color))
+                    {
+                        <div class="spec-item"><i class="bi bi-palette"></i><div><div class="k">Color</div><div class="v">@car.Color</div></div></div>
+                    }
+                </div>
+
+                <div class="form-card">
+                    <h5 class="mb-3">Description</h5>
+                    <p class="text-muted mb-0" style="white-space: pre-line">@(string.IsNullOrWhiteSpace(car.Description) ? "No description provided." : car.Description)</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="sticky-panel">
+                    <div class="price-panel">
+                        @if (car.IsForSale && car.Price.HasValue)
+                        {
+                            <div class="price-row">
+                                <span class="text-muted">Sale price</span>
+                                <span class="big">@car.Price.Money()</span>
+                            </div>
+                        }
+                        @if (car.IsForRent && car.DailyRate.HasValue)
+                        {
+                            <div class="price-row">
+                                <span class="text-muted">Rental</span>
+                                <span><span class="big" style="color: var(--blue)">@car.DailyRate.Money()</span><span class="text-muted"> / day</span></span>
+                            </div>
+                        }
+
+                        <div class="d-grid gap-2 mt-3">
+                            @if (!car.IsAvailable)
+                            {
+                                <button class="btn btn-secondary btn-lg" disabled>Not available</button>
+                            }
+                            else
+                            {
+                                @if (car.IsForRent)
+                                {
+                                    <a asp-controller="Rentals" asp-action="Create" asp-route-carId="@car.Id" class="btn btn-ink btn-lg"><i class="bi bi-calendar-check me-2"></i>Book this Car</a>
+                                }
+                                @if (car.IsForSale)
+                                {
+                                    <a asp-controller="Purchases" asp-action="Create" asp-route-carId="@car.Id" class="btn btn-accent btn-lg"><i class="bi bi-bag-check me-2"></i>Buy / Make an Offer</a>
+                                }
+                            }
+                            <a asp-controller="Home" asp-action="Contact" class="btn btn-light"><i class="bi bi-chat-dots me-2"></i>Ask a question</a>
+                        </div>
+
+                        <ul class="trust-list">
+                            <li><i class="bi bi-check-circle-fill"></i>150-point inspection passed</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Full service history</li>
+                            <li><i class="bi bi-check-circle-fill"></i>Free cancellation on rentals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.SimilarCars.Any())
+        {
+            <div class="mt-5">
+                <h3 class="mb-4">You might also like</h3>
+                <div class="row g-4">
+                    @foreach (var similar in Model.SimilarCars)
+                    {
+                        <div class="col-md-6 col-lg-4"><partial name="_CarCard" model="similar" /></div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,63 @@
+@model List<Rental>
+@{
+    ViewData["Title"] = "Rentals";
+    var current = ViewData["Status"] as RentalStatus?;
+}
+
+<div class="filter-tabs">
+    <a asp-action="Index" class="@(current is null ? "active" : "")">All</a>
+    @foreach (var s in Enum.GetValues<RentalStatus>())
+    {
+        <a asp-action="Index" asp-route-status="@s" class="@(current == s ? "active" : "")">@s</a>
+    }
+</div>
+
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr><th>#</th><th>Car</th><th>Customer</th><th>Dates</th><th>Total</th><th>Status</th><th>Update</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@r.Id</td>
+                        <td>
+                            <div class="fw-semibold">@r.Car?.Title</div>
+                            @if (!string.IsNullOrEmpty(r.Notes))
+                            {
+                                <div class="small text-muted" title="@r.Notes"><i class="bi bi-chat-left-text me-1"></i>@(r.Notes.Length > 40 ? r.Notes[..40] + "…" : r.Notes)</div>
+                            }
+                        </td>
+                        <td>
+                            <div>@r.User?.FullName</div>
+                            <div class="small text-muted">@r.User?.Email @(string.IsNullOrEmpty(r.User?.PhoneNumber) ? "" : $"· {r.User.PhoneNumber}")</div>
+                        </td>
+                        <td class="text-nowrap">
+                            <div>@r.StartDate.ToString("MMM d, yyyy") → @r.EndDate.ToString("MMM d, yyyy")</div>
+                            <div class="small text-muted">@r.Days days</div>
+                        </td>
+                        <td class="fw-semibold">@r.TotalPrice.Money()</td>
+                        <td><span class="badge @r.Status.BadgeClass()">@r.Status</span></td>
+                        <td>
+                            <form asp-action="UpdateStatus" asp-route-id="@r.Id" method="post" class="d-flex gap-1">
+                                <select name="status" class="form-select form-select-sm status-select">
+                                    @foreach (var s in Enum.GetValues<RentalStatus>())
+                                    {
+                                        <option value="@s" selected="@(s == r.Status)">@s</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-ink"><i class="bi bi-check2"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-5">No rentals found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

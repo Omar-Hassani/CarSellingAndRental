@@ -1,0 +1,61 @@
+﻿// Auto-dismiss flash alerts after a few seconds.
+document.querySelectorAll('.toast-alert').forEach(el => {
+    setTimeout(() => bootstrap.Alert.getOrCreateInstance(el).close(), 6000);
+});
+
+// Ask for confirmation on any form marked with data-confirm.
+document.addEventListener('submit', e => {
+    const message = e.target.dataset.confirm;
+    if (message && !window.confirm(message)) e.preventDefault();
+});
+
+// Live rental price calculation on the booking page.
+(function () {
+    const form = document.getElementById('rental-form');
+    if (!form) return;
+
+    const rate = parseFloat(form.dataset.rate);
+    const start = form.querySelector('[name="StartDate"]');
+    const end = form.querySelector('[name="EndDate"]');
+    const daysEl = document.getElementById('sum-days');
+    const totalEl = document.getElementById('sum-total');
+    const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+    function update() {
+        const s = new Date(start.value), e = new Date(end.value);
+        const days = Math.round((e - s) / 86400000);
+        const valid = !isNaN(days) && days > 0;
+        daysEl.textContent = valid ? days : '—';
+        totalEl.textContent = valid ? fmt.format(days * rate) : '—';
+        if (start.value) end.min = start.value;
+    }
+
+    start.addEventListener('change', update);
+    end.addEventListener('change', update);
+    update();
+})();
+
+// Admin car form: show the price fields that match the listing type and preview images.
+(function () {
+    const type = document.getElementById('Car_ListingType');
+    if (!type) return;
+
+    const sale = document.getElementById('price-sale');
+    const rent = document.getElementById('price-rent');
+    function sync() {
+        sale.classList.toggle('d-none', type.value === 'Rent');
+        rent.classList.toggle('d-none', type.value === 'Sale');
+    }
+    type.addEventListener('change', sync);
+    sync();
+
+    const preview = document.getElementById('image-preview');
+    const file = document.getElementById('ImageFile');
+    const url = document.getElementById('Car_ImageUrl');
+    file?.addEventListener('change', () => {
+        if (file.files[0]) preview.src = URL.createObjectURL(file.files[0]);
+    });
+    url?.addEventListener('input', () => {
+        if (url.value) preview.src = url.value;
+    });
+})();

@@ -1,0 +1,108 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <a asp-controller="Cars" asp-action="Index" class="kpi">
+            <span class="kpi-icon ic-orange"><i class="bi bi-car-front"></i></span>
+            <div><div class="v">@Model.TotalCars</div><div class="k">Total cars (@Model.AvailableCars available)</div></div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a asp-controller="Rentals" asp-action="Index" asp-route-status="Pending" class="kpi">
+            <span class="kpi-icon ic-blue"><i class="bi bi-calendar-event"></i></span>
+            <div><div class="v">@Model.PendingRentals</div><div class="k">Pending rentals</div></div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a asp-controller="Purchases" asp-action="Index" asp-route-status="Pending" class="kpi">
+            <span class="kpi-icon ic-purple"><i class="bi bi-bag"></i></span>
+            <div><div class="v">@Model.PendingPurchases</div><div class="k">Pending purchase requests</div></div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <a asp-controller="Messages" asp-action="Index" class="kpi">
+            <span class="kpi-icon ic-red"><i class="bi bi-envelope"></i></span>
+            <div><div class="v">@Model.UnreadMessages</div><div class="k">Unread messages</div></div>
+        </a>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="kpi">
+            <span class="kpi-icon ic-green"><i class="bi bi-cash-stack"></i></span>
+            <div><div class="v">@Model.RentalRevenue.Money()</div><div class="k">Rental revenue (confirmed + completed)</div></div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="kpi">
+            <span class="kpi-icon ic-green"><i class="bi bi-graph-up-arrow"></i></span>
+            <div><div class="v">@Model.SalesRevenue.Money()</div><div class="k">Sales revenue (completed)</div></div>
+        </div>
+    </div>
+    <div class="col-sm-12 col-xl-4">
+        <a asp-controller="Users" asp-action="Index" class="kpi">
+            <span class="kpi-icon ic-slate"><i class="bi bi-people"></i></span>
+            <div><div class="v">@Model.TotalUsers</div><div class="k">Registered users</div></div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-6">
+        <div class="panel h-100">
+            <div class="panel-head">
+                <h5>Recent rentals</h5>
+                <a asp-controller="Rentals" asp-action="Index" class="small">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Car</th><th>Customer</th><th>Dates</th><th>Status</th></tr></thead>
+                    <tbody>
+                        @foreach (var r in Model.RecentRentals)
+                        {
+                            <tr>
+                                <td class="fw-medium">@r.Car?.Make @r.Car?.Model</td>
+                                <td>@r.User?.FullName</td>
+                                <td class="small text-muted text-nowrap">@r.StartDate.ToString("MMM d") – @r.EndDate.ToString("MMM d")</td>
+                                <td><span class="badge @r.Status.BadgeClass()">@r.Status</span></td>
+                            </tr>
+                        }
+                        @if (!Model.RecentRentals.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-4">No rentals yet.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="panel h-100">
+            <div class="panel-head">
+                <h5>Recent purchase requests</h5>
+                <a asp-controller="Purchases" asp-action="Index" class="small">View all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead><tr><th>Car</th><th>Customer</th><th>Offer</th><th>Status</th></tr></thead>
+                    <tbody>
+                        @foreach (var p in Model.RecentPurchases)
+                        {
+                            <tr>
+                                <td class="fw-medium">@p.Car?.Make @p.Car?.Model</td>
+                                <td>@p.User?.FullName</td>
+                                <td>@p.OfferPrice.Money()</td>
+                                <td><span class="badge @p.Status.BadgeClass()">@p.Status</span></td>
+                            </tr>
+                        }
+                        @if (!Model.RecentPurchases.Any())
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-4">No purchase requests yet.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

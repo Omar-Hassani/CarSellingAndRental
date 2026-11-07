@@ -1,0 +1,170 @@
+using CarSellingAndRental.Data;
+using CarSellingAndRental.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace CarSellingAndRental.Areas.Admin.Controllers;
+
+public class CarsController : AdminControllerBase
+{
+    private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".png", ".webp", ".gif"];
+    private const long MaxImageBytes = 5 * 1024 * 1024;
+
+    private readonly ApplicationDbContext _db;
+    private readonly IWebHostEnvironment _env;
+
+    public CarsController(ApplicationDbContext db, IWebHostEnvironment env)
+    {
+        _db = db;
+        _env = env;
+    }
+
+    public async Task<IActionResult> Index(string? q)
+    {
+        var query = _db.Cars.AsQueryable();
+        if (!string.IsNullOrWhiteSpace(q))
+        {
+            var term = q.Trim().ToLower();
+            query = query.Where(c => c.Make.ToLower().Contains(term) || c.Model.ToLower().Contains(term));
+        }
+        ViewData["Q"] = q;
+        return View(await query.OrderByDescending(c => c.CreatedAt).ToListAsync());
+    }
+
+    [HttpGet]
+    public IActionResult Create() => View("Form", new CarFormViewModel());
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(CarFormViewModel model)
+    {
+        ValidateCar(model);
+        if (!ModelState.IsValid) return View("Form", model);
+
+        if (model.ImageFile is not null)
+            model.Car.ImageUrl = await SaveImageAsync(model.ImageFile);
+
+        model.Car.Id = 0;
+        model.Car.CreatedAt = DateTime.UtcNow;
+        _db.Cars.Add(model.Car);
+        await _db.SaveChangesAsync();
+
+        TempData["Success"] = $"{model.Car.Title} was added.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        var car = await _db.Cars.FindAsync(id);
+        if (car is null) return NotFound();
+        return View("Form", new CarFormViewModel { Car = car });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, CarFormViewModel model)
+    {
+        var car = await _db.Cars.FindAsync(id);
+        if (car is null) return NotFound();
+
+        ValidateCar(model);
+        if (!ModelState.IsValid)
+        {
+            model.Car.Id = id;
+            return View("Form", model);
+        }
+
+        var input = model.Car;
+        car.Make = input.Make;
+        car.Model = input.Model;
+        car.Year = input.Year;
+        car.ListingType = input.ListingType;
+        car.Price = input.IsForSale ? input.Price : null;
+        car.DailyRate = input.IsForRent ? input.DailyRate : null;
+        car.Mileage = input.Mileage;
+        car.FuelType = input.FuelType;
+        car.Transmission = input.Transmission;
+        car.BodyType = input.BodyType;
+        car.Seats = input.Seats;
+        car.Color = input.Color;
+        car.Description = input.Description;
+        car.IsAvailable = input.IsAvailable;
+        car.IsFeatured = input.IsFeatured;
+
+        if (model.ImageFile is not null)
+        {
+            DeleteUploadedImage(car.ImageUrl);
+            car.ImageUrl = await SaveImageAsync(model.ImageFile);
+        }
+        else if (input.ImageUrl != car.ImageUrl)
+        {
+            DeleteUploadedImage(car.ImageUrl);
+            car.ImageUrl = input.ImageUrl;
+        }
+
+        await _db.SaveChangesAsync();
+        TempData["Success"] = $"{car.Title} was updated.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var car = await _db.Cars.FindAsync(id);
+        if (car is null) return NotFound();
+
+        DeleteUploadedImage(car.ImageUrl);
+        _db.Cars.Remove(car);
+        await _db.SaveChangesAsync();
+
+        TempData["Success"] = $"{car.Title} was deleted.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ToggleAvailability(int id)
+    {
+        var car = await _db.Cars.FindAsync(id);
+        if (car is null) return NotFound();
+
+        car.IsAvailable = !car.IsAvailable;
+        await _db.SaveChangesAsync();
+        return RedirectToAction(nameof(Index));
+    }
+
+    private void ValidateCar(CarFormViewModel model)
+    {
+        var car = model.Car;
+        if (car.IsForSale && car.Price is null or <= 0)
+            ModelState.AddModelError("Car.Price", "A sale price is required for cars listed for sale.");
+        if (car.IsForRent && car.DailyRate is null or <= 0)
+            ModelState.AddModelError("Car.DailyRate", "A daily rate is required for cars listed for rent.");
+
+        if (model.ImageFile is { } file)
+        {
+            var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (!AllowedImageExtensions.Contains(ext))
+                ModelState.AddModelError(nameof(model.ImageFile), "Only JPG, PNG, WEBP or GIF images are allowed.");
+            if (file.Length > MaxImageBytes)
+                ModelState.AddModelError(nameof(model.ImageFile), "Images must be 5 MB or smaller.");
+        }
+    }
+
+    private async Task<string> SaveImageAsync(IFormFile file)
+    {
+        var folder = Path.Combine(_env.WebRootPath, "uploads", "cars");
+        Directory.CreateDirectory(folder);
+
+        var fileName = $"{Guid.NewGuid():N}{Path.GetExtension(file.FileName).ToLowerInvariant()}";
+        await using var stream = System.IO.File.Create(Path.Combine(folder, fileName));
+        await file.CopyToAsync(stream);
+        return $"/uploads/cars/{fileName}";
+    }
+
+    private void DeleteUploadedImage(string? url)
+    {
+        if (string.IsNullOrEmpty(url) || !url.StartsWith("/uploads/cars/")) return;
+
+        var path = Path.Combine(_env.WebRootPath, "uploads", "cars", Path.GetFileName(url));
+        if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+    }
+}

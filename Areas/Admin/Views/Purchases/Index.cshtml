@@ -1,0 +1,65 @@
+@model List<PurchaseRequest>
+@{
+    ViewData["Title"] = "Purchase Requests";
+    var current = ViewData["Status"] as PurchaseStatus?;
+}
+
+<div class="filter-tabs">
+    <a asp-action="Index" class="@(current is null ? "active" : "")">All</a>
+    @foreach (var s in Enum.GetValues<PurchaseStatus>())
+    {
+        <a asp-action="Index" asp-route-status="@s" class="@(current == s ? "active" : "")">@s</a>
+    }
+</div>
+
+<div class="alert alert-info border-0 small"><i class="bi bi-info-circle me-1"></i>Marking a request as <strong>Completed</strong> hides the car from the website and rejects other pending offers for it.</div>
+
+<div class="panel">
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr><th>#</th><th>Car</th><th>Customer</th><th>Asking / Offer</th><th>Date</th><th>Status</th><th>Update</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@p.Id</td>
+                        <td>
+                            <div class="fw-semibold">@p.Car?.Title</div>
+                            @if (!string.IsNullOrEmpty(p.Message))
+                            {
+                                <div class="small text-muted" title="@p.Message"><i class="bi bi-chat-left-text me-1"></i>@(p.Message.Length > 40 ? p.Message[..40] + "…" : p.Message)</div>
+                            }
+                        </td>
+                        <td>
+                            <div>@p.User?.FullName</div>
+                            <div class="small text-muted">@p.User?.Email · @p.Phone</div>
+                        </td>
+                        <td class="text-nowrap">
+                            <div class="small text-muted">@(p.Car?.Price.Money())</div>
+                            <div class="fw-semibold">@p.OfferPrice.Money()</div>
+                        </td>
+                        <td class="small text-muted text-nowrap">@p.CreatedAt.ToLocalTime().ToString("MMM d, yyyy")</td>
+                        <td><span class="badge @p.Status.BadgeClass()">@p.Status</span></td>
+                        <td>
+                            <form asp-action="UpdateStatus" asp-route-id="@p.Id" method="post" class="d-flex gap-1">
+                                <select name="status" class="form-select form-select-sm status-select">
+                                    @foreach (var s in Enum.GetValues<PurchaseStatus>())
+                                    {
+                                        <option value="@s" selected="@(s == p.Status)">@s</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-ink"><i class="bi bi-check2"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-5">No purchase requests found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
