@@ -23,7 +23,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 - [Features](#-features)
 - [Tech Stack](#-tech-stack)
 - [Getting Started](#-getting-started)
-- [Default Accounts](#-default-accounts)
+- [Demo Accounts](#-demo-accounts)
 - [Configuration](#-configuration)
 - [Project Structure](#-project-structure)
 - [How It Works](#-how-it-works)
@@ -111,29 +111,35 @@ Then open **http://localhost:5299** in your browser.
 3. Press **F5** (or click the green ▶ button). The site opens at **https://localhost:7225**.
 4. If prompted, accept the ASP.NET Core development HTTPS certificate.
 
-### First run
+### First run — ready-to-use demo data
 
-On the first start the application automatically:
+The repository ships with a **ready-made demo database** ([`Data/carhub-demo.db`](Data/carhub-demo.db)) and all car photos ([`wwwroot/images/cars/`](wwwroot/images/cars)), so the site is fully populated the moment you run it — no setup, no internet connection needed for the car images.
 
-1. Creates the SQLite database file `carhub.db` in the project folder.
-2. Creates the `Admin` and `Customer` roles.
-3. Creates the default administrator account.
-4. Seeds **36 sample cars** (sedans, SUVs, hatchbacks, coupés, pickups, vans and a convertible) with photos, prices and descriptions.
+On the first start the application copies `Data/carhub-demo.db` to `carhub.db` in the project folder and uses it as the working database. The demo database contains:
 
-> 💡 To reset all data, stop the app and delete `carhub.db`. It will be recreated and re-seeded on the next run.
+- **36 cars** — sedans, SUVs, hatchbacks, coupés, pickups, vans and a convertible — with photos, prices, specifications and descriptions.
+- The **`Admin`** and **`Customer`** roles.
+- One **demo administrator account** (see [Demo Accounts](#-demo-accounts)).
+- No rentals, purchase requests, messages or personal data.
+
+> 💡 **Reset to the demo state:** stop the app and delete `carhub.db` (and any `carhub.db-wal` / `carhub.db-shm` files). A fresh copy of the demo database is created on the next run.
+>
+> The working database `carhub.db` is git-ignored, so accounts and bookings you create while testing are never committed.
 
 ---
 
-## 🔐 Default Accounts
+## 🔐 Demo Accounts
 
 | Role | Email | Password |
 |---|---|---|
-| Administrator | `admin@carhub.com` | `Admin@123` |
-| Customer | *Register a new account from the **Get Started** button* | — |
+| **Administrator** | `admin@demo.com` | `Demo@123` |
+| Customer | *Register a new account with the **Get Started** button* | *(your choice)* |
 
-After signing in as the administrator you are redirected to the **Admin Dashboard**. It can also be reached any time from the user menu → **Admin Panel**.
+1. Click **Sign in** in the top-right corner.
+2. Enter `admin@demo.com` / `Demo@123`.
+3. You are redirected to the **Admin Dashboard** (`/Admin`). It is also available any time from the user menu → **Admin Panel**.
 
-> ⚠️ Change the default administrator credentials before deploying the site publicly (see [Configuration](#-configuration)).
+> ⚠️ These are public demo credentials. Change the administrator password before deploying the site anywhere public.
 
 ---
 
@@ -147,16 +153,18 @@ All settings live in [`appsettings.json`](appsettings.json):
     "DefaultConnection": "Data Source=carhub.db"
   },
   "SeedAdmin": {
-    "Email": "admin@carhub.com",
-    "Password": "Admin@123"
+    "Email": "admin@demo.com",
+    "Password": "Demo@123"
   }
 }
 ```
 
 | Setting | Description |
 |---|---|
-| `ConnectionStrings:DefaultConnection` | Location of the SQLite database file. |
-| `SeedAdmin:Email` / `SeedAdmin:Password` | Administrator account created on first run. Changing these later does not modify an existing account — delete `carhub.db` to recreate it. |
+| `ConnectionStrings:DefaultConnection` | Location of the working SQLite database. If the file doesn't exist, it is created from `Data/carhub-demo.db`. |
+| `SeedAdmin:Email` / `SeedAdmin:Password` | Administrator account guaranteed to exist at startup. If no account with this email exists, it is created with the `Admin` role. It does not change the password of an existing account. |
+
+If you point `DefaultConnection` at a database without the demo file available, the app creates an empty schema and seeds the same 36 cars and the administrator from code ([`Data/DbSeeder.cs`](Data/DbSeeder.cs)).
 
 Password policy for new accounts: at least 6 characters, including at least one digit and one lowercase letter.
 
@@ -173,7 +181,8 @@ CarSellingAndRental/
 ├── Controllers/                # Home, Cars, Rentals, Purchases, Account
 ├── Data/
 │   ├── ApplicationDbContext.cs # EF Core context (Identity + domain tables)
-│   └── DbSeeder.cs             # Roles, default admin and 36 sample cars
+│   ├── DbSeeder.cs             # Demo-database copy, roles, admin and 36 sample cars
+│   └── carhub-demo.db          # Ready-made demo database (36 cars + demo admin)
 ├── Helpers/
 │   └── DisplayHelpers.cs       # Enum display names, status badges, money formatting
 ├── Models/
@@ -188,7 +197,7 @@ CarSellingAndRental/
 ├── wwwroot/
 │   ├── css/                    # site.css (public site) and admin.css (admin panel)
 │   ├── js/site.js              # Live rental pricing, confirmations, form helpers
-│   └── images/cars/            # Bundled car photos
+│   └── images/cars/            # Photos of all 36 sample cars (bundled, no hotlinking)
 ├── docs/screenshots/           # Images used in this README
 ├── appsettings.json
 ├── Program.cs                  # Service registration and request pipeline
@@ -242,5 +251,8 @@ The database is created at startup with `EnsureCreated()`. For production deploy
 
 ## 🖼️ Image Credits
 
-- Photos of 24 of the sample cars come from **Wikimedia Commons** under free licenses (CC BY, CC BY-SA, CC0). Each photographer, license and source link is listed on the site's **Photo Credits** page (`/Home/Credits`).
-- The remaining sample car photos and the background images are loaded from **[Unsplash](https://unsplash.com/)**. They are illustrative and may not show the exact model listed.
+All 36 car photos are stored in the repository under `wwwroot/images/cars/`.
+
+- **24 photos** come from **Wikimedia Commons** under free licenses (CC BY, CC BY-SA, CC0). Each photographer, license and source link is listed on the site's **Photo Credits** page (`/Home/Credits`).
+- **12 photos** come from **[Unsplash](https://unsplash.com/)** under the [Unsplash License](https://unsplash.com/license). They are illustrative and may not show the exact model listed.
+- The large background images (home page hero, About page, sign-in page) are loaded from Unsplash at runtime.

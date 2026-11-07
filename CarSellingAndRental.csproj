@@ -11,4 +11,9 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.10" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Ready-made demo database, copied to carhub.db on first run (see DbSeeder). -->
+    <None Update="Data\carhub-demo.db" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

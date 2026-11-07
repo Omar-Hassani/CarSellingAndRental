@@ -1,5 +1,6 @@
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace CarSellingAndRental.Data;
@@ -16,7 +17,9 @@ public static class DbSeeder
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
         var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
         var config = scope.ServiceProvider.GetRequiredService<IConfiguration>();
+        var env = scope.ServiceProvider.GetRequiredService<IWebHostEnvironment>();
 
+        CopyDemoDatabaseIfMissing(db, env);
         await db.Database.EnsureCreatedAsync();
 
         foreach (var role in new[] { AdminRole, CustomerRole })
@@ -25,8 +28,8 @@ public static class DbSeeder
                 await roleManager.CreateAsync(new IdentityRole(role));
         }
 
-        var adminEmail = config["SeedAdmin:Email"] ?? "admin@carhub.com";
-        var adminPassword = config["SeedAdmin:Password"] ?? "Admin@123";
+        var adminEmail = config["SeedAdmin:Email"] ?? "admin@demo.com";
+        var adminPassword = config["SeedAdmin:Password"] ?? "Demo@123";
         if (await userManager.FindByEmailAsync(adminEmail) is null)
         {
             var admin = new ApplicationUser
@@ -48,43 +51,55 @@ public static class DbSeeder
         }
     }
 
+    // The repository ships a ready-made demo database (cars + demo admin, no personal data).
+    // On first run it becomes the working database; the working file itself is git-ignored.
+    private static void CopyDemoDatabaseIfMissing(ApplicationDbContext db, IWebHostEnvironment env)
+    {
+        if (!db.Database.IsSqlite()) return;
+
+        var demoPath = Path.Combine(env.ContentRootPath, "Data", "carhub-demo.db");
+        var dbPath = Path.GetFullPath(new SqliteConnectionStringBuilder(db.Database.GetConnectionString()).DataSource);
+        if (!File.Exists(dbPath) && File.Exists(demoPath))
+            File.Copy(demoPath, dbPath);
+    }
+
     private static IEnumerable<Car> SampleCars() =>
     [
         new() { Make = "Toyota", Model = "Camry", Year = 2023, ListingType = ListingType.Both, Price = 27500, DailyRate = 55, Mileage = 12000, FuelType = FuelType.Hybrid, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "Silver", IsFeatured = true,
-            ImageUrl = "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=80",
+            ImageUrl = "/images/cars/toyota-camry.jpg",
             Description = "Reliable and fuel-efficient hybrid sedan with adaptive cruise control, lane assist, Apple CarPlay and a spacious cabin. One owner, full service history." },
         new() { Make = "BMW", Model = "X5", Year = 2022, ListingType = ListingType.Sale, Price = 58900, Mileage = 24000, FuelType = FuelType.Diesel, Transmission = TransmissionType.Automatic, BodyType = BodyType.SUV, Seats = 7, Color = "Black", IsFeatured = true,
-            ImageUrl = "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=80",
+            ImageUrl = "/images/cars/bmw-x5.jpg",
             Description = "Luxury SUV with panoramic sunroof, leather interior, xDrive all-wheel drive and a premium Harman Kardon sound system." },
         new() { Make = "Mercedes-Benz", Model = "C-Class", Year = 2023, ListingType = ListingType.Both, Price = 46500, DailyRate = 95, Mileage = 8000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "White", IsFeatured = true,
-            ImageUrl = "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900&q=80",
+            ImageUrl = "/images/cars/mercedes-benz-c-class.jpg",
             Description = "Elegant executive sedan featuring the MBUX infotainment system, ambient lighting and advanced driver assistance." },
         new() { Make = "Tesla", Model = "Model 3", Year = 2024, ListingType = ListingType.Both, Price = 39900, DailyRate = 85, Mileage = 3000, FuelType = FuelType.Electric, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "Red", IsFeatured = true,
-            ImageUrl = "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=900&q=80",
+            ImageUrl = "/images/cars/tesla-model-3.jpg",
             Description = "All-electric sedan with 500 km range, Autopilot, over-the-air updates and access to the Supercharger network." },
         new() { Make = "Ford", Model = "Mustang GT", Year = 2021, ListingType = ListingType.Sale, Price = 38500, Mileage = 21000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Manual, BodyType = BodyType.Coupe, Seats = 4, Color = "Yellow", IsFeatured = true,
-            ImageUrl = "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=900&q=80",
+            ImageUrl = "/images/cars/ford-mustang-gt.jpg",
             Description = "Iconic 5.0L V8 muscle car with a 6-speed manual gearbox, performance pack and active exhaust." },
         new() { Make = "Porsche", Model = "911 Carrera", Year = 2022, ListingType = ListingType.Sale, Price = 115000, Mileage = 9500, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.Coupe, Seats = 4, Color = "Grey", IsFeatured = true,
-            ImageUrl = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80",
+            ImageUrl = "/images/cars/porsche-911-carrera.jpg",
             Description = "The legendary sports car. Twin-turbo flat-six, PDK transmission, Sport Chrono package and carbon interior trim." },
         new() { Make = "Hyundai", Model = "Tucson", Year = 2023, ListingType = ListingType.Rent, DailyRate = 60, Mileage = 15000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.SUV, Seats = 5, Color = "Blue",
-            ImageUrl = "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=80",
+            ImageUrl = "/images/cars/hyundai-tucson.jpg",
             Description = "Comfortable family SUV, perfect for road trips. Large boot, heated seats and a 10\" touchscreen." },
         new() { Make = "Kia", Model = "Picanto", Year = 2023, ListingType = ListingType.Rent, DailyRate = 30, Mileage = 18000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.Hatchback, Seats = 4, Color = "White",
-            ImageUrl = "https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=900&q=80",
+            ImageUrl = "/images/cars/kia-picanto.jpg",
             Description = "Compact, economical city car. Easy to park and very low fuel consumption." },
         new() { Make = "Jeep", Model = "Wrangler", Year = 2022, ListingType = ListingType.Both, Price = 42000, DailyRate = 90, Mileage = 26000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.SUV, Seats = 5, Color = "Green",
-            ImageUrl = "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?w=900&q=80",
+            ImageUrl = "/images/cars/jeep-wrangler.jpg",
             Description = "Go anywhere 4x4 with removable roof, off-road tyres and rugged trail-rated capability." },
         new() { Make = "Toyota", Model = "Hilux", Year = 2021, ListingType = ListingType.Rent, DailyRate = 70, Mileage = 45000, FuelType = FuelType.Diesel, Transmission = TransmissionType.Manual, BodyType = BodyType.Pickup, Seats = 5, Color = "White",
-            ImageUrl = "https://images.unsplash.com/photo-1559416523-140ddc3d238c?w=900&q=80",
+            ImageUrl = "/images/cars/toyota-hilux.jpg",
             Description = "Tough double-cab pickup for work or adventure. 4WD, tow bar and a 1-tonne payload." },
         new() { Make = "Audi", Model = "A4", Year = 2020, ListingType = ListingType.Sale, Price = 26900, Mileage = 52000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "Blue",
-            ImageUrl = "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=900&q=80",
+            ImageUrl = "/images/cars/audi-a4.jpg",
             Description = "Premium sedan with virtual cockpit, quattro drive, LED matrix headlights and a refined, quiet ride." },
         new() { Make = "Mercedes-Benz", Model = "V-Class", Year = 2022, ListingType = ListingType.Rent, DailyRate = 120, Mileage = 30000, FuelType = FuelType.Diesel, Transmission = TransmissionType.Automatic, BodyType = BodyType.Van, Seats = 8, Color = "Black",
-            ImageUrl = "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=900&q=80",
+            ImageUrl = "/images/cars/mercedes-benz-v-class.jpg",
             Description = "Spacious 8-seater luxury van, ideal for families, airport transfers and group trips." },
         new() { Make = "Honda", Model = "Civic", Year = 2023, ListingType = ListingType.Sale, Price = 26500, Mileage = 9000, FuelType = FuelType.Hybrid, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "White",
             ImageUrl = "/images/cars/honda-civic.jpg",
