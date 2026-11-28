@@ -21,6 +21,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 
 - [Screenshots](#-screenshots)
 - [Features](#-features)
+- [AI Assistant](#-ai-assistant)
 - [Tech Stack](#-tech-stack)
 - [Getting Started](#-getting-started)
 - [Demo Accounts](#-demo-accounts)
@@ -48,6 +49,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 
 ### 👤 For customers
 
+- **🤖 AI shopping assistant** — a chat on every page that understands Arabic and English, searches the real inventory, checks rental availability and calculates prices, then shows car cards with links to book or buy (see [AI Assistant](#-ai-assistant)).
 - **Modern landing page** — hero search (buy or rent), featured cars, rental offers, live statistics and popular makes.
 - **Car catalogue** — filter by listing type (buy / rent), make, body type, fuel, transmission and price range; sort by newest, price, year or mileage; paginated results.
 - **Car details** — full specifications, sale price and/or daily rate, and similar-car suggestions.
@@ -72,6 +74,69 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 
 ---
 
+## 🤖 AI Assistant
+
+Click **Ask AI** in the bottom-right corner of any page and describe what you need, for example:
+
+> *"I need a family SUV for rent from Thursday to Sunday, around $70 a day"* — or in Arabic: *"أريد سيارة اقتصادية للإيجار لمدة أسبوع"*
+
+The assistant answers with **real cars from the database**, checks that they're free on your dates, calculates the total price, and shows car cards with **Book now** / **Make an offer** links.
+
+### How it works — tool calling (an AI agent)
+
+The language model never invents inventory. It decides which of these C# functions to call, the app runs them against the database, and the model writes its answer from the results:
+
+| Tool | What it does |
+|---|---|
+| `search_cars` | Filters available cars by listing type, make, body type, fuel, gearbox, seats, max price or max daily rate |
+| `get_car_details` | Full specifications and description of one car (by id or by name) |
+| `check_rental_availability` | Validates the dates, detects overlapping bookings and calculates the total — the same rules as the booking page (by id or by name) |
+| `get_inventory_overview` | Counts, brands, body types, fuel types and price ranges of the whole inventory |
+
+Code: [`Services/Assistant/`](Services/Assistant) (tools, engines, prompt) and [`Controllers/AssistantController.cs`](Controllers/AssistantController.cs).
+
+### Making a small model reliable
+
+A 3B model runs on an ordinary laptop but makes more mistakes than a large one, so the app adds guardrails in code instead of trusting the prompt alone:
+
+- **Topic filter** — before answering, a quick classification call (Ollama *structured output* with a JSON schema: `cars` / `chat` / `unrelated`) declines unrelated requests such as poems or homework, in the customer's language.
+- **Ready-made prices** — every car returned by a tool carries a `price_text` such as *"$58,900 (for sale only, not for rent)"*, which the model copies, so it can't invent a missing rental rate.
+- **Cars by name** — tools accept `car_name` as well as `car_id`, so the model doesn't need to chain a search to find an id (and never guesses one).
+- **Security** — anti-forgery token on every request, 40 messages per hour per visitor, 1,000-character messages, and only site-relative links are rendered in the chat.
+
+### Engines
+
+The engine is chosen by `Assistant:Provider` in `appsettings.json`:
+
+| Provider | Model | Cost | Needs |
+|---|---|---|---|
+| **`Ollama`** *(default)* | Qwen 2.5 3B, running **locally** | Free | [Ollama](https://ollama.com) installed; works offline |
+| `Anthropic` | Claude Opus 5.5 | Pay per use | An Anthropic API key |
+
+### Setup — free local model (Ollama)
+
+1. Install **Ollama** from [ollama.com/download](https://ollama.com/download) (Windows, macOS or Linux).
+2. Download the model once (~1.9 GB):
+   ```bash
+   ollama pull qwen2.5:3b
+   ```
+3. Run the site (`dotnet run` or F5). Ollama runs in the background automatically after installation.
+
+> 💡 On a stronger machine (16 GB+ RAM or a GPU with 6 GB+), the larger model gives more accurate answers: `ollama pull qwen2.5:7b` and set `"Ollama": { "Model": "qwen2.5:7b" }` in `appsettings.json`.
+>
+> If Ollama isn't running, the site works normally and the chat shows a message explaining what to start.
+
+### Setup — Claude (optional)
+
+1. Create an API key at [platform.claude.com](https://platform.claude.com).
+2. Store it with .NET User Secrets (it stays on your machine and is never committed):
+   ```bash
+   dotnet user-secrets set "Anthropic:ApiKey" "sk-ant-..."
+   ```
+3. Set `"Assistant": { "Provider": "Anthropic" }` in `appsettings.json`.
+
+---
+
 ## 🧰 Tech Stack
 
 | Layer | Technology |
@@ -80,6 +145,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 | Data access | Entity Framework Core 9 |
 | Database | SQLite (zero setup — created automatically) |
 | Authentication | ASP.NET Core Identity with role-based authorization (`Admin`, `Customer`) |
+| AI | Tool-calling assistant: local **Qwen 2.5** via [Ollama](https://ollama.com) (default) or **Claude** via the official [Anthropic C# SDK](https://www.nuget.org/packages/Anthropic) |
 | Front end | Razor views, Bootstrap 5.3, Bootstrap Icons, jQuery Validation, Google Font *Poppins* |
 | Architecture | MVC with an **Admin Area**, view models, server- and client-side validation, anti-forgery protection on all forms |
 
@@ -178,13 +244,15 @@ CarSellingAndRental/
 │   └── Admin/                  # Admin panel (requires the "Admin" role)
 │       ├── Controllers/        # Dashboard, Cars, Rentals, Purchases, Users, Messages
 │       └── Views/              # Admin views + _AdminLayout (sidebar layout)
-├── Controllers/                # Home, Cars, Rentals, Purchases, Account
+├── Controllers/                # Home, Cars, Rentals, Purchases, Account, Assistant (AI chat API)
 ├── Data/
 │   ├── ApplicationDbContext.cs # EF Core context (Identity + domain tables)
 │   ├── DbSeeder.cs             # Demo-database copy, roles, admin and 36 sample cars
 │   └── carhub-demo.db          # Ready-made demo database (36 cars + demo admin)
 ├── Helpers/
 │   └── DisplayHelpers.cs       # Enum display names, status badges, money formatting
+├── Services/
+│   └── Assistant/              # AI assistant: tools, Ollama + Claude engines, shared prompt
 ├── Models/
 │   ├── Car.cs                  # Car listing (sale, rent or both)
 │   ├── Rental.cs               # Rental booking
@@ -197,6 +265,7 @@ CarSellingAndRental/
 ├── wwwroot/
 │   ├── css/                    # site.css (public site) and admin.css (admin panel)
 │   ├── js/site.js              # Live rental pricing, confirmations, form helpers
+│   ├── js/assistant.js         # AI chat widget
 │   └── images/cars/            # Photos of all 36 sample cars (bundled, no hotlinking)
 ├── docs/screenshots/           # Images used in this README
 ├── appsettings.json

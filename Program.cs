@@ -1,4 +1,6 @@
+using Anthropic;
 using CarSellingAndRental.Data;
+using CarSellingAndRental.Services.Assistant;
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -26,6 +28,28 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddControllersWithViews();
+
+// AI assistant. "Assistant:Provider" picks the engine:
+//   "Ollama"    - free local model (default); needs Ollama running with the model from "Ollama:Model".
+//   "Anthropic" - Claude; the API key comes from User Secrets ("Anthropic:ApiKey") or the ANTHROPIC_API_KEY
+//                 environment variable, never from appsettings.json.
+builder.Services.AddMemoryCache();
+builder.Services.AddScoped<CarAssistantTools>();
+if (string.Equals(builder.Configuration["Assistant:Provider"], "Anthropic", StringComparison.OrdinalIgnoreCase))
+{
+    var anthropicKey = builder.Configuration["Anthropic:ApiKey"] ?? Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
+    if (!string.IsNullOrWhiteSpace(anthropicKey))
+        builder.Services.AddSingleton(new AnthropicClient { ApiKey = anthropicKey });
+    builder.Services.AddScoped<IAssistantEngine, ClaudeAssistantEngine>();
+}
+else
+{
+    builder.Services.AddHttpClient<IAssistantEngine, OllamaAssistantEngine>(http =>
+    {
+        http.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"] ?? "http://localhost:11434/");
+        http.Timeout = TimeSpan.FromMinutes(3);
+    });
+}
 
 var app = builder.Build();
 
