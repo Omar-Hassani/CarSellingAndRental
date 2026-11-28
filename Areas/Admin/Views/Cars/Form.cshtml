@@ -53,9 +53,23 @@
                         <input asp-for="Car.Color" class="form-control" />
                     </div>
                     <div class="col-12">
-                        <label asp-for="Car.Description" class="form-label"></label>
+                        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-2">
+                            <label asp-for="Car.Description" class="form-label mb-0"></label>
+                            <div class="ai-tool d-flex align-items-center gap-2">
+                                <select id="ai-style" class="form-select form-select-sm" aria-label="Writing style">
+                                    <option value="professional">Professional</option>
+                                    <option value="friendly">Friendly</option>
+                                    <option value="short">Short</option>
+                                </select>
+                                <button type="button" id="ai-describe" class="btn btn-sm btn-ai">
+                                    <span class="label"><i class="bi bi-stars me-1"></i>Write with AI</span>
+                                    <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>Writing…</span>
+                                </button>
+                            </div>
+                        </div>
                         <textarea asp-for="Car.Description" class="form-control" rows="5"></textarea>
                         <span asp-validation-for="Car.Description"></span>
+                        <div id="ai-describe-note" class="ai-note d-none"></div>
                     </div>
                 </div>
             </div>
@@ -81,6 +95,14 @@
                         <label asp-for="Car.DailyRate" class="form-label">Daily rate ($)</label>
                         <input asp-for="Car.DailyRate" class="form-control" step="1" />
                         <span asp-validation-for="Car.DailyRate"></span>
+                    </div>
+                    <div class="col-12">
+                        <button type="button" id="ai-price" class="btn btn-sm btn-ai">
+                            <span class="label"><i class="bi bi-graph-up-arrow me-1"></i>Suggest prices (AI)</span>
+                            <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>Comparing…</span>
+                        </button>
+                        <span class="form-text ms-2">Compares this car with the most similar cars in your inventory (k-nearest neighbours).</span>
+                        <div id="ai-price-result" class="row g-3 mt-1"></div>
                     </div>
                     <div class="col-12 d-flex flex-wrap gap-4">
                         <div class="form-check form-switch">
@@ -122,4 +144,6 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>window.carId = @(isEdit ? Model.Car.Id : "null");</script>
+    <script src="~/js/admin-ai.js" asp-append-version="true"></script>
 }

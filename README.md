@@ -23,6 +23,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 - [Features](#-features)
 - [AI Assistant](#-ai-assistant)
 - [AI Smart Search](#-ai-smart-search)
+- [AI Tools for Admins](#️-ai-tools-for-admins)
 - [Tech Stack](#-tech-stack)
 - [Getting Started](#-getting-started)
 - [Demo Accounts](#-demo-accounts)
@@ -52,6 +53,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 
 - **🤖 AI shopping assistant** — a chat on every page that understands Arabic and English, searches the real inventory, checks rental availability and calculates prices, then shows car cards with links to book or buy (see [AI Assistant](#-ai-assistant)).
 - **✨ AI smart search** — describe the car you want in one sentence (English or Arabic) and the site applies the right filters (see [AI Smart Search](#-ai-smart-search)).
+- **🛠️ AI tools for admins** — write fact-checked listing descriptions with AI and get sale-price / daily-rate suggestions from a k-nearest-neighbours model (see [AI Tools for Admins](#️-ai-tools-for-admins)).
 - **Modern landing page** — hero search (buy or rent), featured cars, rental offers, live statistics and popular makes.
 - **Car catalogue** — filter by listing type (buy / rent), make, body type, fuel, transmission and price range; sort by newest, price, year or mileage; paginated results.
 - **Car details** — full specifications, sale price and/or daily rate, and similar-car suggestions.
@@ -157,6 +159,30 @@ The sentence is turned into the normal filters of the Cars page, so results, pag
 | **Verification** | An AI filter is accepted only if its evidence really appears in the sentence, isn't a generic word ("car", "سيارة"), adds words the rules didn't already understand, and — for prices — contains a number. Brands, models and buy/rent come from the rules only. |
 
 If the AI engine is offline, smart search still works with the rules alone and says so on the page.
+
+---
+
+## 🛠️ AI Tools for Admins
+
+Two helpers on the **Add / Edit car** form of the admin panel:
+
+### ✍️ Write with AI — listing descriptions
+
+Fill in the car details, pick a style (**Professional**, **Friendly** or **Short**) and click **Write with AI**. The model writes the description from the form fields only, and then [`DescriptionRules`](Services/AdminAi/CarDescriptionWriter.cs) **fact-checks** it:
+
+- every number in the text must come from the details (year, mileage, seats, or the model name such as *CX-5*);
+- equipment and history claims that the form doesn't contain (sunroof, leather, navigation, warranty, "one owner", "accident-free"...) are rejected;
+- if the check fails, the model gets its text back with the list of problems and rewrites it (up to 3 attempts). Any remaining issue is shown to the admin.
+
+### 📈 Suggest prices — k-nearest neighbours (machine learning)
+
+**Suggest prices** proposes a sale price and a daily rate with [`PriceEstimator`](Services/AdminAi/PriceEstimator.cs), a **KNN** algorithm that runs on the inventory — no language model involved:
+
+1. Each car is compared on year, mileage, seats, body type, brand, model, fuel and gearbox, plus a **brand price level learned from the data** (each brand's median price ÷ the median of all cars), so a Kia isn't compared with a Porsche.
+2. The 5 nearest cars are taken; their prices are adjusted for the difference in age (−8% a year for sale, −4% for rent) and mileage.
+3. The suggestion is their weighted average (closer cars count more), shown with a range, the comparable cars and a **confidence** level. When the inventory has no really similar car, confidence is *Low* and the page says so.
+
+One click on **Use** copies the suggestion into the price field.
 
 ---
 
@@ -276,7 +302,8 @@ CarSellingAndRental/
 │   └── DisplayHelpers.cs       # Enum display names, status badges, money formatting
 ├── Services/
 │   ├── Assistant/              # AI assistant: tools, Ollama + Claude engines, shared prompt
-│   └── SmartSearch/            # AI smart search: rules + AI (structured output) + verification
+│   ├── SmartSearch/            # AI smart search: rules + AI (structured output) + verification
+│   └── AdminAi/                # Admin tools: fact-checked description writer, KNN price estimator
 ├── Models/
 │   ├── Car.cs                  # Car listing (sale, rent or both)
 │   ├── Rental.cs               # Rental booking

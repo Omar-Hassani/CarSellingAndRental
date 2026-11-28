@@ -1,5 +1,6 @@
 using Anthropic;
 using CarSellingAndRental.Data;
+using CarSellingAndRental.Services.AdminAi;
 using CarSellingAndRental.Services.Assistant;
 using CarSellingAndRental.Services.SmartSearch;
 using CarSellingAndRental.Models;
@@ -43,6 +44,7 @@ if (string.Equals(builder.Configuration["Assistant:Provider"], "Anthropic", Stri
         builder.Services.AddSingleton(new AnthropicClient { ApiKey = anthropicKey });
     builder.Services.AddScoped<IAssistantEngine, ClaudeAssistantEngine>();
     builder.Services.AddScoped<ISmartSearchParser, ClaudeSmartSearchParser>();
+    builder.Services.AddScoped<ICarDescriptionWriter, ClaudeDescriptionWriter>();
 }
 else
 {
@@ -53,7 +55,11 @@ else
     }
     builder.Services.AddHttpClient<IAssistantEngine, OllamaAssistantEngine>(http => ConfigureOllama(http, TimeSpan.FromMinutes(3)));
     builder.Services.AddHttpClient<ISmartSearchParser, OllamaSmartSearchParser>(http => ConfigureOllama(http, TimeSpan.FromSeconds(60)));
+    builder.Services.AddHttpClient<ICarDescriptionWriter, OllamaDescriptionWriter>(http => ConfigureOllama(http, TimeSpan.FromMinutes(3)));
 }
+
+// Admin AI tools: the price suggestion is a KNN algorithm over the inventory (no language model needed).
+builder.Services.AddScoped<PriceEstimator>();
 
 var app = builder.Build();
 
