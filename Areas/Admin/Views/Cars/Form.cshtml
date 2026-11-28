@@ -133,6 +133,13 @@
                     <input asp-for="Car.ImageUrl" class="form-control" placeholder="https://…" />
                     <span asp-validation-for="Car.ImageUrl"></span>
                 </div>
+                <div class="d-grid mt-3">
+                    <button type="button" id="ai-photo" class="btn btn-ai">
+                        <span class="label"><i class="bi bi-camera me-1"></i>Auto-fill details from photo (AI)</span>
+                        <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>Looking at the photo…</span>
+                    </button>
+                </div>
+                <div id="ai-photo-result"></div>
             </div>
             <div class="d-grid gap-2 mt-4">
                 <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2 me-1"></i>@(isEdit ? "Save Changes" : "Add Car")</button>

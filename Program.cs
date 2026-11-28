@@ -45,6 +45,7 @@ if (string.Equals(builder.Configuration["Assistant:Provider"], "Anthropic", Stri
     builder.Services.AddScoped<IAssistantEngine, ClaudeAssistantEngine>();
     builder.Services.AddScoped<ISmartSearchParser, ClaudeSmartSearchParser>();
     builder.Services.AddScoped<ICarDescriptionWriter, ClaudeDescriptionWriter>();
+    builder.Services.AddScoped<IPhotoAnalyzer, ClaudePhotoAnalyzer>();
 }
 else
 {
@@ -56,6 +57,8 @@ else
     builder.Services.AddHttpClient<IAssistantEngine, OllamaAssistantEngine>(http => ConfigureOllama(http, TimeSpan.FromMinutes(3)));
     builder.Services.AddHttpClient<ISmartSearchParser, OllamaSmartSearchParser>(http => ConfigureOllama(http, TimeSpan.FromSeconds(60)));
     builder.Services.AddHttpClient<ICarDescriptionWriter, OllamaDescriptionWriter>(http => ConfigureOllama(http, TimeSpan.FromMinutes(3)));
+    // The vision model is separate ("Ollama:VisionModel") and slower: loading it and reading an image can take a minute.
+    builder.Services.AddHttpClient<IPhotoAnalyzer, OllamaPhotoAnalyzer>(http => ConfigureOllama(http, TimeSpan.FromMinutes(4)));
 }
 
 // Admin AI tools: the price suggestion is a KNN algorithm over the inventory (no language model needed).

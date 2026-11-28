@@ -53,7 +53,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 
 - **🤖 AI shopping assistant** — a chat on every page that understands Arabic and English, searches the real inventory, checks rental availability and calculates prices, then shows car cards with links to book or buy (see [AI Assistant](#-ai-assistant)).
 - **✨ AI smart search** — describe the car you want in one sentence (English or Arabic) and the site applies the right filters (see [AI Smart Search](#-ai-smart-search)).
-- **🛠️ AI tools for admins** — write fact-checked listing descriptions with AI and get sale-price / daily-rate suggestions from a k-nearest-neighbours model (see [AI Tools for Admins](#️-ai-tools-for-admins)).
+- **🛠️ AI tools for admins** — auto-fill car details from a photo (computer vision), write fact-checked listing descriptions and get sale-price / daily-rate suggestions from a k-nearest-neighbours model (see [AI Tools for Admins](#️-ai-tools-for-admins)).
 - **Modern landing page** — hero search (buy or rent), featured cars, rental offers, live statistics and popular makes.
 - **Car catalogue** — filter by listing type (buy / rent), make, body type, fuel, transmission and price range; sort by newest, price, year or mileage; paginated results.
 - **Car details** — full specifications, sale price and/or daily rate, and similar-car suggestions.
@@ -124,7 +124,11 @@ The engine is chosen by `Assistant:Provider` in `appsettings.json`:
    ```bash
    ollama pull qwen2.5:3b
    ```
-3. Run the site (`dotnet run` or F5). Ollama runs in the background automatically after installation.
+3. *(Optional)* For **auto-fill from photo** in the admin panel, also download the vision model (~3.2 GB):
+   ```bash
+   ollama pull qwen2.5vl:3b
+   ```
+4. Run the site (`dotnet run` or F5). Ollama runs in the background automatically after installation.
 
 > 💡 On a stronger machine (16 GB+ RAM or a GPU with 6 GB+), the larger model gives more accurate answers: `ollama pull qwen2.5:7b` and set `"Ollama": { "Model": "qwen2.5:7b" }` in `appsettings.json`.
 >
@@ -164,7 +168,7 @@ If the AI engine is offline, smart search still works with the rules alone and s
 
 ## 🛠️ AI Tools for Admins
 
-Two helpers on the **Add / Edit car** form of the admin panel:
+Three helpers on the **Add / Edit car** form of the admin panel:
 
 ### ✍️ Write with AI — listing descriptions
 
@@ -183,6 +187,17 @@ Fill in the car details, pick a style (**Professional**, **Friendly** or **Short
 3. The suggestion is their weighted average (closer cars count more), shown with a range, the comparable cars and a **confidence** level. When the inventory has no really similar car, confidence is *Low* and the page says so.
 
 One click on **Use** copies the suggestion into the price field.
+
+### 📷 Auto-fill from photo — computer vision
+
+Choose the car's photo and click **Auto-fill details from photo**. A vision model ([`PhotoAnalyzer`](Services/AdminAi/PhotoAnalyzer.cs)) recognises the **make, model, approximate year, body type, colour and typical seats** and fills them into the form; the filled fields are highlighted and can be undone with one click.
+
+- The photo is resized in the browser (max 768 px) before upload, and the server accepts only real JPG/PNG/WEBP/GIF data (checked by file signature), up to 5 MB.
+- The answer is a JSON form (*structured output*) and every value is validated: years must be plausible, colours and body types come from fixed lists, and known brands are matched to the inventory's spelling.
+- With a *low-confidence* answer only the general details (brand, body type, colour) are filled — a guessed model or year would mislead more than help.
+- Only uploaded files or the site's own images are analysed; the server never downloads photos from other websites.
+
+Setup (local, free): `ollama pull qwen2.5vl:3b` (~3.2 GB). The vision model is set by `"Ollama": { "VisionModel": "qwen2.5vl:3b" }`.
 
 ---
 
@@ -303,7 +318,7 @@ CarSellingAndRental/
 ├── Services/
 │   ├── Assistant/              # AI assistant: tools, Ollama + Claude engines, shared prompt
 │   ├── SmartSearch/            # AI smart search: rules + AI (structured output) + verification
-│   └── AdminAi/                # Admin tools: fact-checked description writer, KNN price estimator
+│   └── AdminAi/                # Admin tools: photo recognition, fact-checked descriptions, KNN prices
 ├── Models/
 │   ├── Car.cs                  # Car listing (sale, rent or both)
 │   ├── Rental.cs               # Rental booking

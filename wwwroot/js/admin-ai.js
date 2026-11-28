@@ -90,6 +90,70 @@
         }
     });
 
+    // ---- Auto-fill from photo ----
+    const photoBtn = document.getElementById('ai-photo');
+    const photoResult = document.getElementById('ai-photo-result');
+    let undo = null;
+
+    // Shrinks the photo in the browser (max 768 px): the vision model reads it much faster and still recognises the car.
+    const resized = file => new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+            const scale = Math.min(1, 768 / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(img.src);
+            resolve(canvas.toDataURL('image/jpeg', 0.9));
+        };
+        img.onerror = () => reject(new Error('This file is not an image the browser can read.'));
+        img.src = URL.createObjectURL(file);
+    });
+
+    photoBtn?.addEventListener('click', async () => {
+        const file = form.querySelector('[name="ImageFile"]')?.files?.[0];
+        const url = field('ImageUrl').value.trim();
+        if (!file && !url) { photoResult.innerHTML = '<div class="ai-note ai-note-warn">Choose a photo first.</div>'; return; }
+        try {
+            const body = file ? { imageBase64: await resized(file) } : { imageUrl: url };
+            const facts = await post('/Admin/AiTools/Photo', body, photoBtn);
+            if (!facts.isCar) {
+                photoResult.innerHTML = `<div class="ai-note ai-note-warn">${escapeHtml(facts.note || "The photo doesn't seem to show a car.")}</div>`;
+                return;
+            }
+
+            // Fill the form, remembering the old values so the admin can undo.
+            const map = { Make: facts.make, Model: facts.model, Year: facts.year, BodyType: facts.bodyType, FuelType: facts.fuelType, Seats: facts.seats, Color: facts.color };
+            undo = [];
+            const filled = [];
+            for (const [name, value] of Object.entries(map)) {
+                const input = field(name);
+                if (value === null || value === undefined || !input) continue;
+                undo.push([input, input.value]);
+                input.value = value;
+                input.classList.add('ai-filled');
+                filled.push(`${name.replace('Type', ' type')}: <strong>${escapeHtml(value)}</strong>`);
+            }
+            photoResult.innerHTML = `
+                <div class="ai-note ai-note-${facts.confidence === 'low' ? 'warn' : 'ok'}">
+                    <div class="mb-1"><i class="bi bi-stars me-1"></i>Filled from the photo (${escapeHtml(facts.confidence)} confidence) - please check before saving:</div>
+                    <div>${filled.join(' · ') || 'nothing could be recognised'}</div>
+                    ${facts.note ? `<div class="mt-1">${escapeHtml(facts.note)}</div>` : ''}
+                    <button type="button" class="btn btn-link btn-sm p-0 mt-1" id="ai-photo-undo">Undo</button>
+                </div>`;
+        } catch (e) {
+            photoResult.innerHTML = `<div class="ai-note ai-note-error">${escapeHtml(e.message)}</div>`;
+        }
+    });
+
+    photoResult?.addEventListener('click', e => {
+        if (e.target.id !== 'ai-photo-undo' || !undo) return;
+        undo.forEach(([input, value]) => { input.value = value; input.classList.remove('ai-filled'); });
+        undo = null;
+        photoResult.innerHTML = '';
+    });
+
     priceResult?.addEventListener('click', e => {
         const btn = e.target.closest('[data-apply]');
         if (!btn) return;

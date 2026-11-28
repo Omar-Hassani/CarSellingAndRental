@@ -102,3 +102,4 @@ a.kpi:hover { box-shadow: var(--shadow); color: inherit; }
 .ai-comparables { list-style: none; padding: 0; margin: .5rem 0 0; font-size: .8rem; }
 .ai-comparables li { display: flex; flex-direction: column; padding: .35rem 0; border-top: 1px dashed #fdba74; }
 .ai-comparables li span { color: #475569; }
+.ai-filled { border-color: #fb923c !important; background: #fff7ed !important; box-shadow: 0 0 0 3px rgba(249, 115, 22, .12); }
