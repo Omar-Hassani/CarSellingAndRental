@@ -424,3 +424,35 @@ main:has(.auth-wrap) + .site-footer { margin-top: 0; }
 }
 .assistant-send:disabled { opacity: .5; }
 .assistant-footnote { font-size: .7rem; color: var(--muted); text-align: center; padding: 0 .75rem .6rem; background: var(--surface); }
+
+/* ---------- AI smart search ---------- */
+.smart-search-label { font-size: .85rem; font-weight: 600; color: var(--accent-dark); margin-bottom: .5rem; }
+.smart-search {
+    display: flex; align-items: center; gap: .5rem;
+    background: #fff; border: 2px solid var(--accent-soft); border-radius: 14px; padding: .35rem .35rem .35rem .9rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+.smart-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(249, 115, 22, .12); }
+.smart-search-icon { color: var(--accent); font-size: 1.2rem; }
+.smart-search .form-control { border: 0; box-shadow: none; padding-left: .25rem; min-width: 0; }
+.smart-search .btn { border-radius: 10px; white-space: nowrap; padding: .55rem 1.1rem; }
+.smart-search .busy { display: none; }
+.smart-search.is-busy .label { display: none; }
+.smart-search.is-busy .busy { display: inline; }
+.search-divider { display: flex; align-items: center; gap: .75rem; color: #94a3b8; font-size: .8rem; margin: 1.1rem 0 .9rem; }
+.search-divider::before, .search-divider::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }
+.ai-understood {
+    display: flex; gap: .75rem; align-items: flex-start;
+    background: var(--accent-soft); border: 1px solid #fed7aa; border-radius: 12px; padding: .8rem 1rem; margin-bottom: 1rem;
+}
+.ai-understood > i { color: var(--accent); font-size: 1.2rem; line-height: 1.4; }
+.ai-understood.ai-basic { background: #f8fafc; border-color: #e2e8f0; }
+.ai-understood.ai-basic > i { color: #64748b; }
+.ai-chip {
+    display: inline-block; background: #fff; border: 1px solid #fdba74; color: var(--ink);
+    border-radius: 999px; padding: .15rem .65rem; font-size: .8rem; font-weight: 500; margin: 0 .25rem .25rem 0;
+}
+@media (max-width: 575.98px) {
+    .smart-search .btn .label i { margin: 0 !important; }
+    .smart-search .form-control::placeholder { font-size: .8rem; }
+}

@@ -1,13 +1,16 @@
 using CarSellingAndRental.Data;
 using CarSellingAndRental.Models;
+using CarSellingAndRental.Services.SmartSearch;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace CarSellingAndRental.Controllers;
 
 public class CarsController : Controller
 {
     private const int PageSize = 9;
+    private const int MaxSmartSearchesPerHour = 60;
     private readonly ApplicationDbContext _db;
 
     public CarsController(ApplicationDbContext db)
@@ -36,6 +39,7 @@ public class CarsController : Controller
         if (filter.Body.HasValue) query = query.Where(c => c.BodyType == filter.Body);
         if (filter.Fuel.HasValue) query = query.Where(c => c.FuelType == filter.Fuel);
         if (filter.Transmission.HasValue) query = query.Where(c => c.Transmission == filter.Transmission);
+        if (filter.MinSeats.HasValue) query = query.Where(c => c.Seats >= filter.MinSeats);
 
         // Price filters apply to the daily rate when browsing rentals, otherwise the sale price.
         var byRate = filter.Type == ListingType.Rent;
@@ -60,6 +64,43 @@ public class CarsController : Controller
         filter.Makes = await _db.Cars.Where(c => c.IsAvailable).Select(c => c.Make).Distinct().OrderBy(m => m).ToListAsync();
 
         return View(filter);
+    }
+
+    // AI smart search: the sentence becomes normal filters, so the results page, paging and the filter form all keep working.
+    [HttpGet]
+    public async Task<IActionResult> Smart(string? text, [FromServices] ISmartSearchParser parser,
+        [FromServices] IMemoryCache cache, [FromServices] ILogger<CarsController> logger, CancellationToken ct)
+    {
+        text = text?.Trim();
+        if (string.IsNullOrEmpty(text)) return RedirectToAction(nameof(Index));
+        if (text.Length > SmartSearchForm.MaxTextLength) text = text[..SmartSearchForm.MaxTextLength];
+
+        var cars = await _db.Cars.Where(c => c.IsAvailable).Select(c => new CarName(c.Make, c.Model)).Distinct().ToListAsync(ct);
+        var context = new SmartSearchContext(cars.Select(c => c.Make).Distinct().Order().ToList(), cars);
+
+        var rateKey = $"smart-search-rate:{HttpContext.Connection.RemoteIpAddress}";
+        var count = cache.GetOrCreate(rateKey, e => { e.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1); return new int[1]; })!;
+
+        CarFilterViewModel f;
+        try
+        {
+            if (Interlocked.Increment(ref count[0]) > MaxSmartSearchesPerHour)
+                throw new SmartSearchUnavailableException("Too many AI searches from this visitor.");
+            f = await parser.ParseAsync(text, context, ct);
+        }
+        catch (SmartSearchUnavailableException ex)
+        {
+            // Without the AI the keyword rules still understand most searches.
+            logger.LogWarning(ex, "AI smart search unavailable, using keyword rules only");
+            f = SmartSearchRules.Extract(text, context);
+            f.AiFailed = true;
+        }
+
+        return RedirectToAction(nameof(Index), new
+        {
+            ai = f.Ai, aiFailed = f.AiFailed ? true : (bool?)null, q = f.Q, make = f.Make, type = f.Type, body = f.Body, fuel = f.Fuel,
+            transmission = f.Transmission, minSeats = f.MinSeats, minPrice = f.MinPrice, maxPrice = f.MaxPrice, sort = f.Sort,
+        });
     }
 
     public async Task<IActionResult> Details(int id)

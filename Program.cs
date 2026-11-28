@@ -1,6 +1,7 @@
 using Anthropic;
 using CarSellingAndRental.Data;
 using CarSellingAndRental.Services.Assistant;
+using CarSellingAndRental.Services.SmartSearch;
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -41,14 +42,17 @@ if (string.Equals(builder.Configuration["Assistant:Provider"], "Anthropic", Stri
     if (!string.IsNullOrWhiteSpace(anthropicKey))
         builder.Services.AddSingleton(new AnthropicClient { ApiKey = anthropicKey });
     builder.Services.AddScoped<IAssistantEngine, ClaudeAssistantEngine>();
+    builder.Services.AddScoped<ISmartSearchParser, ClaudeSmartSearchParser>();
 }
 else
 {
-    builder.Services.AddHttpClient<IAssistantEngine, OllamaAssistantEngine>(http =>
+    void ConfigureOllama(HttpClient http, TimeSpan timeout)
     {
         http.BaseAddress = new Uri(builder.Configuration["Ollama:BaseUrl"] ?? "http://localhost:11434/");
-        http.Timeout = TimeSpan.FromMinutes(3);
-    });
+        http.Timeout = timeout;
+    }
+    builder.Services.AddHttpClient<IAssistantEngine, OllamaAssistantEngine>(http => ConfigureOllama(http, TimeSpan.FromMinutes(3)));
+    builder.Services.AddHttpClient<ISmartSearchParser, OllamaSmartSearchParser>(http => ConfigureOllama(http, TimeSpan.FromSeconds(60)));
 }
 
 var app = builder.Build();

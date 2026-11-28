@@ -59,3 +59,10 @@ document.addEventListener('submit', e => {
         if (url.value) preview.src = url.value;
     });
 })();
+
+// AI smart search: show a "Thinking…" state while the model reads the sentence.
+document.querySelectorAll('[data-smart-search]').forEach(form => {
+    form.addEventListener('submit', () => form.classList.add('is-busy'));
+});
+// Coming back with the browser's Back button shouldn't leave the button spinning.
+window.addEventListener('pageshow', () => document.querySelectorAll('[data-smart-search]').forEach(f => f.classList.remove('is-busy')));

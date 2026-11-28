@@ -13,9 +13,25 @@
     string PageUrl(int page) => Url.Action("Index", new
     {
         q = Model.Q, make = Model.Make, type = Model.Type, body = Model.Body, fuel = Model.Fuel,
-        transmission = Model.Transmission, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice,
-        sort = Model.Sort, page
+        transmission = Model.Transmission, minSeats = Model.MinSeats, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice,
+        sort = Model.Sort, ai = Model.Ai, page
     })!;
+
+    // Chips that show which filters the AI picked from the sentence.
+    var perDay = Model.Type == ListingType.Rent ? "/day" : "";
+    var aiChips = new List<string>();
+    if (Model.Type == ListingType.Sale) aiChips.Add("To buy");
+    if (Model.Type == ListingType.Rent) aiChips.Add("To rent");
+    if (Model.Make is not null) aiChips.Add(Model.Make);
+    if (Model.Q is not null) aiChips.Add($"\"{Model.Q}\"");
+    if (Model.Body is not null) aiChips.Add(Model.Body.ToString()!);
+    if (Model.Fuel is not null) aiChips.Add(Model.Fuel.ToString()!);
+    if (Model.Transmission is not null) aiChips.Add(Model.Transmission.ToString()!);
+    if (Model.MinSeats is not null) aiChips.Add($"{Model.MinSeats}+ seats");
+    if (Model.MinPrice is not null) aiChips.Add($"from {Model.MinPrice.Money()}{perDay}");
+    if (Model.MaxPrice is not null) aiChips.Add($"up to {Model.MaxPrice.Money()}{perDay}");
+    var sortNames = new Dictionary<string, string> { ["price_asc"] = "Cheapest first", ["price_desc"] = "Most expensive first", ["year"] = "Newest models first", ["mileage"] = "Lowest mileage first" };
+    if (sortNames.TryGetValue(Model.Sort, out var sortName)) aiChips.Add(sortName);
 }
 
 <section class="page-header">
@@ -84,6 +100,15 @@
                         }
                     </select>
 
+                    <h6>Seats</h6>
+                    <select name="minSeats" class="form-select">
+                        <option value="">Any</option>
+                        @foreach (var s in new[] { 4, 5, 7, 8 })
+                        {
+                            <option value="@s" selected="@(s == Model.MinSeats)">@s+ seats</option>
+                        }
+                    </select>
+
                     <h6>@priceLabel</h6>
                     <div class="d-flex gap-2">
                         <input type="number" name="minPrice" value="@Model.MinPrice" min="0" class="form-control" placeholder="Min" />
@@ -99,6 +124,33 @@
             </aside>
 
             <div class="col-lg-9">
+                <div class="mb-3"><partial name="_SmartSearch" model="Model.Ai" /></div>
+                @if (Model.Ai is not null)
+                {
+                    {
+                        <div class="ai-understood @(Model.AiFailed ? "ai-basic" : "")">
+                            <i class="bi @(Model.AiFailed ? "bi-lightning-charge" : "bi-stars")"></i>
+                            <div>
+                                <div class="small text-muted mb-1">
+                                    @(Model.AiFailed ? "Quick search" : "AI") understood <strong dir="auto">"@Model.Ai"</strong> as:
+                                    @if (Model.AiFailed)
+                                    {
+                                        <span class="d-block">(the AI engine is offline, so only common keywords were recognised)</span>
+                                    }
+                                </div>
+                                @if (aiChips.Count == 0)
+                                {
+                                    <span class="text-muted small">no specific filters - showing all cars.</span>
+                                }
+                                @foreach (var chip in aiChips)
+                                {
+                                    <span class="ai-chip">@chip</span>
+                                }
+                                <a asp-action="Index" class="small ms-1">Clear</a>
+                            </div>
+                        </div>
+                    }
+                }
                 <div class="results-bar">
                     <div class="count">Showing <strong>@Model.TotalCount</strong> @(Model.TotalCount == 1 ? "car" : "cars")</div>
                     <div class="d-flex align-items-center gap-2">

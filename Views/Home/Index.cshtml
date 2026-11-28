@@ -21,6 +21,9 @@
 
 <div class="container">
     <div class="search-panel">
+        <div class="smart-search-label"><i class="bi bi-stars me-1"></i>New: just describe the car you want - in English or Arabic</div>
+        <partial name="_SmartSearch" model="@((string?)null)" />
+        <div class="search-divider"><span>or use filters</span></div>
         <ul class="nav nav-pills mb-3 gap-2" role="tablist">
             <li class="nav-item"><button class="nav-link active" data-type="Sale" type="button">Buy</button></li>
             <li class="nav-item"><button class="nav-link" data-type="Rent" type="button">Rent</button></li>

@@ -13,8 +13,14 @@ public class CarFilterViewModel
     public TransmissionType? Transmission { get; set; }
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }
+    public int? MinSeats { get; set; }
     public string Sort { get; set; } = "newest";
     public int Page { get; set; } = 1;
+
+    /// <summary>The sentence typed into AI smart search, shown above the results it produced.</summary>
+    public string? Ai { get; set; }
+    /// <summary>Set when AI smart search couldn't run (for example the local model isn't started).</summary>
+    public bool AiFailed { get; set; }
 
     public List<Car> Cars { get; set; } = new();
     public List<string> Makes { get; set; } = new();

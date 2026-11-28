@@ -22,6 +22,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 - [Screenshots](#-screenshots)
 - [Features](#-features)
 - [AI Assistant](#-ai-assistant)
+- [AI Smart Search](#-ai-smart-search)
 - [Tech Stack](#-tech-stack)
 - [Getting Started](#-getting-started)
 - [Demo Accounts](#-demo-accounts)
@@ -50,6 +51,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 ### 👤 For customers
 
 - **🤖 AI shopping assistant** — a chat on every page that understands Arabic and English, searches the real inventory, checks rental availability and calculates prices, then shows car cards with links to book or buy (see [AI Assistant](#-ai-assistant)).
+- **✨ AI smart search** — describe the car you want in one sentence (English or Arabic) and the site applies the right filters (see [AI Smart Search](#-ai-smart-search)).
 - **Modern landing page** — hero search (buy or rent), featured cars, rental offers, live statistics and popular makes.
 - **Car catalogue** — filter by listing type (buy / rent), make, body type, fuel, transmission and price range; sort by newest, price, year or mileage; paginated results.
 - **Car details** — full specifications, sale price and/or daily rate, and similar-car suggestions.
@@ -133,7 +135,28 @@ The engine is chosen by `Assistant:Provider` in `appsettings.json`:
    ```bash
    dotnet user-secrets set "Anthropic:ApiKey" "sk-ant-..."
    ```
-3. Set `"Assistant": { "Provider": "Anthropic" }` in `appsettings.json`.
+3. Set `"Assistant": { "Provider": "Anthropic" }` in `appsettings.json`. Both the assistant and AI smart search then use Claude.
+
+---
+
+## ✨ AI Smart Search
+
+On the home page and the **All Cars** page, shoppers can simply describe what they want, in English or Arabic:
+
+> *"cheap automatic SUV to rent for the weekend"* → **To rent · SUV · Automatic · Cheapest first**
+> *"سيارة عائلية كبيرة للإيجار بأقل من 120 دولار في اليوم"* → **To rent · 7+ seats · up to $120/day**
+
+The sentence is turned into the normal filters of the Cars page, so results, paging, sorting and the filter form all keep working, and the page shows chips with what was understood.
+
+### How it works — a hybrid of rules and AI
+
+| Layer | What it does |
+|---|---|
+| **Rules** ([`SmartSearchRules.cs`](Services/SmartSearch/SmartSearchRules.cs)) | Recognises known English and Arabic words with no AI: brands (also in Arabic, e.g. تويوتا), model names, body types, fuel, gearbox, seats, and prices such as *"under 30k"* or *"بأقل من 30 ألف"*. Precise and instant. |
+| **AI** ([`SmartSearch.cs`](Services/SmartSearch/SmartSearch.cs)) | The model fills a JSON form (*structured output*) listing each filter with the **exact words it comes from**. It covers phrasings the rules don't know, e.g. *"something for off-road adventures"* → SUV. |
+| **Verification** | An AI filter is accepted only if its evidence really appears in the sentence, isn't a generic word ("car", "سيارة"), adds words the rules didn't already understand, and — for prices — contains a number. Brands, models and buy/rent come from the rules only. |
+
+If the AI engine is offline, smart search still works with the rules alone and says so on the page.
 
 ---
 
@@ -252,7 +275,8 @@ CarSellingAndRental/
 ├── Helpers/
 │   └── DisplayHelpers.cs       # Enum display names, status badges, money formatting
 ├── Services/
-│   └── Assistant/              # AI assistant: tools, Ollama + Claude engines, shared prompt
+│   ├── Assistant/              # AI assistant: tools, Ollama + Claude engines, shared prompt
+│   └── SmartSearch/            # AI smart search: rules + AI (structured output) + verification
 ├── Models/
 │   ├── Car.cs                  # Car listing (sale, rent or both)
 │   ├── Rental.cs               # Rental booking
