@@ -1,17 +1,21 @@
 using CarSellingAndRental.Data;
+using CarSellingAndRental.Helpers;
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Areas.Admin.Controllers;
 
 public class RentalsController : AdminControllerBase
 {
     private readonly ApplicationDbContext _db;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public RentalsController(ApplicationDbContext db)
+    public RentalsController(ApplicationDbContext db, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
+        _l = localizer;
     }
 
     public async Task<IActionResult> Index(RentalStatus? status)
@@ -36,14 +40,14 @@ public class RentalsController : AdminControllerBase
                 r.StartDate < rental.EndDate && rental.StartDate < r.EndDate);
             if (clash)
             {
-                TempData["Error"] = "Another confirmed booking overlaps these dates.";
+                TempData["Error"] = _l["Another confirmed booking overlaps these dates."].Value;
                 return RedirectToAction(nameof(Index));
             }
         }
 
         rental.Status = status;
         await _db.SaveChangesAsync();
-        TempData["Success"] = $"Booking #{rental.Id} marked as {status}.";
+        TempData["Success"] = _l["Booking #{0} marked as {1}.", rental.Id, _l.For(status)].Value;
         return RedirectToAction(nameof(Index));
     }
 }

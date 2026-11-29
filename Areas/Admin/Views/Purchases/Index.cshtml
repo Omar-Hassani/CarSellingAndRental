@@ -1,24 +1,24 @@
 @model List<PurchaseRequest>
 @{
-    ViewData["Title"] = "Purchase Requests";
+    ViewData["Title"] = L["Purchase Requests"].Value;
     var current = ViewData["Status"] as PurchaseStatus?;
 }
 
 <div class="filter-tabs">
-    <a asp-action="Index" class="@(current is null ? "active" : "")">All</a>
+    <a asp-action="Index" class="@(current is null ? "active" : "")">@L["All"]</a>
     @foreach (var s in Enum.GetValues<PurchaseStatus>())
     {
-        <a asp-action="Index" asp-route-status="@s" class="@(current == s ? "active" : "")">@s</a>
+        <a asp-action="Index" asp-route-status="@s" class="@(current == s ? "active" : "")">@L.For(s)</a>
     }
 </div>
 
-<div class="alert alert-info border-0 small"><i class="bi bi-info-circle me-1"></i>Marking a request as <strong>Completed</strong> hides the car from the website and rejects other pending offers for it.</div>
+<div class="alert alert-info border-0 small"><i class="bi bi-info-circle me-1"></i>@H["Marking a request as <strong>Completed</strong> hides the car from the website and rejects other pending offers for it."]</div>
 
 <div class="panel">
     <div class="table-responsive">
         <table class="table table-hover">
             <thead>
-                <tr><th>#</th><th>Car</th><th>Customer</th><th>Asking / Offer</th><th>Date</th><th>Status</th><th>Update</th></tr>
+                <tr><th>#</th><th>@L["Car"]</th><th>@L["Customer"]</th><th>@L["Asking / Offer"]</th><th>@L["Date"]</th><th>@L["Status"]</th><th>@L["Update"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var p in Model)
@@ -40,24 +40,24 @@
                             <div class="small text-muted">@(p.Car?.Price.Money())</div>
                             <div class="fw-semibold">@p.OfferPrice.Money()</div>
                         </td>
-                        <td class="small text-muted text-nowrap">@p.CreatedAt.ToLocalTime().ToString("MMM d, yyyy")</td>
-                        <td><span class="badge @p.Status.BadgeClass()">@p.Status</span></td>
+                        <td class="small text-muted text-nowrap">@p.CreatedAt.ToLocalTime().LongDate()</td>
+                        <td><span class="badge @p.Status.BadgeClass()">@L.For(p.Status)</span></td>
                         <td>
                             <form asp-action="UpdateStatus" asp-route-id="@p.Id" method="post" class="d-flex gap-1">
-                                <select name="status" class="form-select form-select-sm status-select">
+                                <select name="status" class="form-select form-select-sm status-select" aria-label="@L["Status"]">
                                     @foreach (var s in Enum.GetValues<PurchaseStatus>())
                                     {
-                                        <option value="@s" selected="@(s == p.Status)">@s</option>
+                                        <option value="@s" selected="@(s == p.Status)">@L.For(s)</option>
                                     }
                                 </select>
-                                <button type="submit" class="btn btn-sm btn-ink"><i class="bi bi-check2"></i></button>
+                                <button type="submit" class="btn btn-sm btn-ink" title="@L["Update"]"><i class="bi bi-check2"></i></button>
                             </form>
                         </td>
                     </tr>
                 }
                 @if (!Model.Any())
                 {
-                    <tr><td colspan="7" class="text-center text-muted py-5">No purchase requests found.</td></tr>
+                    <tr><td colspan="7" class="text-center text-muted py-5">@L["No purchase requests found."]</td></tr>
                 }
             </tbody>
         </table>

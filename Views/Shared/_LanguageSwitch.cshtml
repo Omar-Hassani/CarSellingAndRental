@@ -1,0 +1,13 @@
+@model string
+@* Switches between English and Arabic and comes back to the same page. The label is the other language, written in that language. *@
+@{
+    var target = Languages.IsArabic ? Languages.English : Languages.Arabic;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<form asp-area="" asp-controller="Language" asp-action="Set" method="post" class="d-inline">
+    <input type="hidden" name="culture" value="@target" />
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <button type="submit" class="@Model" title="@L["Switch language"]" lang="@target">
+        <i class="bi bi-translate"></i> @(target == Languages.Arabic ? "العربية" : "English")
+    </button>
+</form>

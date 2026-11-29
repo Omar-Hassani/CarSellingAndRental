@@ -1,12 +1,12 @@
 @model List<PurchaseRequest>
 @{
-    ViewData["Title"] = "My Purchases";
+    ViewData["Title"] = L["My Purchases"].Value;
 }
 
 <section class="page-header">
     <div class="container position-relative">
-        <h1>My Purchase Requests</h1>
-        <p class="mb-0 text-white-50">Follow the status of your offers.</p>
+        <h1>@L["My Purchase Requests"]</h1>
+        <p class="mb-0 text-white-50">@L["Follow the status of your offers."]</p>
     </div>
 </section>
 
@@ -16,9 +16,9 @@
         {
             <div class="empty-state">
                 <i class="bi bi-bag-x"></i>
-                <h5 class="mt-3">No purchase requests yet</h5>
-                <p class="text-muted">Browse our cars for sale and make an offer.</p>
-                <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-accent">Browse Cars for Sale</a>
+                <h5 class="mt-3">@L["No purchase requests yet"]</h5>
+                <p class="text-muted">@L["Browse our cars for sale and make an offer."]</p>
+                <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-accent">@L["Browse Cars for Sale"]</a>
             </div>
         }
         else
@@ -32,20 +32,20 @@
                             <h5 class="mb-0">
                                 <a asp-controller="Cars" asp-action="Details" asp-route-id="@p.CarId" class="text-reset text-decoration-none">@p.Car?.Title</a>
                             </h5>
-                            <span class="badge @p.Status.BadgeClass()">@p.Status</span>
+                            <span class="badge @p.Status.BadgeClass()">@L.For(p.Status)</span>
                         </div>
                         <div class="meta">
-                            Sent @p.CreatedAt.ToLocalTime().ToString("MMM d, yyyy") <span class="mx-2">·</span>
-                            Asking @(p.Car?.Price.Money()) <span class="mx-2">·</span> Request #@p.Id
+                            @L["Sent {0}", p.CreatedAt.ToLocalTime().LongDate()] <span class="mx-2">·</span>
+                            @L["Asking {0}", p.Car?.Price.Money() ?? ""] <span class="mx-2">·</span> @L["Request #{0}", p.Id]
                         </div>
                     </div>
                     <div class="text-end">
-                        <div class="small text-muted">Your offer</div>
+                        <div class="small text-muted">@L["Your Offer"]</div>
                         <div class="price">@p.OfferPrice.Money()</div>
                         @if (p.Status == PurchaseStatus.Pending)
                         {
-                            <form asp-action="Withdraw" asp-route-id="@p.Id" method="post" data-confirm="Withdraw this request?" class="mt-2">
-                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Withdraw</button>
+                            <form asp-action="Withdraw" asp-route-id="@p.Id" method="post" data-confirm="@L["Withdraw this request?"]" class="mt-2">
+                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">@L["Withdraw"]</button>
                             </form>
                         }
                     </div>

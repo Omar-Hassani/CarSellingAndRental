@@ -1,17 +1,17 @@
 @model PurchaseCreateViewModel
 @{
     var car = Model.Car!;
-    ViewData["Title"] = $"Buy {car.Make} {car.Model}";
+    ViewData["Title"] = L["Buy {0}", $"{car.Make} {car.Model}"].Value;
 }
 
 <section class="page-header">
     <div class="container position-relative">
-        <h1>Purchase request</h1>
+        <h1>@L["Purchase request"]</h1>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index" asp-route-type="Sale">Cars for sale</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index" asp-route-type="Sale">@L["Cars for Sale"]</a></li>
                 <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id">@car.Title</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Buy</li>
+                <li class="breadcrumb-item active" aria-current="page">@L["Buy"]</li>
             </ol>
         </nav>
     </div>
@@ -22,8 +22,8 @@
         <div class="row g-4">
             <div class="col-lg-7">
                 <div class="form-card">
-                    <h4 class="mb-1">Make an offer</h4>
-                    <p class="text-muted mb-4">Send your offer and a sales advisor will contact you to arrange a test drive, financing and paperwork.</p>
+                    <h4 class="mb-1">@L["Make an offer"]</h4>
+                    <p class="text-muted mb-4">@L["Send your offer and a sales advisor will contact you to arrange a test drive, financing and paperwork."]</p>
                     <form asp-action="Create" method="post">
                         <input type="hidden" asp-for="CarId" />
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
@@ -42,11 +42,11 @@
                                 <span asp-validation-for="Phone"></span>
                             </div>
                             <div class="col-12">
-                                <label asp-for="Message" class="form-label">Message <span class="text-muted">(optional)</span></label>
-                                <textarea asp-for="Message" class="form-control" rows="4" placeholder="Best time to call, trade-in, financing questions…"></textarea>
+                                <label asp-for="Message" class="form-label">@L["Message"] <span class="text-muted">@L["(optional)"]</span></label>
+                                <textarea asp-for="Message" class="form-control" rows="4" placeholder="@L["Best time to call, trade-in, financing questions…"]"></textarea>
                             </div>
                             <div class="col-12 d-grid d-md-block">
-                                <button type="submit" class="btn btn-accent btn-lg px-4"><i class="bi bi-send-check me-2"></i>Send Request</button>
+                                <button type="submit" class="btn btn-accent btn-lg px-4"><i class="bi bi-send-check me-2"></i>@L["Send Request"]</button>
                             </div>
                         </div>
                     </form>
@@ -60,13 +60,13 @@
                     <div class="car-card-body">
                         <h5 class="car-card-title mb-2">@car.Title</h5>
                         <ul class="car-specs">
-                            <li><i class="bi bi-speedometer2"></i>@car.Mileage.ToString("N0") km</li>
-                            <li><i class="bi @car.FuelType.FuelIcon()"></i>@car.FuelType</li>
-                            <li><i class="bi bi-gear"></i>@car.Transmission</li>
-                            <li><i class="bi bi-people"></i>@car.Seats seats</li>
+                            <li><i class="bi bi-speedometer2"></i>@car.Mileage.ToString("N0") @L["km"]</li>
+                            <li><i class="bi @car.FuelType.FuelIcon()"></i>@L.For(car.FuelType)</li>
+                            <li><i class="bi bi-gear"></i>@L.For(car.Transmission)</li>
+                            <li><i class="bi bi-people"></i>@L["{0} seats", car.Seats]</li>
                         </ul>
                         <div class="car-card-footer">
-                            <span class="text-muted">Asking price</span>
+                            <span class="text-muted">@L["Asking price"]</span>
                             <span class="price">@car.Price.Money()</span>
                         </div>
                     </div>

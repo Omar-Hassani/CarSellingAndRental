@@ -1,18 +1,18 @@
-﻿@model HomeViewModel
+@model HomeViewModel
 @{
-    ViewData["Title"] = "Buy & Rent Cars";
+    ViewData["Title"] = L["Buy & Rent Cars"].Value;
 }
 
 <section class="hero">
     <div class="container">
         <div class="row">
             <div class="col-lg-7">
-                <span class="hero-eyebrow"><i class="bi bi-stars"></i> Trusted by thousands of drivers</span>
-                <h1>Find your next car.<br /><span class="hl">Buy it</span> or <span class="hl">rent it.</span></h1>
-                <p class="lead mb-4">Browse hand-picked, inspected cars for sale and a flexible rental fleet. Transparent prices, no hidden fees and booking in under a minute.</p>
+                <span class="hero-eyebrow"><i class="bi bi-stars"></i> @L["Trusted by thousands of drivers"]</span>
+                <h1>@(H["Find your next car.<br /><span class=\"hl\">Buy it</span> or <span class=\"hl\">rent it.</span>"])</h1>
+                <p class="lead mb-4">@L["Browse hand-picked, inspected cars for sale and a flexible rental fleet. Transparent prices, no hidden fees and booking in under a minute."]</p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-accent btn-lg px-4"><i class="bi bi-bag me-2"></i>Buy a Car</a>
-                    <a asp-controller="Cars" asp-action="Index" asp-route-type="Rent" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-key me-2"></i>Rent a Car</a>
+                    <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-accent btn-lg px-4"><i class="bi bi-bag me-2"></i>@L["Buy a Car"]</a>
+                    <a asp-controller="Cars" asp-action="Index" asp-route-type="Rent" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-key me-2"></i>@L["Rent a Car"]</a>
                 </div>
             </div>
         </div>
@@ -21,19 +21,19 @@
 
 <div class="container">
     <div class="search-panel">
-        <div class="smart-search-label"><i class="bi bi-stars me-1"></i>New: just describe the car you want - in English or Arabic</div>
+        <div class="smart-search-label"><i class="bi bi-stars me-1"></i>@L["New: just describe the car you want - in English or Arabic"]</div>
         <partial name="_SmartSearch" model="@((string?)null)" />
-        <div class="search-divider"><span>or use filters</span></div>
+        <div class="search-divider"><span>@L["or use filters"]</span></div>
         <ul class="nav nav-pills mb-3 gap-2" role="tablist">
-            <li class="nav-item"><button class="nav-link active" data-type="Sale" type="button">Buy</button></li>
-            <li class="nav-item"><button class="nav-link" data-type="Rent" type="button">Rent</button></li>
+            <li class="nav-item"><button class="nav-link active" data-type="Sale" type="button">@L["Buy"]</button></li>
+            <li class="nav-item"><button class="nav-link" data-type="Rent" type="button">@L["Rent"]</button></li>
         </ul>
         <form asp-controller="Cars" asp-action="Index" method="get" class="row g-3 align-items-end" id="hero-search">
             <input type="hidden" name="type" value="Sale" />
             <div class="col-md-6 col-lg-3">
-                <label class="form-label">Make</label>
+                <label class="form-label">@L["Make"]</label>
                 <select name="make" class="form-select">
-                    <option value="">Any make</option>
+                    <option value="">@L["Any make"]</option>
                     @foreach (var make in Model.Makes)
                     {
                         <option value="@make">@make</option>
@@ -41,17 +41,17 @@
                 </select>
             </div>
             <div class="col-md-6 col-lg-3">
-                <label class="form-label">Body type</label>
-                <select name="body" class="form-select" asp-items="Html.GetEnumSelectList<BodyType>()">
-                    <option value="">Any type</option>
+                <label class="form-label">@L["Body Type"]</label>
+                <select name="body" class="form-select" asp-items="@L.EnumItems<BodyType>()">
+                    <option value="">@L["Any type"]</option>
                 </select>
             </div>
             <div class="col-md-6 col-lg-3">
-                <label class="form-label" id="max-price-label">Max price</label>
-                <input type="number" name="maxPrice" min="0" class="form-control" placeholder="No limit" />
+                <label class="form-label" id="max-price-label" data-label-sale="@L["Max price"]" data-label-rent="@L["Max daily rate"]">@L["Max price"]</label>
+                <input type="number" name="maxPrice" min="0" class="form-control" placeholder="@L["No limit"]" />
             </div>
             <div class="col-md-6 col-lg-3 d-grid">
-                <button type="submit" class="btn btn-ink btn-lg"><i class="bi bi-search me-2"></i>Search Cars</button>
+                <button type="submit" class="btn btn-ink btn-lg"><i class="bi bi-search me-2"></i>@L["Search Cars"]</button>
             </div>
         </form>
     </div>
@@ -61,11 +61,11 @@
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end section-head gap-3">
             <div>
-                <div class="section-eyebrow">Featured</div>
-                <h2 class="section-title">Cars for sale</h2>
-                <p class="section-sub mb-0">Inspected, certified and ready to drive home today.</p>
+                <div class="section-eyebrow">@L["Featured"]</div>
+                <h2 class="section-title">@L["Cars for Sale"]</h2>
+                <p class="section-sub mb-0">@L["Inspected, certified and ready to drive home today."]</p>
             </div>
-            <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-outline-dark rounded-pill px-4">View all <i class="bi bi-arrow-right"></i></a>
+            <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-outline-dark rounded-pill px-4">@L["View all"] <i class="bi bi-arrow-right"></i></a>
         </div>
         @if (Model.FeaturedCars.Any())
         {
@@ -78,7 +78,7 @@
         }
         else
         {
-            <div class="empty-state"><i class="bi bi-car-front"></i><p class="mt-2 mb-0">No featured cars yet.</p></div>
+            <div class="empty-state"><i class="bi bi-car-front"></i><p class="mt-2 mb-0">@L["No featured cars yet."]</p></div>
         }
     </div>
 </section>
@@ -86,10 +86,10 @@
 <section class="section-sm bg-ink">
     <div class="container">
         <div class="row g-4">
-            <div class="col-6 col-md-3 stat"><div class="num">@Model.CarsForSale</div><div class="lbl">Cars for sale</div></div>
-            <div class="col-6 col-md-3 stat"><div class="num">@Model.CarsForRent</div><div class="lbl">Cars for rent</div></div>
-            <div class="col-6 col-md-3 stat"><div class="num">@Model.HappyCustomers</div><div class="lbl">Registered customers</div></div>
-            <div class="col-6 col-md-3 stat"><div class="num">24/7</div><div class="lbl">Roadside support</div></div>
+            <div class="col-6 col-md-3 stat"><div class="num">@Model.CarsForSale</div><div class="lbl">@L["Cars for Sale"]</div></div>
+            <div class="col-6 col-md-3 stat"><div class="num">@Model.CarsForRent</div><div class="lbl">@L["Cars for Rent"]</div></div>
+            <div class="col-6 col-md-3 stat"><div class="num">@Model.HappyCustomers</div><div class="lbl">@L["Registered customers"]</div></div>
+            <div class="col-6 col-md-3 stat"><div class="num">24/7</div><div class="lbl">@L["Roadside support"]</div></div>
         </div>
     </div>
 </section>
@@ -98,11 +98,11 @@
     <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end section-head gap-3">
             <div>
-                <div class="section-eyebrow">Rentals</div>
-                <h2 class="section-title">Rent a car from today</h2>
-                <p class="section-sub mb-0">Daily rates with unlimited mileage, full insurance and free cancellation.</p>
+                <div class="section-eyebrow">@L["Rentals"]</div>
+                <h2 class="section-title">@L["Rent a car from today"]</h2>
+                <p class="section-sub mb-0">@L["Daily rates with unlimited mileage, full insurance and free cancellation."]</p>
             </div>
-            <a asp-controller="Cars" asp-action="Index" asp-route-type="Rent" class="btn btn-outline-dark rounded-pill px-4">View all rentals <i class="bi bi-arrow-right"></i></a>
+            <a asp-controller="Cars" asp-action="Index" asp-route-type="Rent" class="btn btn-outline-dark rounded-pill px-4">@L["View all rentals"] <i class="bi bi-arrow-right"></i></a>
         </div>
         <div class="row g-4">
             @foreach (var car in Model.RentalCars)
@@ -116,22 +116,22 @@
 <section class="section bg-white">
     <div class="container">
         <div class="text-center section-head">
-            <div class="section-eyebrow">Why CarHub</div>
-            <h2 class="section-title">Driving made simple</h2>
-            <p class="section-sub mx-auto">Everything you need to buy or rent with total confidence.</p>
+            <div class="section-eyebrow">@L["Why CarHub"]</div>
+            <h2 class="section-title">@L["Driving made simple"]</h2>
+            <p class="section-sub mx-auto">@L["Everything you need to buy or rent with total confidence."]</p>
         </div>
         <div class="row g-4">
             <div class="col-md-6 col-lg-3">
-                <div class="feature"><div class="feature-icon"><i class="bi bi-shield-check"></i></div><h5>150-point inspection</h5><p>Every car is checked by certified mechanics before it's listed.</p></div>
+                <div class="feature"><div class="feature-icon"><i class="bi bi-shield-check"></i></div><h5>@L["150-point inspection"]</h5><p>@L["Every car is checked by certified mechanics before it's listed."]</p></div>
             </div>
             <div class="col-md-6 col-lg-3">
-                <div class="feature"><div class="feature-icon"><i class="bi bi-tags"></i></div><h5>Fair, clear pricing</h5><p>No hidden fees. The price you see is the price you pay.</p></div>
+                <div class="feature"><div class="feature-icon"><i class="bi bi-tags"></i></div><h5>@L["Fair, clear pricing"]</h5><p>@L["No hidden fees. The price you see is the price you pay."]</p></div>
             </div>
             <div class="col-md-6 col-lg-3">
-                <div class="feature"><div class="feature-icon"><i class="bi bi-calendar2-check"></i></div><h5>Flexible rentals</h5><p>Rent by the day for as long as you need, and cancel for free.</p></div>
+                <div class="feature"><div class="feature-icon"><i class="bi bi-calendar2-check"></i></div><h5>@L["Flexible rentals"]</h5><p>@L["Rent by the day for as long as you need, and cancel for free."]</p></div>
             </div>
             <div class="col-md-6 col-lg-3">
-                <div class="feature"><div class="feature-icon"><i class="bi bi-headset"></i></div><h5>Real human support</h5><p>Our team is here 7 days a week to help you on the road.</p></div>
+                <div class="feature"><div class="feature-icon"><i class="bi bi-headset"></i></div><h5>@L["Real human support"]</h5><p>@L["Our team is here 7 days a week to help you on the road."]</p></div>
             </div>
         </div>
     </div>
@@ -141,23 +141,23 @@
     <div class="container">
         <div class="row g-5 align-items-center">
             <div class="col-lg-6">
-                <div class="section-eyebrow">How it works</div>
-                <h2 class="section-title mb-4">Get on the road in 3 steps</h2>
+                <div class="section-eyebrow">@L["How it works"]</div>
+                <h2 class="section-title mb-4">@L["Get on the road in 3 steps"]</h2>
                 <div class="d-flex gap-3 mb-4">
                     <span class="step-num">1</span>
-                    <div><h5 class="mb-1">Browse & choose</h5><p class="text-muted mb-0">Filter by make, body type, fuel or price to find your perfect match.</p></div>
+                    <div><h5 class="mb-1">@L["Browse & choose"]</h5><p class="text-muted mb-0">@L["Filter by make, body type, fuel or price to find your perfect match."]</p></div>
                 </div>
                 <div class="d-flex gap-3 mb-4">
                     <span class="step-num">2</span>
-                    <div><h5 class="mb-1">Book or make an offer</h5><p class="text-muted mb-0">Pick your rental dates or send a purchase request in a few clicks.</p></div>
+                    <div><h5 class="mb-1">@L["Book or make an offer"]</h5><p class="text-muted mb-0">@L["Pick your rental dates or send a purchase request in a few clicks."]</p></div>
                 </div>
                 <div class="d-flex gap-3">
                     <span class="step-num">3</span>
-                    <div><h5 class="mb-1">Drive away</h5><p class="text-muted mb-0">We confirm your booking and get the car ready for you.</p></div>
+                    <div><h5 class="mb-1">@L["Drive away"]</h5><p class="text-muted mb-0">@L["We confirm your booking and get the car ready for you."]</p></div>
                 </div>
             </div>
             <div class="col-lg-6">
-                <h5 class="mb-3">Popular makes</h5>
+                <h5 class="mb-3">@L["Popular makes"]</h5>
                 <div class="d-flex flex-wrap gap-2">
                     @foreach (var make in Model.Makes)
                     {
@@ -175,17 +175,17 @@
             <i class="bi bi-car-front-fill cta-icon"></i>
             <div class="row align-items-center g-4 position-relative">
                 <div class="col-lg-8">
-                    <h2 class="fw-bold mb-2">Ready to find your perfect car?</h2>
-                    <p class="mb-0 opacity-75">Create a free account to book rentals, send offers and track everything in one place.</p>
+                    <h2 class="fw-bold mb-2">@L["Ready to find your perfect car?"]</h2>
+                    <p class="mb-0 opacity-75">@L["Create a free account to book rentals, send offers and track everything in one place."]</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
                     @if (SignInManager.IsSignedIn(User))
                     {
-                        <a asp-controller="Cars" asp-action="Index" class="btn btn-light btn-lg px-4 fw-semibold">Browse Cars</a>
+                        <a asp-controller="Cars" asp-action="Index" class="btn btn-light btn-lg px-4 fw-semibold">@L["Browse Cars"]</a>
                     }
                     else
                     {
-                        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg px-4 fw-semibold">Create Free Account</a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg px-4 fw-semibold">@L["Create Free Account"]</a>
                     }
                 </div>
             </div>
@@ -201,7 +201,8 @@
                 document.querySelectorAll('.search-panel [data-type]').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 document.querySelector('#hero-search [name="type"]').value = btn.dataset.type;
-                document.getElementById('max-price-label').textContent = btn.dataset.type === 'Rent' ? 'Max daily rate' : 'Max price';
+                const label = document.getElementById('max-price-label');
+                label.textContent = btn.dataset.type === 'Rent' ? label.dataset.labelRent : label.dataset.labelSale;
             });
         });
     </script>

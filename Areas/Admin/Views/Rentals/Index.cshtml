@@ -1,14 +1,14 @@
 @model List<Rental>
 @{
-    ViewData["Title"] = "Rentals";
+    ViewData["Title"] = L["Rentals"].Value;
     var current = ViewData["Status"] as RentalStatus?;
 }
 
 <div class="filter-tabs">
-    <a asp-action="Index" class="@(current is null ? "active" : "")">All</a>
+    <a asp-action="Index" class="@(current is null ? "active" : "")">@L["All"]</a>
     @foreach (var s in Enum.GetValues<RentalStatus>())
     {
-        <a asp-action="Index" asp-route-status="@s" class="@(current == s ? "active" : "")">@s</a>
+        <a asp-action="Index" asp-route-status="@s" class="@(current == s ? "active" : "")">@L.For(s)</a>
     }
 </div>
 
@@ -16,7 +16,7 @@
     <div class="table-responsive">
         <table class="table table-hover">
             <thead>
-                <tr><th>#</th><th>Car</th><th>Customer</th><th>Dates</th><th>Total</th><th>Status</th><th>Update</th></tr>
+                <tr><th>#</th><th>@L["Car"]</th><th>@L["Customer"]</th><th>@L["Dates"]</th><th>@L["Total"]</th><th>@L["Status"]</th><th>@L["Update"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var r in Model)
@@ -35,27 +35,27 @@
                             <div class="small text-muted">@r.User?.Email @(string.IsNullOrEmpty(r.User?.PhoneNumber) ? "" : $"· {r.User.PhoneNumber}")</div>
                         </td>
                         <td class="text-nowrap">
-                            <div>@r.StartDate.ToString("MMM d, yyyy") → @r.EndDate.ToString("MMM d, yyyy")</div>
-                            <div class="small text-muted">@r.Days days</div>
+                            <div>@r.StartDate.LongDate() – @r.EndDate.LongDate()</div>
+                            <div class="small text-muted">@L["{0} days", r.Days]</div>
                         </td>
                         <td class="fw-semibold">@r.TotalPrice.Money()</td>
-                        <td><span class="badge @r.Status.BadgeClass()">@r.Status</span></td>
+                        <td><span class="badge @r.Status.BadgeClass()">@L.For(r.Status)</span></td>
                         <td>
                             <form asp-action="UpdateStatus" asp-route-id="@r.Id" method="post" class="d-flex gap-1">
-                                <select name="status" class="form-select form-select-sm status-select">
+                                <select name="status" class="form-select form-select-sm status-select" aria-label="@L["Status"]">
                                     @foreach (var s in Enum.GetValues<RentalStatus>())
                                     {
-                                        <option value="@s" selected="@(s == r.Status)">@s</option>
+                                        <option value="@s" selected="@(s == r.Status)">@L.For(s)</option>
                                     }
                                 </select>
-                                <button type="submit" class="btn btn-sm btn-ink"><i class="bi bi-check2"></i></button>
+                                <button type="submit" class="btn btn-sm btn-ink" title="@L["Update"]"><i class="bi bi-check2"></i></button>
                             </form>
                         </td>
                     </tr>
                 }
                 @if (!Model.Any())
                 {
-                    <tr><td colspan="7" class="text-center text-muted py-5">No rentals found.</td></tr>
+                    <tr><td colspan="7" class="text-center text-muted py-5">@L["No rentals found."]</td></tr>
                 }
             </tbody>
         </table>

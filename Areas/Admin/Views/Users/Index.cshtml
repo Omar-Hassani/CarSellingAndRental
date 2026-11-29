@@ -1,6 +1,6 @@
 @model List<ApplicationUser>
 @{
-    ViewData["Title"] = "Users";
+    ViewData["Title"] = L["Users"].Value;
     var adminIds = ViewBag.AdminIds as HashSet<string> ?? new();
 }
 
@@ -8,7 +8,7 @@
     <div class="table-responsive">
         <table class="table table-hover">
             <thead>
-                <tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th></tr>
+                <tr><th>@L["Name"]</th><th>@L["Email"]</th><th>@L["Phone"]</th><th>@L["Role"]</th><th>@L["Joined"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var u in Model)
@@ -25,14 +25,14 @@
                         <td>
                             @if (adminIds.Contains(u.Id))
                             {
-                                <span class="badge badge-soft-danger">Admin</span>
+                                <span class="badge badge-soft-danger">@L["Administrator"]</span>
                             }
                             else
                             {
-                                <span class="badge badge-soft-info">Customer</span>
+                                <span class="badge badge-soft-info">@L["Customer"]</span>
                             }
                         </td>
-                        <td class="text-muted small">@u.JoinedAt.ToLocalTime().ToString("MMM d, yyyy")</td>
+                        <td class="text-muted small">@u.JoinedAt.ToLocalTime().LongDate()</td>
                     </tr>
                 }
             </tbody>

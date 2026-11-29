@@ -65,6 +65,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 - **Personal area** — *My Rentals* (cancel upcoming bookings), *My Purchases* (withdraw pending offers) and an editable profile.
 - **Account system** — registration, sign-in with "remember me", lockout after repeated failed attempts.
 - **Contact form** — messages are delivered to the admin inbox.
+- **English and Arabic** — a language button in the navigation bar switches the whole site (and the admin panel) between English and Arabic, with a full right-to-left layout. The choice is remembered for a year; on the first visit the browser's language decides. Translations live in [`Resources/SharedResource.ar.resx`](Resources/SharedResource.ar.resx), with the English text as the key, and cover pages, form labels, validation and account errors, and the texts used by JavaScript.
 - **Responsive design** — works on desktop, tablet and mobile.
 
 ### 🛠️ For administrators (`/Admin`)
@@ -308,13 +309,18 @@ CarSellingAndRental/
 │   └── Admin/                  # Admin panel (requires the "Admin" role)
 │       ├── Controllers/        # Dashboard, Cars, Rentals, Purchases, Users, Messages
 │       └── Views/              # Admin views + _AdminLayout (sidebar layout)
-├── Controllers/                # Home, Cars, Rentals, Purchases, Account, Assistant (AI chat API)
+├── Controllers/                # Home, Cars, Rentals, Purchases, Account, Assistant (AI chat API), Language
 ├── Data/
 │   ├── ApplicationDbContext.cs # EF Core context (Identity + domain tables)
 │   ├── DbSeeder.cs             # Demo-database copy, roles, admin and 36 sample cars
 │   └── carhub-demo.db          # Ready-made demo database (36 cars + demo admin)
 ├── Helpers/
-│   └── DisplayHelpers.cs       # Enum display names, status badges, money formatting
+│   ├── DisplayHelpers.cs       # Enum display names, status badges, money formatting
+│   ├── LocalizationHelpers.cs  # English / Arabic cultures, translated enums and dates
+│   ├── ValidationLocalization.cs # Translated validation, model-binding and Identity messages
+│   └── JsTranslations.cs       # Texts used by the JavaScript files
+├── Resources/
+│   └── SharedResource.ar.resx  # Arabic translations (key = English text)
 ├── Services/
 │   ├── Assistant/              # AI assistant: tools, Ollama + Claude engines, shared prompt
 │   ├── SmartSearch/            # AI smart search: rules + AI (structured output) + verification

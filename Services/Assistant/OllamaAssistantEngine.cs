@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using CarSellingAndRental.Services.SmartSearch;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Services.Assistant;
 
@@ -21,9 +22,12 @@ public partial class OllamaAssistantEngine : IAssistantEngine
     private readonly CarAssistantTools _tools;
     private readonly ILogger<OllamaAssistantEngine> _logger;
     private readonly string _model;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public OllamaAssistantEngine(HttpClient http, IMemoryCache cache, CarAssistantTools tools, IConfiguration config, ILogger<OllamaAssistantEngine> logger)
+    public OllamaAssistantEngine(HttpClient http, IMemoryCache cache, CarAssistantTools tools, IConfiguration config, ILogger<OllamaAssistantEngine> logger,
+        IStringLocalizer<SharedResource> localizer)
     {
+        _l = localizer;
         _http = http;
         _cache = cache;
         _tools = tools;
@@ -243,11 +247,11 @@ public partial class OllamaAssistantEngine : IAssistantEngine
         }
         catch (HttpRequestException ex)
         {
-            throw new AssistantUnavailableException("The local AI engine (Ollama) isn't running. Start Ollama and try again.", ex);
+            throw new AssistantUnavailableException(_l["The local AI engine (Ollama) isn't running. Start Ollama and try again."].Value, ex);
         }
         catch (TaskCanceledException ex) when (!ct.IsCancellationRequested)
         {
-            throw new AssistantUnavailableException("The local AI model took too long to answer. Please try again.", ex);
+            throw new AssistantUnavailableException(_l["The local AI model took too long to answer. Please try again."].Value, ex);
         }
 
         var body = await response.Content.ReadAsStringAsync(ct);
@@ -256,12 +260,12 @@ public partial class OllamaAssistantEngine : IAssistantEngine
             _logger.LogError("Ollama returned {Status}: {Body}", (int)response.StatusCode, body);
             var notFound = body.Contains("not found", StringComparison.OrdinalIgnoreCase);
             throw new AssistantUnavailableException(notFound
-                ? $"The AI model '{_model}' isn't downloaded yet. Run: ollama pull {_model}"
-                : "The local AI engine returned an error. Please try again.");
+                ? _l["The AI model '{0}' isn't downloaded yet. Run: ollama pull {0}", _model].Value
+                : _l["The local AI engine returned an error. Please try again."].Value);
         }
 
         var message = JsonNode.Parse(body)?["message"] as JsonObject
-                      ?? throw new AssistantUnavailableException("The local AI engine returned an empty answer.");
+                      ?? throw new AssistantUnavailableException(_l["The local AI engine returned an empty answer."].Value);
         return (JsonObject)message.DeepClone();
     }
 

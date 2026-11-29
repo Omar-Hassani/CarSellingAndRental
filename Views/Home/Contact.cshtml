@@ -1,15 +1,15 @@
 @model ContactMessage
 @{
-    ViewData["Title"] = "Contact Us";
+    ViewData["Title"] = L["Contact Us"].Value;
 }
 
 <section class="page-header">
     <div class="container position-relative">
-        <h1>Contact Us</h1>
-        <nav aria-label="breadcrumb">
+        <h1>@L["Contact Us"]</h1>
+        <nav aria-label="@L["Breadcrumb"]">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Contact</li>
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">@L["Home"]</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@L["Contact"]</li>
             </ol>
         </nav>
     </div>
@@ -20,22 +20,22 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="contact-info">
-                    <h4 class="mb-4">Get in touch</h4>
-                    <div class="item"><i class="bi bi-geo-alt"></i><div><small>Showroom</small>120 Motor Avenue, Downtown</div></div>
-                    <div class="item"><i class="bi bi-telephone"></i><div><small>Phone</small>+1 (555) 010-2030</div></div>
-                    <div class="item"><i class="bi bi-envelope"></i><div><small>Email</small>hello@carhub.com</div></div>
-                    <div class="item mb-0"><i class="bi bi-clock"></i><div><small>Opening hours</small>Mon – Sat, 9:00 – 19:00</div></div>
+                    <h4 class="mb-4">@L["Get in touch"]</h4>
+                    <div class="item"><i class="bi bi-geo-alt"></i><div><small>@L["Showroom"]</small>@L["120 Motor Avenue, Downtown"]</div></div>
+                    <div class="item"><i class="bi bi-telephone"></i><div><small>@L["Phone"]</small>+1 (555) 010-2030</div></div>
+                    <div class="item"><i class="bi bi-envelope"></i><div><small>@L["Email"]</small>hello@carhub.com</div></div>
+                    <div class="item mb-0"><i class="bi bi-clock"></i><div><small>@L["Opening hours"]</small>@L["Mon – Sat, 9:00 – 19:00"]</div></div>
                 </div>
             </div>
             <div class="col-lg-8">
                 <div class="form-card">
-                    <h4 class="mb-1">Send us a message</h4>
-                    <p class="text-muted mb-4">Questions about a car, financing or a rental? We usually reply within a few hours.</p>
+                    <h4 class="mb-1">@L["Send us a message"]</h4>
+                    <p class="text-muted mb-4">@L["Questions about a car, financing or a rental? We usually reply within a few hours."]</p>
                     <form asp-action="Contact" method="post" novalidate>
                         <div asp-validation-summary="ModelOnly" class="mb-3"></div>
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label asp-for="Name" class="form-label">Your name</label>
+                                <label asp-for="Name" class="form-label">@L["Your name"]</label>
                                 <input asp-for="Name" class="form-control" />
                                 <span asp-validation-for="Name"></span>
                             </div>
@@ -55,7 +55,7 @@
                                 <span asp-validation-for="Message"></span>
                             </div>
                             <div class="col-12">
-                                <button type="submit" class="btn btn-accent px-4 py-2"><i class="bi bi-send me-2"></i>Send Message</button>
+                                <button type="submit" class="btn btn-accent px-4 py-2"><i class="bi bi-send me-2"></i>@L["Send Message"]</button>
                             </div>
                         </div>
                     </form>

@@ -5,7 +5,9 @@
     const token = form.querySelector('input[name="__RequestVerificationToken"]')?.value;
     const field = name => form.querySelector(`[name="Car.${name}"]`);
     const num = name => { const v = parseFloat(field(name)?.value); return Number.isFinite(v) ? v : null; };
-    const money = n => '$' + Math.round(n).toLocaleString('en-US');
+    // Wrapped in left-to-right isolation marks so Arabic text doesn't move the $ after the number.
+    const money = n => '\u2066$' + Math.round(n).toLocaleString('en-US') + '\u2069';
+    const capitalize = s => s ? String(s).charAt(0).toUpperCase() + String(s).slice(1) : '';
     const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     // The current form values, sent to the AI tools.
@@ -26,7 +28,7 @@
                 body: JSON.stringify(body),
             });
             const data = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+            if (!res.ok) throw new Error(data.error || t('Something went wrong. Please try again.'));
             return data;
         } finally {
             button.classList.remove('is-busy');
@@ -41,15 +43,15 @@
 
     describeBtn?.addEventListener('click', async () => {
         const textarea = field('Description');
-        if (textarea.value.trim() && !confirm('Replace the current description with an AI-written one?')) return;
+        if (textarea.value.trim() && !confirm(t('Replace the current description with an AI-written one?'))) return;
         try {
             const data = await post('/Admin/AiTools/Description', { facts: facts() }, describeBtn);
             textarea.value = data.text;
             textarea.dispatchEvent(new Event('input'));
             if (data.warnings?.length)
-                showNote(`<i class="bi bi-exclamation-triangle me-1"></i>Please review: ${data.warnings.map(escapeHtml).join('; ')}.`, 'warn');
+                showNote(`<i class="bi bi-exclamation-triangle me-1"></i>${escapeHtml(t('Please review: {0}.', data.warnings.join('; ')))}`, 'warn');
             else
-                showNote('<i class="bi bi-shield-check me-1"></i>Written by AI and checked against the car details: no invented numbers or equipment. Feel free to edit it.', 'ok');
+                showNote(`<i class="bi bi-shield-check me-1"></i>${t('Written by AI and checked against the car details: no invented numbers or equipment. Feel free to edit it.')}`, 'ok');
         } catch (e) {
             showNote(`<i class="bi bi-x-circle me-1"></i>${escapeHtml(e.message)}`, 'error');
         }
@@ -60,20 +62,20 @@
     const priceResult = document.getElementById('ai-price-result');
 
     function card(est, title, target, suffix) {
-        if (!est) return `<div class="col-md-6"><div class="ai-price-card text-muted small">${title}: not enough similar cars.</div></div>`;
+        if (!est) return `<div class="col-md-6"><div class="ai-price-card text-muted small">${t('{0}: not enough similar cars.', title)}</div></div>`;
         const rows = est.comparables.map(c => `
             <li><a href="/Cars/Details/${c.id}" target="_blank">${escapeHtml(c.title)}</a>
-                <span>${money(c.price)}${suffix} → <strong>${money(c.adjustedPrice)}${suffix}</strong> · ${c.similarityPercent}% similar</span></li>`).join('');
+                <span>${money(c.price)}${suffix} → <strong>${money(c.adjustedPrice)}${suffix}</strong> · ${t('{0}% similar', c.similarityPercent)}</span></li>`).join('');
         return `
             <div class="col-md-6"><div class="ai-price-card">
                 <div class="d-flex justify-content-between align-items-start gap-2">
                     <div><div class="small text-muted">${title}</div>
                         <div class="ai-price-value">${money(est.estimate)}${suffix}</div>
-                        <div class="small text-muted">range ${money(est.low)} – ${money(est.high)}${suffix} · ${est.confidence} confidence</div></div>
-                    <button type="button" class="btn btn-sm btn-outline-dark" data-apply="${target}" data-value="${est.estimate}">Use</button>
+                        <div class="small text-muted">${t('range {0} – {1}', money(est.low), money(est.high) + suffix)} · ${t('{0} confidence', t(est.confidence))}</div></div>
+                    <button type="button" class="btn btn-sm btn-outline-dark" data-apply="${target}" data-value="${est.estimate}">${t('Use')}</button>
                 </div>
-                ${est.confidence === 'Low' ? '<div class="ai-note ai-note-warn mt-2 mb-0"><i class="bi bi-info-circle me-1"></i>No really similar car in your inventory yet - treat this as a rough guide.</div>' : ''}
-                <details class="mt-2"><summary class="small">Based on ${est.comparables.length} similar cars (adjusted for year &amp; mileage)</summary>
+                ${est.confidence === 'Low' ? `<div class="ai-note ai-note-warn mt-2 mb-0"><i class="bi bi-info-circle me-1"></i>${t('No really similar car in your inventory yet - treat this as a rough guide.')}</div>` : ''}
+                <details class="mt-2"><summary class="small">${escapeHtml(t('Based on {0} similar cars (adjusted for year & mileage)', est.comparables.length))}</summary>
                     <ul class="ai-comparables">${rows}</ul></details>
             </div></div>`;
     }
@@ -83,8 +85,8 @@
             const data = await post('/Admin/AiTools/Price', { facts: facts(), carId: window.carId }, priceBtn);
             const type = field('ListingType').value;
             priceResult.innerHTML =
-                (type !== 'Rent' ? card(data.sale, 'Suggested sale price', 'Price', '') : '') +
-                (type !== 'Sale' ? card(data.rent, 'Suggested daily rate', 'DailyRate', '/day') : '');
+                (type !== 'Rent' ? card(data.sale, t('Suggested sale price'), 'Price', '') : '') +
+                (type !== 'Sale' ? card(data.rent, t('Suggested daily rate'), 'DailyRate', t('/day')) : '');
         } catch (e) {
             priceResult.innerHTML = `<div class="col-12"><div class="ai-note ai-note-error">${escapeHtml(e.message)}</div></div>`;
         }
@@ -107,23 +109,26 @@
             URL.revokeObjectURL(img.src);
             resolve(canvas.toDataURL('image/jpeg', 0.9));
         };
-        img.onerror = () => reject(new Error('This file is not an image the browser can read.'));
+        img.onerror = () => reject(new Error(t('This file is not an image the browser can read.')));
         img.src = URL.createObjectURL(file);
     });
 
     photoBtn?.addEventListener('click', async () => {
         const file = form.querySelector('[name="ImageFile"]')?.files?.[0];
         const url = field('ImageUrl').value.trim();
-        if (!file && !url) { photoResult.innerHTML = '<div class="ai-note ai-note-warn">Choose a photo first.</div>'; return; }
+        if (!file && !url) { photoResult.innerHTML = `<div class="ai-note ai-note-warn">${t('Choose a photo first.')}</div>`; return; }
         try {
             const body = file ? { imageBase64: await resized(file) } : { imageUrl: url };
             const facts = await post('/Admin/AiTools/Photo', body, photoBtn);
             if (!facts.isCar) {
-                photoResult.innerHTML = `<div class="ai-note ai-note-warn">${escapeHtml(facts.note || "The photo doesn't seem to show a car.")}</div>`;
+                photoResult.innerHTML = `<div class="ai-note ai-note-warn">${escapeHtml(facts.note || t("The photo doesn't seem to show a car."))}</div>`;
                 return;
             }
 
             // Fill the form, remembering the old values so the admin can undo.
+            // Labels shown to the admin; body type, fuel and colour values are English names that have translations.
+            const labels = { Make: t('Make'), Model: t('Model'), Year: t('Year'), BodyType: t('Body Type'), FuelType: t('Fuel'), Seats: t('Seats'), Color: t('Color') };
+            const translated = ['BodyType', 'FuelType', 'Color'];
             const map = { Make: facts.make, Model: facts.model, Year: facts.year, BodyType: facts.bodyType, FuelType: facts.fuelType, Seats: facts.seats, Color: facts.color };
             undo = [];
             const filled = [];
@@ -133,14 +138,14 @@
                 undo.push([input, input.value]);
                 input.value = value;
                 input.classList.add('ai-filled');
-                filled.push(`${name.replace('Type', ' type')}: <strong>${escapeHtml(value)}</strong>`);
+                filled.push(`${escapeHtml(labels[name])}: <strong>${escapeHtml(translated.includes(name) ? t(String(value)) : value)}</strong>`);
             }
             photoResult.innerHTML = `
                 <div class="ai-note ai-note-${facts.confidence === 'low' ? 'warn' : 'ok'}">
-                    <div class="mb-1"><i class="bi bi-stars me-1"></i>Filled from the photo (${escapeHtml(facts.confidence)} confidence) - please check before saving:</div>
-                    <div>${filled.join(' · ') || 'nothing could be recognised'}</div>
+                    <div class="mb-1"><i class="bi bi-stars me-1"></i>${escapeHtml(t('Filled from the photo ({0} confidence) - please check before saving:', t(capitalize(facts.confidence))))}</div>
+                    <div>${filled.join(' · ') || t('nothing could be recognised')}</div>
                     ${facts.note ? `<div class="mt-1">${escapeHtml(facts.note)}</div>` : ''}
-                    <button type="button" class="btn btn-link btn-sm p-0 mt-1" id="ai-photo-undo">Undo</button>
+                    <button type="button" class="btn btn-link btn-sm p-0 mt-1" id="ai-photo-undo">${t('Undo')}</button>
                 </div>`;
         } catch (e) {
             photoResult.innerHTML = `<div class="ai-note ai-note-error">${escapeHtml(e.message)}</div>`;
@@ -160,6 +165,6 @@
         const input = field(btn.dataset.apply);
         input.value = btn.dataset.value;
         input.dispatchEvent(new Event('change'));
-        btn.textContent = 'Applied ✓';
+        btn.textContent = t('Applied ✓');
     });
 })();

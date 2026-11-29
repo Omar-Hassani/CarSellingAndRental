@@ -12,8 +12,8 @@
 }
 @media (min-width: 992px) {
     /* Bootstrap makes .offcanvas-lg transparent on large screens; keep the dark sidebar so its text stays readable. */
-    .admin-sidebar { position: fixed; inset: 0 auto 0 0; background-color: var(--ink) !important; }
-    .admin-main { margin-left: 260px; }
+    .admin-sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; background-color: var(--ink) !important; }
+    .admin-main { margin-inline-start: 260px; }
 }
 .admin-sidebar.offcanvas-lg { --bs-offcanvas-width: 260px; --bs-offcanvas-bg: var(--ink); }
 .sidebar-head { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 1.25rem; }
@@ -78,7 +78,7 @@ a.kpi:hover { box-shadow: var(--shadow); color: inherit; }
 
 .status-select { min-width: 140px; }
 .image-preview { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #e2e8f0; border: 1px solid var(--line); }
-.message-card.unread { border-left: 4px solid var(--accent); }
+.message-card.unread { border-inline-start: 4px solid var(--accent); }
 
 
 

@@ -1,17 +1,17 @@
 @model LoginViewModel
 @{
-    ViewData["Title"] = "Sign in";
+    ViewData["Title"] = L["Sign in"].Value;
 }
 
 <div class="auth-wrap">
     <div class="auth-side">
-        <h2 class="display-6 fw-bold">Welcome back.</h2>
-        <p class="text-white-50 mb-0" style="max-width: 420px">Sign in to manage your rentals, follow your purchase offers and book your next ride in seconds.</p>
+        <h2 class="display-6 fw-bold">@L["Welcome back."]</h2>
+        <p class="text-white-50 mb-0" style="max-width: 420px">@L["Sign in to manage your rentals, follow your purchase offers and book your next ride in seconds."]</p>
     </div>
     <div class="auth-form">
         <div class="inner">
-            <h2 class="fw-bold mb-1">Sign in</h2>
-            <p class="text-muted mb-4">New to CarHub? <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
+            <h2 class="fw-bold mb-1">@L["Sign in"]</h2>
+            <p class="text-muted mb-4">@L["New to CarHub?"] <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">@L["Create an account"]</a></p>
 
             <form asp-action="Login" method="post">
                 <input type="hidden" asp-for="ReturnUrl" />
@@ -37,7 +37,7 @@
                     <label asp-for="RememberMe" class="form-check-label"></label>
                 </div>
                 <div class="d-grid">
-                    <button type="submit" class="btn btn-accent btn-lg">Sign in</button>
+                    <button type="submit" class="btn btn-accent btn-lg">@L["Sign in"]</button>
                 </div>
             </form>
         </div>

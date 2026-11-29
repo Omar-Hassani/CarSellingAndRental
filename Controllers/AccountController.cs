@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Controllers;
 
@@ -12,12 +13,15 @@ public class AccountController : Controller
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly ApplicationDbContext _db;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, ApplicationDbContext db)
+    public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager, ApplicationDbContext db,
+        IStringLocalizer<SharedResource> localizer)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _db = db;
+        _l = localizer;
     }
 
     [HttpGet]
@@ -44,7 +48,7 @@ public class AccountController : Controller
         {
             await _userManager.AddToRoleAsync(user, DbSeeder.CustomerRole);
             await _signInManager.SignInAsync(user, isPersistent: false);
-            TempData["Success"] = $"Welcome to CarHub, {user.FullName}!";
+            TempData["Success"] = _l["Welcome to CarHub, {0}!", user.FullName].Value;
             return RedirectToAction("Index", "Home");
         }
 
@@ -79,8 +83,8 @@ public class AccountController : Controller
         }
 
         ModelState.AddModelError(string.Empty, result.IsLockedOut
-            ? "Your account is locked due to too many failed attempts. Try again in a few minutes."
-            : "Invalid email or password.");
+            ? _l["Your account is locked due to too many failed attempts. Try again in a few minutes."].Value
+            : _l["Invalid email or password."].Value);
         return View(model);
     }
 
@@ -126,7 +130,7 @@ public class AccountController : Controller
         await _userManager.UpdateAsync(user);
         await _signInManager.RefreshSignInAsync(user);
 
-        TempData["Success"] = "Your profile was updated.";
+        TempData["Success"] = _l["Your profile was updated."].Value;
         return RedirectToAction(nameof(Profile));
     }
 

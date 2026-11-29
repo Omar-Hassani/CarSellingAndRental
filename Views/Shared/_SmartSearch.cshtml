@@ -3,10 +3,10 @@
 <form asp-controller="Cars" asp-action="Smart" method="get" class="smart-search" data-smart-search>
     <span class="smart-search-icon"><i class="bi bi-stars"></i></span>
     <input name="text" value="@Model" maxlength="300" required autocomplete="off" dir="auto" class="form-control"
-           placeholder="Describe your car… e.g. &quot;cheap automatic SUV to rent&quot; or &quot;سيارة عائلية للشراء بأقل من 40 ألف&quot;"
-           aria-label="Describe the car you want" />
+           placeholder="@L["Describe your car… e.g. “cheap automatic SUV to rent” or “سيارة عائلية للشراء بأقل من 40 ألف”"]"
+           aria-label="@L["Describe the car you want"]" />
     <button type="submit" class="btn btn-accent">
-        <span class="label"><i class="bi bi-magic me-1"></i>AI Search</span>
-        <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>Thinking…</span>
+        <span class="label"><i class="bi bi-magic me-1"></i>@L["AI Search"]</span>
+        <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>@L["Thinking…"]</span>
     </button>
 </form>

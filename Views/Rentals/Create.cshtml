@@ -1,18 +1,18 @@
 @model RentalCreateViewModel
 @{
     var car = Model.Car!;
-    ViewData["Title"] = $"Book {car.Make} {car.Model}";
+    ViewData["Title"] = L["Book {0}", $"{car.Make} {car.Model}"].Value;
     var booked = ViewBag.BookedRanges as List<Rental> ?? new();
 }
 
 <section class="page-header">
     <div class="container position-relative">
-        <h1>Book your rental</h1>
+        <h1>@L["Book your rental"]</h1>
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index" asp-route-type="Rent">Rentals</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index" asp-route-type="Rent">@L["Rentals"]</a></li>
                 <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id">@car.Title</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Book</li>
+                <li class="breadcrumb-item active" aria-current="page">@L["Book"]</li>
             </ol>
         </nav>
     </div>
@@ -25,7 +25,7 @@
             <div class="row g-4">
                 <div class="col-lg-7">
                     <div class="form-card">
-                        <h4 class="mb-4"><i class="bi bi-calendar-range me-2" style="color: var(--accent)"></i>Choose your dates</h4>
+                        <h4 class="mb-4"><i class="bi bi-calendar-range me-2" style="color: var(--accent)"></i>@L["Choose your dates"]</h4>
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
                         <div class="row g-3">
                             <div class="col-md-6">
@@ -39,19 +39,19 @@
                                 <span asp-validation-for="EndDate"></span>
                             </div>
                             <div class="col-12">
-                                <label asp-for="Notes" class="form-label">Notes for our team <span class="text-muted">(optional)</span></label>
-                                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="e.g. child seat, pick-up time, delivery address…"></textarea>
+                                <label asp-for="Notes" class="form-label">@L["Notes for our team"] <span class="text-muted">@L["(optional)"]</span></label>
+                                <textarea asp-for="Notes" class="form-control" rows="3" placeholder="@L["e.g. child seat, pick-up time, delivery address…"]"></textarea>
                             </div>
                         </div>
 
                         @if (booked.Any())
                         {
                             <div class="mt-4">
-                                <h6 class="text-muted text-uppercase small fw-semibold">Already booked</h6>
+                                <h6 class="text-muted text-uppercase small fw-semibold">@L["Already booked"]</h6>
                                 <div class="d-flex flex-wrap gap-2">
                                     @foreach (var r in booked)
                                     {
-                                        <span class="badge badge-soft-danger">@r.StartDate.ToString("MMM d") – @r.EndDate.ToString("MMM d")</span>
+                                        <span class="badge badge-soft-danger">@r.StartDate.ShortDate() – @r.EndDate.ShortDate()</span>
                                     }
                                 </div>
                             </div>
@@ -65,19 +65,19 @@
                             <img src="@car.DisplayImage" alt="@car.Title" class="rounded-3" style="width: 120px; height: 80px; object-fit: cover" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
                             <div>
                                 <h5 class="mb-1">@car.Title</h5>
-                                <div class="text-muted small">@car.Transmission · @car.FuelType · @car.Seats seats</div>
+                                <div class="text-muted small">@L.For(car.Transmission) · @L.For(car.FuelType) · @L["{0} seats", car.Seats]</div>
                             </div>
                         </div>
                         <div class="booking-summary">
-                            <div class="row-line"><span class="text-muted">Daily rate</span><span>@car.DailyRate.Money()</span></div>
-                            <div class="row-line"><span class="text-muted">Days</span><span id="sum-days">—</span></div>
-                            <div class="row-line"><span class="text-muted">Insurance</span><span class="text-success">Included</span></div>
-                            <div class="row-line total"><span>Total</span><span id="sum-total">—</span></div>
+                            <div class="row-line"><span class="text-muted">@L["Daily Rate"]</span><span>@car.DailyRate.Money()</span></div>
+                            <div class="row-line"><span class="text-muted">@L["Days"]</span><span id="sum-days">—</span></div>
+                            <div class="row-line"><span class="text-muted">@L["Insurance"]</span><span class="text-success">@L["Included"]</span></div>
+                            <div class="row-line total"><span>@L["Total"]</span><span id="sum-total">—</span></div>
                         </div>
                         <div class="d-grid mt-4">
-                            <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2-circle me-2"></i>Confirm Booking</button>
+                            <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2-circle me-2"></i>@L["Confirm Booking"]</button>
                         </div>
-                        <p class="small text-muted text-center mt-3 mb-0">You won't be charged now. Pay at pick-up.</p>
+                        <p class="small text-muted text-center mt-3 mb-0">@L["You won't be charged now. Pay at pick-up."]</p>
                     </div>
                 </div>
             </div>

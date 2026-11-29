@@ -2,12 +2,12 @@
 @{
     var heading = Model.Type switch
     {
-        ListingType.Sale => "Cars for Sale",
-        ListingType.Rent => "Cars for Rent",
-        _ => "All Cars"
+        ListingType.Sale => L["Cars for Sale"].Value,
+        ListingType.Rent => L["Cars for Rent"].Value,
+        _ => L["All Cars"].Value
     };
     ViewData["Title"] = heading;
-    var priceLabel = Model.Type == ListingType.Rent ? "Daily rate ($)" : "Price ($)";
+    var priceLabel = Model.Type == ListingType.Rent ? L["Daily rate ($)"].Value : L["Price ($)"].Value;
 
     // Builds a link to a given page while keeping every active filter.
     string PageUrl(int page) => Url.Action("Index", new
@@ -18,28 +18,28 @@
     })!;
 
     // Chips that show which filters the AI picked from the sentence.
-    var perDay = Model.Type == ListingType.Rent ? "/day" : "";
+    var perDay = Model.Type == ListingType.Rent;
     var aiChips = new List<string>();
-    if (Model.Type == ListingType.Sale) aiChips.Add("To buy");
-    if (Model.Type == ListingType.Rent) aiChips.Add("To rent");
+    if (Model.Type == ListingType.Sale) aiChips.Add(L["To buy"].Value);
+    if (Model.Type == ListingType.Rent) aiChips.Add(L["To rent"].Value);
     if (Model.Make is not null) aiChips.Add(Model.Make);
     if (Model.Q is not null) aiChips.Add($"\"{Model.Q}\"");
-    if (Model.Body is not null) aiChips.Add(Model.Body.ToString()!);
-    if (Model.Fuel is not null) aiChips.Add(Model.Fuel.ToString()!);
-    if (Model.Transmission is not null) aiChips.Add(Model.Transmission.ToString()!);
-    if (Model.MinSeats is not null) aiChips.Add($"{Model.MinSeats}+ seats");
-    if (Model.MinPrice is not null) aiChips.Add($"from {Model.MinPrice.Money()}{perDay}");
-    if (Model.MaxPrice is not null) aiChips.Add($"up to {Model.MaxPrice.Money()}{perDay}");
-    var sortNames = new Dictionary<string, string> { ["price_asc"] = "Cheapest first", ["price_desc"] = "Most expensive first", ["year"] = "Newest models first", ["mileage"] = "Lowest mileage first" };
+    if (Model.Body is not null) aiChips.Add(L.For(Model.Body.Value));
+    if (Model.Fuel is not null) aiChips.Add(L.For(Model.Fuel.Value));
+    if (Model.Transmission is not null) aiChips.Add(L.For(Model.Transmission.Value));
+    if (Model.MinSeats is not null) aiChips.Add(L["{0}+ seats", Model.MinSeats].Value);
+    if (Model.MinPrice is not null) aiChips.Add((perDay ? L["from {0}/day", Model.MinPrice.Money()] : L["from {0}", Model.MinPrice.Money()]).Value);
+    if (Model.MaxPrice is not null) aiChips.Add((perDay ? L["up to {0}/day", Model.MaxPrice.Money()] : L["up to {0}", Model.MaxPrice.Money()]).Value);
+    var sortNames = new Dictionary<string, string> { ["price_asc"] = L["Cheapest first"].Value, ["price_desc"] = L["Most expensive first"].Value, ["year"] = L["Newest models first"].Value, ["mileage"] = L["Lowest mileage first"].Value };
     if (sortNames.TryGetValue(Model.Sort, out var sortName)) aiChips.Add(sortName);
 }
 
 <section class="page-header">
     <div class="container position-relative">
         <h1>@heading</h1>
-        <nav aria-label="breadcrumb">
+        <nav aria-label="@L["Breadcrumb"]">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">@L["Home"]</a></li>
                 <li class="breadcrumb-item active" aria-current="page">@heading</li>
             </ol>
         </nav>
@@ -51,74 +51,74 @@
         <div class="row g-4">
             <aside class="col-lg-3">
                 <form method="get" asp-action="Index" class="filter-card" id="filter-form">
-                    <h6>Search</h6>
+                    <h6>@L["Search"]</h6>
                     <div class="input-icon">
                         <i class="bi bi-search"></i>
-                        <input name="q" value="@Model.Q" class="form-control" placeholder="Make or model" />
+                        <input name="q" value="@Model.Q" class="form-control" placeholder="@L["Make or model"]" />
                     </div>
 
-                    <h6>Looking to</h6>
+                    <h6>@L["Looking to"]</h6>
                     <div class="type-toggle">
-                        <input type="radio" name="type" id="t-all" value="" checked="@(Model.Type is null or ListingType.Both)" /><label for="t-all">All</label>
-                        <input type="radio" name="type" id="t-sale" value="Sale" checked="@(Model.Type == ListingType.Sale)" /><label for="t-sale">Buy</label>
-                        <input type="radio" name="type" id="t-rent" value="Rent" checked="@(Model.Type == ListingType.Rent)" /><label for="t-rent">Rent</label>
+                        <input type="radio" name="type" id="t-all" value="" checked="@(Model.Type is null or ListingType.Both)" /><label for="t-all">@L["All"]</label>
+                        <input type="radio" name="type" id="t-sale" value="Sale" checked="@(Model.Type == ListingType.Sale)" /><label for="t-sale">@L["Buy"]</label>
+                        <input type="radio" name="type" id="t-rent" value="Rent" checked="@(Model.Type == ListingType.Rent)" /><label for="t-rent">@L["Rent"]</label>
                     </div>
 
-                    <h6>Make</h6>
+                    <h6>@L["Make"]</h6>
                     <select name="make" class="form-select">
-                        <option value="">Any make</option>
+                        <option value="">@L["Any make"]</option>
                         @foreach (var make in Model.Makes)
                         {
                             <option value="@make" selected="@(make == Model.Make)">@make</option>
                         }
                     </select>
 
-                    <h6>Body type</h6>
+                    <h6>@L["Body Type"]</h6>
                     <select name="body" class="form-select">
-                        <option value="">Any type</option>
+                        <option value="">@L["Any type"]</option>
                         @foreach (var b in Enum.GetValues<BodyType>())
                         {
-                            <option value="@b" selected="@(b == Model.Body)">@b</option>
+                            <option value="@b" selected="@(b == Model.Body)">@L.For(b)</option>
                         }
                     </select>
 
-                    <h6>Fuel</h6>
+                    <h6>@L["Fuel"]</h6>
                     <select name="fuel" class="form-select">
-                        <option value="">Any fuel</option>
+                        <option value="">@L["Any fuel"]</option>
                         @foreach (var f in Enum.GetValues<FuelType>())
                         {
-                            <option value="@f" selected="@(f == Model.Fuel)">@f</option>
+                            <option value="@f" selected="@(f == Model.Fuel)">@L.For(f)</option>
                         }
                     </select>
 
-                    <h6>Transmission</h6>
+                    <h6>@L["Transmission"]</h6>
                     <select name="transmission" class="form-select">
-                        <option value="">Any</option>
+                        <option value="">@L["Any"]</option>
                         @foreach (var t in Enum.GetValues<TransmissionType>())
                         {
-                            <option value="@t" selected="@(t == Model.Transmission)">@t</option>
+                            <option value="@t" selected="@(t == Model.Transmission)">@L.For(t)</option>
                         }
                     </select>
 
-                    <h6>Seats</h6>
+                    <h6>@L["Seats"]</h6>
                     <select name="minSeats" class="form-select">
-                        <option value="">Any</option>
+                        <option value="">@L["Any"]</option>
                         @foreach (var s in new[] { 4, 5, 7, 8 })
                         {
-                            <option value="@s" selected="@(s == Model.MinSeats)">@s+ seats</option>
+                            <option value="@s" selected="@(s == Model.MinSeats)">@L["{0}+ seats", s]</option>
                         }
                     </select>
 
                     <h6>@priceLabel</h6>
                     <div class="d-flex gap-2">
-                        <input type="number" name="minPrice" value="@Model.MinPrice" min="0" class="form-control" placeholder="Min" />
-                        <input type="number" name="maxPrice" value="@Model.MaxPrice" min="0" class="form-control" placeholder="Max" />
+                        <input type="number" name="minPrice" value="@Model.MinPrice" min="0" class="form-control" placeholder="@L["Min"]" />
+                        <input type="number" name="maxPrice" value="@Model.MaxPrice" min="0" class="form-control" placeholder="@L["Max"]" />
                     </div>
 
                     <input type="hidden" name="sort" value="@Model.Sort" />
                     <div class="d-grid gap-2 mt-4">
-                        <button type="submit" class="btn btn-accent"><i class="bi bi-funnel me-1"></i>Apply Filters</button>
-                        <a asp-action="Index" class="btn btn-light">Reset</a>
+                        <button type="submit" class="btn btn-accent"><i class="bi bi-funnel me-1"></i>@L["Apply Filters"]</button>
+                        <a asp-action="Index" class="btn btn-light">@L["Reset"]</a>
                     </div>
                 </form>
             </aside>
@@ -132,35 +132,35 @@
                             <i class="bi @(Model.AiFailed ? "bi-lightning-charge" : "bi-stars")"></i>
                             <div>
                                 <div class="small text-muted mb-1">
-                                    @(Model.AiFailed ? "Quick search" : "AI") understood <strong dir="auto">"@Model.Ai"</strong> as:
+                                    @(Model.AiFailed ? H["Quick search understood <strong dir=\"auto\">\"{0}\"</strong> as:", Model.Ai] : H["AI understood <strong dir=\"auto\">\"{0}\"</strong> as:", Model.Ai])
                                     @if (Model.AiFailed)
                                     {
-                                        <span class="d-block">(the AI engine is offline, so only common keywords were recognised)</span>
+                                        <span class="d-block">@L["(the AI engine is offline, so only common keywords were recognised)"]</span>
                                     }
                                 </div>
                                 @if (aiChips.Count == 0)
                                 {
-                                    <span class="text-muted small">no specific filters - showing all cars.</span>
+                                    <span class="text-muted small">@L["no specific filters - showing all cars."]</span>
                                 }
                                 @foreach (var chip in aiChips)
                                 {
                                     <span class="ai-chip">@chip</span>
                                 }
-                                <a asp-action="Index" class="small ms-1">Clear</a>
+                                <a asp-action="Index" class="small ms-1">@L["Clear"]</a>
                             </div>
                         </div>
                     }
                 }
                 <div class="results-bar">
-                    <div class="count">Showing <strong>@Model.TotalCount</strong> @(Model.TotalCount == 1 ? "car" : "cars")</div>
+                    <div class="count">@(Model.TotalCount == 1 ? H["Showing <strong>{0}</strong> car", Model.TotalCount] : H["Showing <strong>{0}</strong> cars", Model.TotalCount])</div>
                     <div class="d-flex align-items-center gap-2">
-                        <label for="sort" class="text-muted small text-nowrap">Sort by</label>
+                        <label for="sort" class="text-muted small text-nowrap">@L["Sort by"]</label>
                         <select id="sort" class="form-select form-select-sm" style="min-width: 180px">
-                            <option value="newest" selected="@(Model.Sort == "newest")">Newest listings</option>
-                            <option value="price_asc" selected="@(Model.Sort == "price_asc")">Price: low to high</option>
-                            <option value="price_desc" selected="@(Model.Sort == "price_desc")">Price: high to low</option>
-                            <option value="year" selected="@(Model.Sort == "year")">Year: newest first</option>
-                            <option value="mileage" selected="@(Model.Sort == "mileage")">Lowest mileage</option>
+                            <option value="newest" selected="@(Model.Sort == "newest")">@L["Newest listings"]</option>
+                            <option value="price_asc" selected="@(Model.Sort == "price_asc")">@L["Price: low to high"]</option>
+                            <option value="price_desc" selected="@(Model.Sort == "price_desc")">@L["Price: high to low"]</option>
+                            <option value="year" selected="@(Model.Sort == "year")">@L["Year: newest first"]</option>
+                            <option value="mileage" selected="@(Model.Sort == "mileage")">@L["Lowest mileage"]</option>
                         </select>
                     </div>
                 </div>
@@ -176,17 +176,17 @@
 
                     @if (Model.TotalPages > 1)
                     {
-                        <nav class="mt-5" aria-label="Pages">
+                        <nav class="mt-5" aria-label="@L["Pages"]">
                             <ul class="pagination justify-content-center">
                                 <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
-                                    <a class="page-link" href="@PageUrl(Model.Page - 1)" aria-label="Previous"><i class="bi bi-chevron-left"></i></a>
+                                    <a class="page-link" href="@PageUrl(Model.Page - 1)" aria-label="@L["Previous"]"><i class="bi bi-chevron-left"></i></a>
                                 </li>
                                 @for (var p = 1; p <= Model.TotalPages; p++)
                                 {
                                     <li class="page-item @(p == Model.Page ? "active" : "")"><a class="page-link" href="@PageUrl(p)">@p</a></li>
                                 }
                                 <li class="page-item @(Model.Page == Model.TotalPages ? "disabled" : "")">
-                                    <a class="page-link" href="@PageUrl(Model.Page + 1)" aria-label="Next"><i class="bi bi-chevron-right"></i></a>
+                                    <a class="page-link" href="@PageUrl(Model.Page + 1)" aria-label="@L["Next"]"><i class="bi bi-chevron-right"></i></a>
                                 </li>
                             </ul>
                         </nav>
@@ -196,9 +196,9 @@
                 {
                     <div class="empty-state">
                         <i class="bi bi-search"></i>
-                        <h5 class="mt-3">No cars match your filters</h5>
-                        <p class="text-muted">Try widening your search or resetting the filters.</p>
-                        <a asp-action="Index" class="btn btn-accent">Reset filters</a>
+                        <h5 class="mt-3">@L["No cars match your filters"]</h5>
+                        <p class="text-muted">@L["Try widening your search or resetting the filters."]</p>
+                        <a asp-action="Index" class="btn btn-accent">@L["Reset filters"]</a>
                     </div>
                 }
             </div>

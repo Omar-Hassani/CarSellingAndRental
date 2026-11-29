@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Controllers;
 
@@ -12,11 +13,13 @@ public class RentalsController : Controller
 {
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public RentalsController(ApplicationDbContext db, UserManager<ApplicationUser> userManager)
+    public RentalsController(ApplicationDbContext db, UserManager<ApplicationUser> userManager, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
         _userManager = userManager;
+        _l = localizer;
     }
 
     public async Task<IActionResult> Index()
@@ -51,11 +54,11 @@ public class RentalsController : Controller
         var end = model.EndDate.Date;
 
         if (start < DateTime.Today)
-            ModelState.AddModelError(nameof(model.StartDate), "Pick-up date cannot be in the past.");
+            ModelState.AddModelError(nameof(model.StartDate), _l["Pick-up date cannot be in the past."].Value);
         if (end <= start)
-            ModelState.AddModelError(nameof(model.EndDate), "Return date must be after the pick-up date.");
+            ModelState.AddModelError(nameof(model.EndDate), _l["Return date must be after the pick-up date."].Value);
         if ((end - start).Days > 90)
-            ModelState.AddModelError(nameof(model.EndDate), "Rentals are limited to 90 days.");
+            ModelState.AddModelError(nameof(model.EndDate), _l["Rentals are limited to {0} days.", 90].Value);
 
         if (ModelState.IsValid)
         {
@@ -64,7 +67,7 @@ public class RentalsController : Controller
                 (r.Status == RentalStatus.Pending || r.Status == RentalStatus.Confirmed) &&
                 r.StartDate < end && start < r.EndDate);
             if (overlaps)
-                ModelState.AddModelError(string.Empty, "Sorry, this car is already booked for some of those dates. Please choose different dates.");
+                ModelState.AddModelError(string.Empty, _l["Sorry, this car is already booked for some of those dates. Please choose different dates."].Value);
         }
 
         if (!ModelState.IsValid)
@@ -86,7 +89,7 @@ public class RentalsController : Controller
         _db.Rentals.Add(rental);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Your booking for the {car.Title} has been submitted! We'll confirm it shortly.";
+        TempData["Success"] = _l["Your booking for the {0} has been submitted! We'll confirm it shortly.", car.Title].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -101,11 +104,11 @@ public class RentalsController : Controller
         {
             rental.Status = RentalStatus.Cancelled;
             await _db.SaveChangesAsync();
-            TempData["Success"] = "Your booking has been cancelled.";
+            TempData["Success"] = _l["Your booking has been cancelled."].Value;
         }
         else
         {
-            TempData["Error"] = "This booking can no longer be cancelled.";
+            TempData["Error"] = _l["This booking can no longer be cancelled."].Value;
         }
         return RedirectToAction(nameof(Index));
     }

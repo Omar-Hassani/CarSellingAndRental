@@ -3,41 +3,56 @@
     @Html.AntiForgeryToken()
 
     <button type="button" class="assistant-launcher" id="assistant-launcher" aria-controls="assistant-panel" aria-expanded="false">
-        <i class="bi bi-stars"></i><span>Ask AI</span>
+        <i class="bi bi-stars"></i><span>@L["Ask AI"]</span>
     </button>
 
-    <section class="assistant-panel" id="assistant-panel" role="dialog" aria-label="CarHub AI assistant" hidden>
+    <section class="assistant-panel" id="assistant-panel" role="dialog" aria-label="@L["CarHub AI assistant"]" hidden>
         <header class="assistant-header">
             <span class="assistant-avatar"><i class="bi bi-stars"></i></span>
             <div class="flex-grow-1">
-                <div class="assistant-title">CarHub Assistant</div>
-                <div class="assistant-subtitle"><span class="dot"></span>AI · answers from live inventory</div>
+                <div class="assistant-title">@L["CarHub Assistant"]</div>
+                <div class="assistant-subtitle"><span class="dot"></span>@L["AI · answers from live inventory"]</div>
             </div>
-            <button type="button" class="assistant-icon-btn" id="assistant-reset" title="New conversation" aria-label="New conversation"><i class="bi bi-arrow-counterclockwise"></i></button>
-            <button type="button" class="assistant-icon-btn" id="assistant-close" title="Close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            <button type="button" class="assistant-icon-btn" id="assistant-reset" title="@L["New conversation"]" aria-label="@L["New conversation"]"><i class="bi bi-arrow-counterclockwise"></i></button>
+            <button type="button" class="assistant-icon-btn" id="assistant-close" title="@L["Close"]" aria-label="@L["Close"]"><i class="bi bi-x-lg"></i></button>
         </header>
 
         <div class="assistant-messages" id="assistant-messages" aria-live="polite">
             <div class="assistant-welcome" id="assistant-welcome">
                 <div class="assistant-msg bot" dir="auto">
                     <div class="bubble">
-                        👋 Hi! I'm the CarHub AI assistant. Tell me what you need and I'll find the right car to buy or rent, check availability and calculate prices.
-                        <span class="d-block mt-1" dir="rtl">مرحبًا! يمكنك أن تسألني بالعربية أيضًا.</span>
+                        👋 @L["Hi! I'm the CarHub AI assistant. Tell me what you need and I'll find the right car to buy or rent, check availability and calculate prices."]
+                        @* Cross-language hint: always shown in the other language, so it is not translated. *@
+                        @if (Languages.IsArabic)
+                        {
+                            <span class="d-block mt-1" dir="ltr">Hi! You can ask me in English too.</span>
+                        }
+                        else
+                        {
+                            <span class="d-block mt-1" dir="rtl">مرحبًا! يمكنك أن تسألني بالعربية أيضًا.</span>
+                        }
                     </div>
                 </div>
                 <div class="assistant-suggestions">
-                    <button type="button" class="chip">Family SUV for rent this weekend</button>
-                    <button type="button" class="chip">Best car to buy under $30,000</button>
-                    <button type="button" class="chip">What electric or hybrid cars do you have?</button>
-                    <button type="button" class="chip" dir="rtl">أريد سيارة اقتصادية للإيجار لمدة أسبوع</button>
+                    <button type="button" class="chip">@L["Family SUV for rent this weekend"]</button>
+                    <button type="button" class="chip">@L["Best car to buy under $30,000"]</button>
+                    <button type="button" class="chip">@L["What electric or hybrid cars do you have?"]</button>
+                    @if (Languages.IsArabic)
+                    {
+                        <button type="button" class="chip" dir="ltr">I need an economy car to rent for a week</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="chip" dir="rtl">أريد سيارة اقتصادية للإيجار لمدة أسبوع</button>
+                    }
                 </div>
             </div>
         </div>
 
         <form class="assistant-input" id="assistant-form" autocomplete="off">
-            <textarea id="assistant-text" rows="1" maxlength="1000" placeholder="Ask about cars, prices, availability…" dir="auto" aria-label="Message"></textarea>
-            <button type="submit" class="assistant-send" id="assistant-send" aria-label="Send"><i class="bi bi-send-fill"></i></button>
+            <textarea id="assistant-text" rows="1" maxlength="1000" placeholder="@L["Ask about cars, prices, availability…"]" dir="auto" aria-label="@L["Message"]"></textarea>
+            <button type="submit" class="assistant-send" id="assistant-send" aria-label="@L["Send"]"><i class="bi bi-send-fill"></i></button>
         </form>
-        <div class="assistant-footnote">AI can make mistakes. Prices and availability are checked live.</div>
+        <div class="assistant-footnote">@L["AI can make mistakes. Prices and availability are checked live."]</div>
     </section>
 </div>

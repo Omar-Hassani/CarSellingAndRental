@@ -1,0 +1,5 @@
+@* Texts for the JavaScript files in the current language, and t("English text", ...args) to read them. *@
+<script>
+    window.i18n = @Json.Serialize(JsTranslations.For(L));
+    window.t = (text, ...args) => (window.i18n[text] ?? text).replace(/\{(\d+)\}/g, (_, i) => args[i] ?? '');
+</script>

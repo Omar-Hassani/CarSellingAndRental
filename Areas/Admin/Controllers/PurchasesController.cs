@@ -1,17 +1,21 @@
 using CarSellingAndRental.Data;
+using CarSellingAndRental.Helpers;
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Areas.Admin.Controllers;
 
 public class PurchasesController : AdminControllerBase
 {
     private readonly ApplicationDbContext _db;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public PurchasesController(ApplicationDbContext db)
+    public PurchasesController(ApplicationDbContext db, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
+        _l = localizer;
     }
 
     public async Task<IActionResult> Index(PurchaseStatus? status)
@@ -42,7 +46,7 @@ public class PurchasesController : AdminControllerBase
         }
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = $"Request #{request.Id} marked as {status}.";
+        TempData["Success"] = _l["Request #{0} marked as {1}.", request.Id, _l.For(status)].Value;
         return RedirectToAction(nameof(Index));
     }
 }

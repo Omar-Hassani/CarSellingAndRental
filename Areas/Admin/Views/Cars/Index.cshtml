@@ -1,24 +1,24 @@
 @model List<Car>
 @{
-    ViewData["Title"] = "Cars";
+    ViewData["Title"] = L["Cars"].Value;
 }
 
 <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
     <form method="get" class="d-flex gap-2">
         <div class="input-icon">
             <i class="bi bi-search"></i>
-            <input name="q" value="@ViewData["Q"]" class="form-control" placeholder="Search make or model" />
+            <input name="q" value="@ViewData["Q"]" class="form-control" placeholder="@L["Search make or model"]" />
         </div>
-        <button class="btn btn-ink">Search</button>
+        <button class="btn btn-ink">@L["Search"]</button>
     </form>
-    <a asp-action="Create" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i>Add Car</a>
+    <a asp-action="Create" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i>@L["Add Car"]</a>
 </div>
 
 <div class="panel">
     <div class="table-responsive">
         <table class="table table-hover">
             <thead>
-                <tr><th>Car</th><th>Listing</th><th>Sale price</th><th>Daily rate</th><th>Mileage</th><th>Status</th><th class="text-end">Actions</th></tr>
+                <tr><th>@L["Car"]</th><th>@L["Listing"]</th><th>@L["Sale Price"]</th><th>@L["Daily Rate"]</th><th>@L["Mileage"]</th><th>@L["Status"]</th><th class="text-end">@L["Actions"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var car in Model)
@@ -28,34 +28,34 @@
                             <div class="d-flex align-items-center gap-3">
                                 <img src="@car.DisplayImage" class="thumb" alt="" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
                                 <div>
-                                    <div class="fw-semibold">@car.Make @car.Model @if (car.IsFeatured) { <i class="bi bi-star-fill text-warning small" title="Featured"></i> }</div>
-                                    <div class="small text-muted">@car.Year · @car.BodyType · @car.FuelType</div>
+                                    <div class="fw-semibold">@car.Make @car.Model @if (car.IsFeatured) { <i class="bi bi-star-fill text-warning small" title="@L["Featured"]"></i> }</div>
+                                    <div class="small text-muted">@car.Year · @L.For(car.BodyType) · @L.For(car.FuelType)</div>
                                 </div>
                             </div>
                         </td>
-                        <td>@car.ListingType.DisplayName()</td>
+                        <td>@L.For(car.ListingType)</td>
                         <td>@car.Price.Money()</td>
                         <td>@car.DailyRate.Money()</td>
-                        <td>@car.Mileage.ToString("N0") km</td>
+                        <td>@car.Mileage.ToString("N0") @L["km"]</td>
                         <td>
                             <form asp-action="ToggleAvailability" asp-route-id="@car.Id" method="post">
-                                <button type="submit" class="badge border-0 @(car.IsAvailable ? "badge-soft-success" : "badge-soft-muted")" title="Click to toggle">
-                                    @(car.IsAvailable ? "Available" : "Hidden / Sold")
+                                <button type="submit" class="badge border-0 @(car.IsAvailable ? "badge-soft-success" : "badge-soft-muted")" title="@L["Click to toggle"]">
+                                    @(car.IsAvailable ? L["Available"] : L["Hidden / Sold"])
                                 </button>
                             </form>
                         </td>
                         <td class="text-end text-nowrap">
-                            <a asp-area="" asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id" class="btn btn-sm btn-light" title="View" target="_blank"><i class="bi bi-eye"></i></a>
-                            <a asp-action="Edit" asp-route-id="@car.Id" class="btn btn-sm btn-light" title="Edit"><i class="bi bi-pencil"></i></a>
-                            <form asp-action="Delete" asp-route-id="@car.Id" method="post" class="d-inline" data-confirm="Delete @car.Title? Its rentals and purchase requests will also be removed.">
-                                <button type="submit" class="btn btn-sm btn-light text-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                            <a asp-area="" asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id" class="btn btn-sm btn-light" title="@L["View"]" target="_blank"><i class="bi bi-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@car.Id" class="btn btn-sm btn-light" title="@L["Edit"]"><i class="bi bi-pencil"></i></a>
+                            <form asp-action="Delete" asp-route-id="@car.Id" method="post" class="d-inline" data-confirm="@L["Delete {0}? Its rentals and purchase requests will also be removed.", car.Title]">
+                                <button type="submit" class="btn btn-sm btn-light text-danger" title="@L["Delete"]"><i class="bi bi-trash"></i></button>
                             </form>
                         </td>
                     </tr>
                 }
                 @if (!Model.Any())
                 {
-                    <tr><td colspan="7" class="text-center text-muted py-5">No cars found.</td></tr>
+                    <tr><td colspan="7" class="text-center text-muted py-5">@L["No cars found."]</td></tr>
                 }
             </tbody>
         </table>

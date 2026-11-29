@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Controllers;
 
@@ -12,11 +13,13 @@ public class PurchasesController : Controller
 {
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public PurchasesController(ApplicationDbContext db, UserManager<ApplicationUser> userManager)
+    public PurchasesController(ApplicationDbContext db, UserManager<ApplicationUser> userManager, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
         _userManager = userManager;
+        _l = localizer;
     }
 
     public async Task<IActionResult> Index()
@@ -58,7 +61,7 @@ public class PurchasesController : Controller
             p.CarId == car.Id && p.UserId == userId &&
             (p.Status == PurchaseStatus.Pending || p.Status == PurchaseStatus.Accepted));
         if (hasOpenRequest)
-            ModelState.AddModelError(string.Empty, "You already have an open request for this car.");
+            ModelState.AddModelError(string.Empty, _l["You already have an open request for this car."].Value);
 
         if (!ModelState.IsValid) return View(model);
 
@@ -72,7 +75,7 @@ public class PurchasesController : Controller
         });
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Your purchase request for the {car.Title} was sent. A sales advisor will contact you soon.";
+        TempData["Success"] = _l["Your purchase request for the {0} was sent. A sales advisor will contact you soon.", car.Title].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -87,11 +90,11 @@ public class PurchasesController : Controller
         {
             _db.PurchaseRequests.Remove(request);
             await _db.SaveChangesAsync();
-            TempData["Success"] = "Your request was withdrawn.";
+            TempData["Success"] = _l["Your request was withdrawn."].Value;
         }
         else
         {
-            TempData["Error"] = "Only pending requests can be withdrawn.";
+            TempData["Error"] = _l["Only pending requests can be withdrawn."].Value;
         }
         return RedirectToAction(nameof(Index));
     }

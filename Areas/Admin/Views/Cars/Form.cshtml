@@ -1,7 +1,7 @@
 @model CarFormViewModel
 @{
     var isEdit = Model.Car.Id != 0;
-    ViewData["Title"] = isEdit ? $"Edit {Model.Car.Make} {Model.Car.Model}" : "Add New Car";
+    ViewData["Title"] = isEdit ? L["Edit {0}", $"{Model.Car.Make} {Model.Car.Model}"].Value : L["Add New Car"].Value;
 }
 
 <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Car.Id : null)" method="post" enctype="multipart/form-data">
@@ -9,7 +9,7 @@
     <div class="row g-4">
         <div class="col-xl-8">
             <div class="panel p-4 mb-4">
-                <h5 class="mb-3">Vehicle details</h5>
+                <h5 class="mb-3">@L["Vehicle details"]</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label asp-for="Car.Make" class="form-label"></label>
@@ -28,18 +28,18 @@
                     </div>
                     <div class="col-md-4">
                         <label asp-for="Car.BodyType" class="form-label"></label>
-                        <select asp-for="Car.BodyType" class="form-select" asp-items="@(new SelectList(Enum.GetNames<BodyType>()))"></select>
+                        <select asp-for="Car.BodyType" class="form-select" asp-items="@L.EnumItems<BodyType>()"></select>
                     </div>
                     <div class="col-md-4">
                         <label asp-for="Car.FuelType" class="form-label"></label>
-                        <select asp-for="Car.FuelType" class="form-select" asp-items="@(new SelectList(Enum.GetNames<FuelType>()))"></select>
+                        <select asp-for="Car.FuelType" class="form-select" asp-items="@L.EnumItems<FuelType>()"></select>
                     </div>
                     <div class="col-md-4">
                         <label asp-for="Car.Transmission" class="form-label"></label>
-                        <select asp-for="Car.Transmission" class="form-select" asp-items="@(new SelectList(Enum.GetNames<TransmissionType>()))"></select>
+                        <select asp-for="Car.Transmission" class="form-select" asp-items="@L.EnumItems<TransmissionType>()"></select>
                     </div>
                     <div class="col-md-4">
-                        <label asp-for="Car.Mileage" class="form-label">Mileage (km)</label>
+                        <label asp-for="Car.Mileage" class="form-label">@L["Mileage (km)"]</label>
                         <input asp-for="Car.Mileage" class="form-control" />
                         <span asp-validation-for="Car.Mileage"></span>
                     </div>
@@ -56,14 +56,14 @@
                         <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-2">
                             <label asp-for="Car.Description" class="form-label mb-0"></label>
                             <div class="ai-tool d-flex align-items-center gap-2">
-                                <select id="ai-style" class="form-select form-select-sm" aria-label="Writing style">
-                                    <option value="professional">Professional</option>
-                                    <option value="friendly">Friendly</option>
-                                    <option value="short">Short</option>
+                                <select id="ai-style" class="form-select form-select-sm" aria-label="@L["Writing style"]">
+                                    <option value="professional">@L["Professional"]</option>
+                                    <option value="friendly">@L["Friendly"]</option>
+                                    <option value="short">@L["Short"]</option>
                                 </select>
                                 <button type="button" id="ai-describe" class="btn btn-sm btn-ai">
-                                    <span class="label"><i class="bi bi-stars me-1"></i>Write with AI</span>
-                                    <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>Writing…</span>
+                                    <span class="label"><i class="bi bi-stars me-1"></i>@L["Write with AI"]</span>
+                                    <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>@L["Writing…"]</span>
                                 </button>
                             </div>
                         </div>
@@ -75,43 +75,43 @@
             </div>
 
             <div class="panel p-4">
-                <h5 class="mb-3">Listing & pricing</h5>
+                <h5 class="mb-3">@L["Listing & pricing"]</h5>
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label asp-for="Car.ListingType" class="form-label"></label>
                         <select asp-for="Car.ListingType" class="form-select">
                             @foreach (var t in Enum.GetValues<ListingType>())
                             {
-                                <option value="@t" selected="@(t == Model.Car.ListingType)">@t.DisplayName()</option>
+                                <option value="@t" selected="@(t == Model.Car.ListingType)">@L.For(t)</option>
                             }
                         </select>
                     </div>
                     <div class="col-md-4" id="price-sale">
-                        <label asp-for="Car.Price" class="form-label">Sale price ($)</label>
+                        <label asp-for="Car.Price" class="form-label">@L["Sale price ($)"]</label>
                         <input asp-for="Car.Price" class="form-control" step="1" />
                         <span asp-validation-for="Car.Price"></span>
                     </div>
                     <div class="col-md-4" id="price-rent">
-                        <label asp-for="Car.DailyRate" class="form-label">Daily rate ($)</label>
+                        <label asp-for="Car.DailyRate" class="form-label">@L["Daily rate ($)"]</label>
                         <input asp-for="Car.DailyRate" class="form-control" step="1" />
                         <span asp-validation-for="Car.DailyRate"></span>
                     </div>
                     <div class="col-12">
                         <button type="button" id="ai-price" class="btn btn-sm btn-ai">
-                            <span class="label"><i class="bi bi-graph-up-arrow me-1"></i>Suggest prices (AI)</span>
-                            <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>Comparing…</span>
+                            <span class="label"><i class="bi bi-graph-up-arrow me-1"></i>@L["Suggest prices (AI)"]</span>
+                            <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>@L["Comparing…"]</span>
                         </button>
-                        <span class="form-text ms-2">Compares this car with the most similar cars in your inventory (k-nearest neighbours).</span>
+                        <span class="form-text ms-2">@L["Compares this car with the most similar cars in your inventory (k-nearest neighbours)."]</span>
                         <div id="ai-price-result" class="row g-3 mt-1"></div>
                     </div>
                     <div class="col-12 d-flex flex-wrap gap-4">
                         <div class="form-check form-switch">
                             <input asp-for="Car.IsAvailable" class="form-check-input" role="switch" />
-                            <label asp-for="Car.IsAvailable" class="form-check-label">Visible on website</label>
+                            <label asp-for="Car.IsAvailable" class="form-check-label">@L["Visible on website"]</label>
                         </div>
                         <div class="form-check form-switch">
                             <input asp-for="Car.IsFeatured" class="form-check-input" role="switch" />
-                            <label asp-for="Car.IsFeatured" class="form-check-label">Featured on home page</label>
+                            <label asp-for="Car.IsFeatured" class="form-check-label">@L["Featured on home page"]</label>
                         </div>
                     </div>
                 </div>
@@ -120,30 +120,30 @@
 
         <div class="col-xl-4">
             <div class="panel p-4">
-                <h5 class="mb-3">Photo</h5>
-                <img id="image-preview" src="@Model.Car.DisplayImage" class="image-preview mb-3" alt="Preview" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
+                <h5 class="mb-3">@L["Photo"]</h5>
+                <img id="image-preview" src="@Model.Car.DisplayImage" class="image-preview mb-3" alt="@L["Preview"]" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
                 <div class="mb-3">
                     <label asp-for="ImageFile" class="form-label"></label>
                     <input asp-for="ImageFile" type="file" accept="image/*" class="form-control" />
                     <span asp-validation-for="ImageFile"></span>
-                    <div class="form-text">JPG, PNG, WEBP or GIF up to 5 MB.</div>
+                    <div class="form-text">@L["JPG, PNG, WEBP or GIF up to 5 MB."]</div>
                 </div>
                 <div class="mb-1">
-                    <label asp-for="Car.ImageUrl" class="form-label">…or image URL</label>
+                    <label asp-for="Car.ImageUrl" class="form-label">@L["…or image URL"]</label>
                     <input asp-for="Car.ImageUrl" class="form-control" placeholder="https://…" />
                     <span asp-validation-for="Car.ImageUrl"></span>
                 </div>
                 <div class="d-grid mt-3">
                     <button type="button" id="ai-photo" class="btn btn-ai">
-                        <span class="label"><i class="bi bi-camera me-1"></i>Auto-fill details from photo (AI)</span>
-                        <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>Looking at the photo…</span>
+                        <span class="label"><i class="bi bi-camera me-1"></i>@L["Auto-fill details from photo (AI)"]</span>
+                        <span class="busy"><span class="spinner-border spinner-border-sm me-1"></span>@L["Looking at the photo…"]</span>
                     </button>
                 </div>
                 <div id="ai-photo-result"></div>
             </div>
             <div class="d-grid gap-2 mt-4">
-                <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2 me-1"></i>@(isEdit ? "Save Changes" : "Add Car")</button>
-                <a asp-action="Index" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2 me-1"></i>@(isEdit ? L["Save Changes"] : L["Add Car"])</button>
+                <a asp-action="Index" class="btn btn-light">@L["Cancel"]</a>
             </div>
         </div>
     </div>

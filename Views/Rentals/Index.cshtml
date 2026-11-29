@@ -1,12 +1,12 @@
 @model List<Rental>
 @{
-    ViewData["Title"] = "My Rentals";
+    ViewData["Title"] = L["My Rentals"].Value;
 }
 
 <section class="page-header">
     <div class="container position-relative">
-        <h1>My Rentals</h1>
-        <p class="mb-0 text-white-50">Track and manage your car bookings.</p>
+        <h1>@L["My Rentals"]</h1>
+        <p class="mb-0 text-white-50">@L["Track and manage your car bookings."]</p>
     </div>
 </section>
 
@@ -16,9 +16,9 @@
         {
             <div class="empty-state">
                 <i class="bi bi-calendar-x"></i>
-                <h5 class="mt-3">No rentals yet</h5>
-                <p class="text-muted">Find the perfect car for your next trip.</p>
-                <a asp-controller="Cars" asp-action="Index" asp-route-type="Rent" class="btn btn-accent">Browse Rentals</a>
+                <h5 class="mt-3">@L["No rentals yet"]</h5>
+                <p class="text-muted">@L["Find the perfect car for your next trip."]</p>
+                <a asp-controller="Cars" asp-action="Index" asp-route-type="Rent" class="btn btn-accent">@L["Browse Rentals"]</a>
             </div>
         }
         else
@@ -32,12 +32,12 @@
                             <h5 class="mb-0">
                                 <a asp-controller="Cars" asp-action="Details" asp-route-id="@r.CarId" class="text-reset text-decoration-none">@r.Car?.Title</a>
                             </h5>
-                            <span class="badge @r.Status.BadgeClass()">@r.Status</span>
+                            <span class="badge @r.Status.BadgeClass()">@L.For(r.Status)</span>
                         </div>
                         <div class="meta">
-                            <i class="bi bi-calendar3 me-1"></i>@r.StartDate.ToString("ddd, MMM d yyyy") → @r.EndDate.ToString("ddd, MMM d yyyy")
-                            <span class="mx-2">·</span>@r.Days @(r.Days == 1 ? "day" : "days")
-                            <span class="mx-2">·</span>Booking #@r.Id
+                            <i class="bi bi-calendar3 me-1"></i>@r.StartDate.DayDate() – @r.EndDate.DayDate()
+                            <span class="mx-2">·</span>@(r.Days == 1 ? L["1 day"] : L["{0} days", r.Days])
+                            <span class="mx-2">·</span>@L["Booking #{0}", r.Id]
                         </div>
                         @if (!string.IsNullOrEmpty(r.Notes))
                         {
@@ -48,8 +48,8 @@
                         <div class="price">@r.TotalPrice.Money()</div>
                         @if (r.Status is RentalStatus.Pending or RentalStatus.Confirmed && r.StartDate > DateTime.Today)
                         {
-                            <form asp-action="Cancel" asp-route-id="@r.Id" method="post" data-confirm="Cancel this booking?" class="mt-2">
-                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">Cancel</button>
+                            <form asp-action="Cancel" asp-route-id="@r.Id" method="post" data-confirm="@L["Cancel this booking?"]" class="mt-2">
+                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">@L["Cancel"]</button>
                             </form>
                         }
                     </div>

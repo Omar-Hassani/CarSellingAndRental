@@ -2,6 +2,7 @@ using CarSellingAndRental.Data;
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Areas.Admin.Controllers;
 
@@ -12,11 +13,13 @@ public class CarsController : AdminControllerBase
 
     private readonly ApplicationDbContext _db;
     private readonly IWebHostEnvironment _env;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public CarsController(ApplicationDbContext db, IWebHostEnvironment env)
+    public CarsController(ApplicationDbContext db, IWebHostEnvironment env, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
         _env = env;
+        _l = localizer;
     }
 
     public async Task<IActionResult> Index(string? q)
@@ -48,7 +51,7 @@ public class CarsController : AdminControllerBase
         _db.Cars.Add(model.Car);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{model.Car.Title} was added.";
+        TempData["Success"] = _l["{0} was added.", model.Car.Title].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -102,7 +105,7 @@ public class CarsController : AdminControllerBase
         }
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = $"{car.Title} was updated.";
+        TempData["Success"] = _l["{0} was updated.", car.Title].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -116,7 +119,7 @@ public class CarsController : AdminControllerBase
         _db.Cars.Remove(car);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{car.Title} was deleted.";
+        TempData["Success"] = _l["{0} was deleted.", car.Title].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -135,17 +138,17 @@ public class CarsController : AdminControllerBase
     {
         var car = model.Car;
         if (car.IsForSale && car.Price is null or <= 0)
-            ModelState.AddModelError("Car.Price", "A sale price is required for cars listed for sale.");
+            ModelState.AddModelError("Car.Price", _l["A sale price is required for cars listed for sale."]);
         if (car.IsForRent && car.DailyRate is null or <= 0)
-            ModelState.AddModelError("Car.DailyRate", "A daily rate is required for cars listed for rent.");
+            ModelState.AddModelError("Car.DailyRate", _l["A daily rate is required for cars listed for rent."]);
 
         if (model.ImageFile is { } file)
         {
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
             if (!AllowedImageExtensions.Contains(ext))
-                ModelState.AddModelError(nameof(model.ImageFile), "Only JPG, PNG, WEBP or GIF images are allowed.");
+                ModelState.AddModelError(nameof(model.ImageFile), _l["Only JPG, PNG, WEBP or GIF images are allowed."]);
             if (file.Length > MaxImageBytes)
-                ModelState.AddModelError(nameof(model.ImageFile), "Images must be 5 MB or smaller.");
+                ModelState.AddModelError(nameof(model.ImageFile), _l["Images must be 5 MB or smaller."]);
         }
     }
 

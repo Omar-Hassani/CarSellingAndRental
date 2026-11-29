@@ -1,16 +1,19 @@
 using CarSellingAndRental.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Areas.Admin.Controllers;
 
 public class MessagesController : AdminControllerBase
 {
     private readonly ApplicationDbContext _db;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public MessagesController(ApplicationDbContext db)
+    public MessagesController(ApplicationDbContext db, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
+        _l = localizer;
     }
 
     public async Task<IActionResult> Index()
@@ -37,7 +40,7 @@ public class MessagesController : AdminControllerBase
 
         _db.ContactMessages.Remove(message);
         await _db.SaveChangesAsync();
-        TempData["Success"] = "Message deleted.";
+        TempData["Success"] = _l["Message deleted."].Value;
         return RedirectToAction(nameof(Index));
     }
 }

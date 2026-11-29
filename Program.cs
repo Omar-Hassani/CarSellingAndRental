@@ -1,10 +1,13 @@
 using Anthropic;
+using CarSellingAndRental;
 using CarSellingAndRental.Data;
+using CarSellingAndRental.Helpers;
 using CarSellingAndRental.Services.AdminAi;
 using CarSellingAndRental.Services.Assistant;
 using CarSellingAndRental.Services.SmartSearch;
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,6 +23,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
         options.User.RequireUniqueEmail = true;
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<LocalizedIdentityErrorDescriber>()
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -29,7 +33,26 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
 
-builder.Services.AddControllersWithViews();
+// English / Arabic. The English text is the translation key; Arabic lives in Resources/SharedResource.ar.resx.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddControllersWithViews(options => options.ModelMetadataDetailsProviders.Add(new DefaultValidationMessages()))
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
+builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
+    .Configure<Microsoft.Extensions.Localization.IStringLocalizerFactory>((options, factory) =>
+    {
+        ValidationLocalization.Localize(options, factory.Create(typeof(SharedResource)));
+        options.ModelMetadataDetailsProviders.Add(new LocalizedPropertyNames(factory.Create(typeof(SharedResource))));
+    });
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(Languages.English);
+    options.SupportedCultures = Languages.Supported;
+    options.SupportedUICultures = Languages.Supported;
+    // The language button sets a cookie; without it the browser's language decides (Accept-Language).
+    options.RequestCultureProviders = [new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider()];
+});
 
 // AI assistant. "Assistant:Provider" picks the engine:
 //   "Ollama"    - free local model (default); needs Ollama running with the model from "Ollama:Model".
@@ -74,6 +97,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseRequestLocalization();
 app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
 app.UseHttpsRedirection();
 // Serves files uploaded at runtime (wwwroot/uploads), which MapStaticAssets doesn't know about.

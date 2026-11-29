@@ -33,7 +33,9 @@ public static class DisplayHelpers
         _ => "bi-fuel-pump"
     };
 
-    public static string Money(this decimal value) => value.ToString("$#,0");
+    // In Arabic the price is wrapped in invisible left-to-right isolation marks, so "$41,500" is not shown as "41,500$".
+    public static string Money(this decimal value) =>
+        Languages.IsArabic ? "\u2066" + value.ToString("$#,0") + "\u2069" : value.ToString("$#,0");
 
     public static string Money(this decimal? value) => value.HasValue ? value.Value.Money() : "—";
 }

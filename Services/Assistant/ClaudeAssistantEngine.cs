@@ -3,6 +3,7 @@ using Anthropic.Exceptions;
 using Anthropic.Models.Beta;
 using Anthropic.Models.Beta.Messages;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Services.Assistant;
 
@@ -23,10 +24,12 @@ public class ClaudeAssistantEngine : IAssistantEngine
     private readonly CarAssistantTools _tools;
     private readonly IConfiguration _config;
     private readonly ILogger<ClaudeAssistantEngine> _logger;
+    private readonly IStringLocalizer<SharedResource> _l;
 
     public ClaudeAssistantEngine(IMemoryCache cache, CarAssistantTools tools, IConfiguration config,
-        ILogger<ClaudeAssistantEngine> logger, AnthropicClient? client = null)
+        ILogger<ClaudeAssistantEngine> logger, IStringLocalizer<SharedResource> localizer, AnthropicClient? client = null)
     {
+        _l = localizer;
         _client = client;
         _cache = cache;
         _tools = tools;
@@ -43,7 +46,7 @@ public class ClaudeAssistantEngine : IAssistantEngine
     public async Task<AssistantReply> AskAsync(string conversationId, string userMessage, CancellationToken ct)
     {
         if (_client is null)
-            return new AssistantReply("The AI assistant is not configured yet. Add an Anthropic API key to enable it.", []);
+            return new AssistantReply(_l["The AI assistant is not configured yet. Add an Anthropic API key to enable it."].Value, []);
 
         var gate = ConversationLocks.For(conversationId);
         await gate.WaitAsync(ct);
@@ -71,7 +74,7 @@ public class ClaudeAssistantEngine : IAssistantEngine
                 // Roll back this turn. Removing only the trailing messages keeps the history valid.
                 conversation.Messages.RemoveRange(turnStart, conversation.Messages.Count - turnStart);
                 if (ex is RefusalException)
-                    return new AssistantReply("Sorry, I can't help with that request. I can help you find, compare, buy or rent a car on CarHub.", []);
+                    return new AssistantReply(_l["Sorry, I can't help with that request. I can help you find, compare, buy or rent a car on CarHub."].Value, []);
                 throw;
             }
         }
@@ -115,8 +118,8 @@ public class ClaudeAssistantEngine : IAssistantEngine
                 var text = string.Join("\n\n", response.Content
                     .Select(b => b.TryPickText(out BetaTextBlock? t) ? t.Text : null)
                     .OfType<string>()).Trim();
-                if (response.StopReason == "max_tokens") text += "\n\n(My answer was cut short. Ask me to continue.)";
-                return text.Length > 0 ? text : "Sorry, I couldn't come up with an answer. Could you rephrase your question?";
+                if (response.StopReason == "max_tokens") text += "\n\n" + _l["(My answer was cut short. Ask me to continue.)"].Value;
+                return text.Length > 0 ? text : _l["Sorry, I couldn't come up with an answer. Could you rephrase your question?"].Value;
             }
 
             // One result per tool call, all returned together in the next user message.

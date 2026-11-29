@@ -126,14 +126,14 @@
             const data = await res.json().catch(() => ({}));
             showTyping(false);
             if (!res.ok) {
-                addMessage({ role: 'error', text: data.error || 'Something went wrong. Please try again.' });
+                addMessage({ role: 'error', text: data.error || t('Something went wrong. Please try again.') });
             } else {
-                if (data.reset) addMessage({ role: 'error', text: 'The previous conversation got long, so I started a new one.' });
+                if (data.reset) addMessage({ role: 'error', text: t('The previous conversation got long, so I started a new one.') });
                 addMessage({ role: 'bot', text: data.reply, cars: data.cars });
             }
         } catch {
             showTyping(false);
-            addMessage({ role: 'error', text: 'Network error. Check your connection and try again.' });
+            addMessage({ role: 'error', text: t('Network error. Check your connection and try again.') });
         } finally {
             busy = false;
             sendBtn.disabled = false;

@@ -1,12 +1,12 @@
 @model ProfileViewModel
 @{
-    ViewData["Title"] = "My Profile";
+    ViewData["Title"] = L["My Profile"].Value;
 }
 
 <section class="page-header">
     <div class="container position-relative">
-        <h1>My Profile</h1>
-        <p class="mb-0 text-white-50">Member since @Model.JoinedAt.ToLocalTime().ToString("MMMM yyyy")</p>
+        <h1>@L["My Profile"]</h1>
+        <p class="mb-0 text-white-50">@L["Member since {0}", Model.JoinedAt.ToLocalTime().ToString("MMMM yyyy")]</p>
     </div>
 </section>
 
@@ -21,12 +21,12 @@
                     <div class="row g-2 mt-2">
                         <div class="col-6">
                             <a asp-controller="Rentals" asp-action="Index" class="feature d-block py-3 text-decoration-none text-reset">
-                                <div class="fs-3 fw-bold" style="color: var(--accent)">@Model.RentalCount</div><small class="text-muted">Rentals</small>
+                                <div class="fs-3 fw-bold" style="color: var(--accent)">@Model.RentalCount</div><small class="text-muted">@L["Rentals"]</small>
                             </a>
                         </div>
                         <div class="col-6">
                             <a asp-controller="Purchases" asp-action="Index" class="feature d-block py-3 text-decoration-none text-reset">
-                                <div class="fs-3 fw-bold" style="color: var(--accent)">@Model.PurchaseCount</div><small class="text-muted">Offers</small>
+                                <div class="fs-3 fw-bold" style="color: var(--accent)">@Model.PurchaseCount</div><small class="text-muted">@L["Offers"]</small>
                             </a>
                         </div>
                     </div>
@@ -34,7 +34,7 @@
             </div>
             <div class="col-lg-8">
                 <div class="form-card">
-                    <h5 class="mb-4">Personal details</h5>
+                    <h5 class="mb-4">@L["Personal details"]</h5>
                     <form asp-action="Profile" method="post">
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
                         <div class="row g-3">
@@ -53,7 +53,7 @@
                                 <span asp-validation-for="PhoneNumber"></span>
                             </div>
                             <div class="col-12">
-                                <button type="submit" class="btn btn-accent px-4">Save Changes</button>
+                                <button type="submit" class="btn btn-accent px-4">@L["Save Changes"]</button>
                             </div>
                         </div>
                     </form>

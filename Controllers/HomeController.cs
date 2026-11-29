@@ -3,16 +3,19 @@ using CarSellingAndRental.Data;
 using CarSellingAndRental.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 
 namespace CarSellingAndRental.Controllers;
 
 public class HomeController : Controller
 {
     private readonly ApplicationDbContext _db;
+    private readonly IStringLocalizer<SharedResource> _l;
 
-    public HomeController(ApplicationDbContext db)
+    public HomeController(ApplicationDbContext db, IStringLocalizer<SharedResource> localizer)
     {
         _db = db;
+        _l = localizer;
     }
 
     public async Task<IActionResult> Index()
@@ -52,7 +55,7 @@ public class HomeController : Controller
         _db.ContactMessages.Add(model);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Thanks for reaching out! Our team will get back to you shortly.";
+        TempData["Success"] = _l["Thanks for reaching out! Our team will get back to you shortly."].Value;
         return RedirectToAction(nameof(Contact));
     }
 

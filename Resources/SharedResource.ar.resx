@@ -1,0 +1,1532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic translations. Each key ("name") is the English text used in the code; the value is the Arabic text. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="…or image URL" xml:space="preserve">
+    <value>…أو رابط الصورة</value>
+  </data>
+  <data name="&quot;{0}&quot; is not in the facts" xml:space="preserve">
+    <value>&quot;{0}&quot; غير موجود في بيانات السيارة</value>
+  </data>
+  <data name="(My answer was cut short. Ask me to continue.)" xml:space="preserve">
+    <value>(تم اقتطاع إجابتي. اطلب مني المتابعة.)</value>
+  </data>
+  <data name="(optional)" xml:space="preserve">
+    <value>(اختياري)</value>
+  </data>
+  <data name="(the AI engine is offline, so only common keywords were recognised)" xml:space="preserve">
+    <value>(محرك الذكاء الاصطناعي غير متصل حالياً، لذا تم التعرّف على الكلمات الشائعة فقط)</value>
+  </data>
+  <data name="{0} and {1} do not match." xml:space="preserve">
+    <value>{0} و{1} غير متطابقين.</value>
+  </data>
+  <data name="{0} confidence" xml:space="preserve">
+    <value>درجة الثقة: {0}</value>
+  </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} يوم</value>
+  </data>
+  <data name="{0} seats" xml:space="preserve">
+    <value>{0} مقاعد</value>
+  </data>
+  <data name="{0} was added." xml:space="preserve">
+    <value>تمت إضافة {0}.</value>
+  </data>
+  <data name="{0} was deleted." xml:space="preserve">
+    <value>تم حذف {0}.</value>
+  </data>
+  <data name="{0} was updated." xml:space="preserve">
+    <value>تم تحديث {0}.</value>
+  </data>
+  <data name="{0}: not enough similar cars." xml:space="preserve">
+    <value>{0}: لا توجد سيارات مشابهة كافية.</value>
+  </data>
+  <data name="{0}/day" xml:space="preserve">
+    <value>{0}/يوم</value>
+  </data>
+  <data name="{0}% similar" xml:space="preserve">
+    <value>تشابه {0}%</value>
+  </data>
+  <data name="{0}+ seats" xml:space="preserve">
+    <value>{0}+ مقاعد</value>
+  </data>
+  <data name="/day" xml:space="preserve">
+    <value>/يوم</value>
+  </data>
+  <data name="1 day" xml:space="preserve">
+    <value>يوم واحد</value>
+  </data>
+  <data name="120 Motor Avenue, Downtown" xml:space="preserve">
+    <value>120 شارع موتور، وسط المدينة</value>
+  </data>
+  <data name="150-point inspection" xml:space="preserve">
+    <value>فحص من 150 نقطة</value>
+  </data>
+  <data name="150-point inspection passed" xml:space="preserve">
+    <value>اجتازت فحصاً من 150 نقطة</value>
+  </data>
+  <data name="A daily rate is required for cars listed for rent." xml:space="preserve">
+    <value>الأجرة اليومية مطلوبة للسيارات المعروضة للإيجار.</value>
+  </data>
+  <data name="A non-empty request body is required." xml:space="preserve">
+    <value>الطلب فارغ.</value>
+  </data>
+  <data name="A sale price is required for cars listed for sale." xml:space="preserve">
+    <value>سعر البيع مطلوب للسيارات المعروضة للبيع.</value>
+  </data>
+  <data name="A value for the '{0}' parameter or property was not provided." xml:space="preserve">
+    <value>لم يتم إدخال قيمة لحقل '{0}'.</value>
+  </data>
+  <data name="A value is required." xml:space="preserve">
+    <value>القيمة مطلوبة.</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>من نحن</value>
+  </data>
+  <data name="About CarHub" xml:space="preserve">
+    <value>عن CarHub</value>
+  </data>
+  <data name="About Us" xml:space="preserve">
+    <value>من نحن</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>مقبول</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>تم رفض الوصول</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>الإجراءات</value>
+  </data>
+  <data name="Add Car" xml:space="preserve">
+    <value>إضافة سيارة</value>
+  </data>
+  <data name="Add New Car" xml:space="preserve">
+    <value>إضافة سيارة جديدة</value>
+  </data>
+  <data name="Admin" xml:space="preserve">
+    <value>الإدارة</value>
+  </data>
+  <data name="Admin Panel" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="Administrator" xml:space="preserve">
+    <value>مدير</value>
+  </data>
+  <data name="AI · answers from live inventory" xml:space="preserve">
+    <value>ذكاء اصطناعي · إجابات من المخزون المباشر</value>
+  </data>
+  <data name="AI can make mistakes. Prices and availability are checked live." xml:space="preserve">
+    <value>قد يخطئ الذكاء الاصطناعي. يتم التحقق من الأسعار والتوفر بشكل مباشر.</value>
+  </data>
+  <data name="AI Search" xml:space="preserve">
+    <value>البحث الذكي</value>
+  </data>
+  <data name="AI understood &lt;strong dir=&quot;auto&quot;&gt;&quot;{0}&quot;&lt;/strong&gt; as:" xml:space="preserve">
+    <value>فهم الذكاء الاصطناعي &lt;strong dir=&quot;auto&quot;&gt;&quot;{0}&quot;&lt;/strong&gt; على أنه:</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="All Cars" xml:space="preserve">
+    <value>كل السيارات</value>
+  </data>
+  <data name="All rights reserved." xml:space="preserve">
+    <value>جميع الحقوق محفوظة.</value>
+  </data>
+  <data name="Already booked" xml:space="preserve">
+    <value>محجوزة مسبقاً</value>
+  </data>
+  <data name="Already have one?" xml:space="preserve">
+    <value>لديك حساب بالفعل؟</value>
+  </data>
+  <data name="An unexpected error occurred" xml:space="preserve">
+    <value>حدث خطأ غير متوقع</value>
+  </data>
+  <data name="Another confirmed booking overlaps these dates." xml:space="preserve">
+    <value>يوجد حجز مؤكد آخر يتداخل مع هذه التواريخ.</value>
+  </data>
+  <data name="Any" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Any fuel" xml:space="preserve">
+    <value>أي وقود</value>
+  </data>
+  <data name="Any make" xml:space="preserve">
+    <value>أي ماركة</value>
+  </data>
+  <data name="Any type" xml:space="preserve">
+    <value>أي نوع</value>
+  </data>
+  <data name="Applied ✓" xml:space="preserve">
+    <value>تم التطبيق ✓</value>
+  </data>
+  <data name="Apply Filters" xml:space="preserve">
+    <value>تطبيق عوامل التصفية</value>
+  </data>
+  <data name="Ask a question" xml:space="preserve">
+    <value>اطرح سؤالاً</value>
+  </data>
+  <data name="Ask about cars, prices, availability…" xml:space="preserve">
+    <value>اسأل عن السيارات والأسعار والتوفر…</value>
+  </data>
+  <data name="Ask AI" xml:space="preserve">
+    <value>اسأل المساعد الذكي</value>
+  </data>
+  <data name="Asking {0}" xml:space="preserve">
+    <value>السعر المطلوب {0}</value>
+  </data>
+  <data name="Asking / Offer" xml:space="preserve">
+    <value>السعر المطلوب / المعروض</value>
+  </data>
+  <data name="Asking price" xml:space="preserve">
+    <value>السعر المطلوب</value>
+  </data>
+  <data name="Auto-fill details from photo (AI)" xml:space="preserve">
+    <value>تعبئة البيانات من الصورة (ذكاء اصطناعي)</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>أوتوماتيك</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>متاحة</value>
+  </data>
+  <data name="Back to Home" xml:space="preserve">
+    <value>العودة إلى الرئيسية</value>
+  </data>
+  <data name="Based on {0} similar cars (adjusted for year &amp; mileage)" xml:space="preserve">
+    <value>بناءً على {0} سيارات مشابهة (مع التعديل حسب سنة الصنع والممشى)</value>
+  </data>
+  <data name="Beige" xml:space="preserve">
+    <value>بيج</value>
+  </data>
+  <data name="Best car to buy under $30,000" xml:space="preserve">
+    <value>أفضل سيارة للشراء بأقل من 30,000$</value>
+  </data>
+  <data name="Best time to call, trade-in, financing questions…" xml:space="preserve">
+    <value>أفضل وقت للاتصال، استبدال سيارتك الحالية، أسئلة حول التمويل…</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>أسود</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>أزرق</value>
+  </data>
+  <data name="Body Type" xml:space="preserve">
+    <value>نوع الهيكل</value>
+  </data>
+  <data name="Book" xml:space="preserve">
+    <value>الحجز</value>
+  </data>
+  <data name="Book {0}" xml:space="preserve">
+    <value>حجز {0}</value>
+  </data>
+  <data name="Book or make an offer" xml:space="preserve">
+    <value>احجز أو قدّم عرضاً</value>
+  </data>
+  <data name="Book rentals in under a minute" xml:space="preserve">
+    <value>احجز سيارة للإيجار في أقل من دقيقة</value>
+  </data>
+  <data name="Book this Car" xml:space="preserve">
+    <value>احجز هذه السيارة</value>
+  </data>
+  <data name="Book your rental" xml:space="preserve">
+    <value>احجز سيارتك</value>
+  </data>
+  <data name="Booking #{0}" xml:space="preserve">
+    <value>حجز رقم {0}</value>
+  </data>
+  <data name="Booking #{0} marked as {1}." xml:space="preserve">
+    <value>تم تغيير حالة الحجز رقم {0} إلى: {1}.</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>مسار التنقل</value>
+  </data>
+  <data name="Brown" xml:space="preserve">
+    <value>بني</value>
+  </data>
+  <data name="Browse &amp; choose" xml:space="preserve">
+    <value>تصفّح واختر</value>
+  </data>
+  <data name="Browse Cars" xml:space="preserve">
+    <value>تصفّح السيارات</value>
+  </data>
+  <data name="Browse Cars for Sale" xml:space="preserve">
+    <value>تصفح السيارات المعروضة للبيع</value>
+  </data>
+  <data name="Browse hand-picked, inspected cars for sale and a flexible rental fleet. Transparent prices, no hidden fees and booking in under a minute." xml:space="preserve">
+    <value>تصفّح سيارات مختارة بعناية ومفحوصة للبيع، وأسطولاً مرناً للإيجار. أسعار شفافة، بلا رسوم خفية، وحجز في أقل من دقيقة.</value>
+  </data>
+  <data name="Browse our cars for sale and make an offer." xml:space="preserve">
+    <value>تصفح سياراتنا المعروضة للبيع وقدّم عرضك.</value>
+  </data>
+  <data name="Browse Rentals" xml:space="preserve">
+    <value>تصفح سيارات الإيجار</value>
+  </data>
+  <data name="Buy" xml:space="preserve">
+    <value>الشراء</value>
+  </data>
+  <data name="Buy {0}" xml:space="preserve">
+    <value>شراء {0}</value>
+  </data>
+  <data name="Buy / Make an Offer" xml:space="preserve">
+    <value>اشترِ / قدّم عرضاً</value>
+  </data>
+  <data name="Buy &amp; Rent Cars" xml:space="preserve">
+    <value>شراء واستئجار السيارات</value>
+  </data>
+  <data name="Buy a Car" xml:space="preserve">
+    <value>اشترِ سيارة</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Cancel this booking?" xml:space="preserve">
+    <value>هل تريد إلغاء هذا الحجز؟</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>ملغى</value>
+  </data>
+  <data name="Car" xml:space="preserve">
+    <value>السيارة</value>
+  </data>
+  <data name="CarHub AI assistant" xml:space="preserve">
+    <value>المساعد الذكي من CarHub</value>
+  </data>
+  <data name="CarHub Assistant" xml:space="preserve">
+    <value>مساعد CarHub</value>
+  </data>
+  <data name="CarHub started with a simple idea: buying or renting a car should be transparent, fast and enjoyable. Today we connect drivers with a curated selection of quality vehicles, from city hatchbacks to luxury SUVs." xml:space="preserve">
+    <value>انطلقت CarHub من فكرة بسيطة: يجب أن يكون شراء السيارة أو استئجارها تجربة شفافة وسريعة وممتعة. واليوم نربط السائقين بمجموعة مختارة بعناية من السيارات عالية الجودة، من سيارات الهاتشباك العملية داخل المدينة إلى سيارات SUV الفاخرة.</value>
+  </data>
+  <data name="Cars" xml:space="preserve">
+    <value>السيارات</value>
+  </data>
+  <data name="Cars delivered" xml:space="preserve">
+    <value>سيارة تم تسليمها</value>
+  </data>
+  <data name="Cars for Rent" xml:space="preserve">
+    <value>سيارات للإيجار</value>
+  </data>
+  <data name="Cars for Sale" xml:space="preserve">
+    <value>سيارات للبيع</value>
+  </data>
+  <data name="Cheapest first" xml:space="preserve">
+    <value>الأرخص أولاً</value>
+  </data>
+  <data name="Choose a photo first (upload a file - photos from other websites can't be analysed)." xml:space="preserve">
+    <value>اختر صورة أولاً (ارفع ملفاً - لا يمكن تحليل الصور من مواقع أخرى).</value>
+  </data>
+  <data name="Choose a photo first." xml:space="preserve">
+    <value>اختر صورة أولاً.</value>
+  </data>
+  <data name="Choose your dates" xml:space="preserve">
+    <value>اختر التواريخ</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="Click to toggle" xml:space="preserve">
+    <value>انقر للتبديل</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Color" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>الشركة</value>
+  </data>
+  <data name="Compares this car with the most similar cars in your inventory (k-nearest neighbours)." xml:space="preserve">
+    <value>يقارن هذه السيارة بأكثر السيارات تشابهاً معها في مخزونك (خوارزمية أقرب الجيران).</value>
+  </data>
+  <data name="Comparing…" xml:space="preserve">
+    <value>جارٍ المقارنة…</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="Confirm Booking" xml:space="preserve">
+    <value>تأكيد الحجز</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>مؤكد</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="Contact Us" xml:space="preserve">
+    <value>اتصل بنا</value>
+  </data>
+  <data name="Convertible" xml:space="preserve">
+    <value>مكشوفة</value>
+  </data>
+  <data name="Coupe" xml:space="preserve">
+    <value>كوبيه</value>
+  </data>
+  <data name="Create a free account to book rentals, send offers and track everything in one place." xml:space="preserve">
+    <value>أنشئ حساباً مجانياً لحجز السيارات وتقديم العروض ومتابعة كل شيء في مكان واحد.</value>
+  </data>
+  <data name="Create Account" xml:space="preserve">
+    <value>إنشاء حساب</value>
+  </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>أنشئ حساباً</value>
+  </data>
+  <data name="Create Free Account" xml:space="preserve">
+    <value>إنشاء حساب مجاني</value>
+  </data>
+  <data name="Create your account" xml:space="preserve">
+    <value>أنشئ حسابك</value>
+  </data>
+  <data name="Currently unavailable" xml:space="preserve">
+    <value>غير متاحة حالياً</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>الزبون</value>
+  </data>
+  <data name="Customer first" xml:space="preserve">
+    <value>العميل أولاً</value>
+  </data>
+  <data name="Daily Rate" xml:space="preserve">
+    <value>الأجرة اليومية</value>
+  </data>
+  <data name="Daily rate ($)" xml:space="preserve">
+    <value>الأجرة اليومية ($)</value>
+  </data>
+  <data name="Daily rates with unlimited mileage, full insurance and free cancellation." xml:space="preserve">
+    <value>أجرة يومية مع عدد كيلومترات غير محدود وتأمين شامل وإلغاء مجاني.</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>لوحة المعلومات</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="Dates" xml:space="preserve">
+    <value>التواريخ</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>عدد الأيام</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Delete {0}? Its rentals and purchase requests will also be removed." xml:space="preserve">
+    <value>حذف {0}؟ سيتم أيضاً حذف حجوزاتها وطلبات شرائها.</value>
+  </data>
+  <data name="Delete this message?" xml:space="preserve">
+    <value>هل تريد حذف هذه الرسالة؟</value>
+  </data>
+  <data name="Describe the car you want" xml:space="preserve">
+    <value>صف السيارة التي تريدها</value>
+  </data>
+  <data name="Describe your car… e.g. “cheap automatic SUV to rent” or “سيارة عائلية للشراء بأقل من 40 ألف”" xml:space="preserve">
+    <value>صف سيارتك… مثلاً “سيارة عائلية للشراء بأقل من 40 ألف” أو “cheap automatic SUV to rent”</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="Diesel" xml:space="preserve">
+    <value>ديزل</value>
+  </data>
+  <data name="Drive away" xml:space="preserve">
+    <value>انطلق بسيارتك</value>
+  </data>
+  <data name="Driving made simple" xml:space="preserve">
+    <value>القيادة أصبحت أسهل</value>
+  </data>
+  <data name="e.g. child seat, pick-up time, delivery address…" xml:space="preserve">
+    <value>مثلاً: مقعد أطفال، وقت الاستلام، عنوان التوصيل…</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Edit {0}" xml:space="preserve">
+    <value>تعديل {0}</value>
+  </data>
+  <data name="Electric" xml:space="preserve">
+    <value>كهربائي</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Every car is checked by certified mechanics before it's listed." xml:space="preserve">
+    <value>يفحص فنيون معتمدون كل سيارة قبل عرضها.</value>
+  </data>
+  <data name="Every car on our platform is inspected, fairly priced and backed by a team that genuinely cares about getting you on the road safely." xml:space="preserve">
+    <value>كل سيارة على منصتنا تخضع للفحص وتُعرض بسعر عادل، ويقف خلفها فريق يحرص فعلاً على أن تنطلق في طريقك بأمان.</value>
+  </data>
+  <data name="Everything you need to buy or rent with total confidence." xml:space="preserve">
+    <value>كل ما تحتاجه لتشتري أو تستأجر بثقة تامة.</value>
+  </data>
+  <data name="Explore" xml:space="preserve">
+    <value>تصفح</value>
+  </data>
+  <data name="Fair, clear pricing" xml:space="preserve">
+    <value>أسعار عادلة وواضحة</value>
+  </data>
+  <data name="Family SUV for rent this weekend" xml:space="preserve">
+    <value>سيارة SUV عائلية للإيجار في عطلة نهاية هذا الأسبوع</value>
+  </data>
+  <data name="Featured" xml:space="preserve">
+    <value>مميزة</value>
+  </data>
+  <data name="Featured on home page" xml:space="preserve">
+    <value>مميزة في الصفحة الرئيسية</value>
+  </data>
+  <data name="Fill in at least the make and the model first." xml:space="preserve">
+    <value>أدخل الماركة والموديل على الأقل أولاً.</value>
+  </data>
+  <data name="Filled from the photo ({0} confidence) - please check before saving:" xml:space="preserve">
+    <value>تمت التعبئة من الصورة (درجة الثقة: {0}) - يرجى التحقق قبل الحفظ:</value>
+  </data>
+  <data name="Filter by make, body type, fuel or price to find your perfect match." xml:space="preserve">
+    <value>صفِّ النتائج حسب الماركة أو نوع الهيكل أو الوقود أو السعر لتجد السيارة المثالية لك.</value>
+  </data>
+  <data name="Find the perfect car for your next trip." xml:space="preserve">
+    <value>اعثر على السيارة المثالية لرحلتك القادمة.</value>
+  </data>
+  <data name="Find your next car.&lt;br /&gt;&lt;span class=&quot;hl&quot;&gt;Buy it&lt;/span&gt; or &lt;span class=&quot;hl&quot;&gt;rent it.&lt;/span&gt;" xml:space="preserve">
+    <value>اعثر على سيارتك القادمة.&lt;br /&gt;&lt;span class=&quot;hl&quot;&gt;اشترِها&lt;/span&gt; أو &lt;span class=&quot;hl&quot;&gt;استأجرها.&lt;/span&gt;</value>
+  </data>
+  <data name="Flexible rentals" xml:space="preserve">
+    <value>إيجار مرن</value>
+  </data>
+  <data name="Follow the status of your offers." xml:space="preserve">
+    <value>تابع حالة عروضك.</value>
+  </data>
+  <data name="For Rent" xml:space="preserve">
+    <value>للإيجار</value>
+  </data>
+  <data name="For Sale" xml:space="preserve">
+    <value>للبيع</value>
+  </data>
+  <data name="Free cancellation on rentals" xml:space="preserve">
+    <value>إلغاء مجاني لحجوزات الإيجار</value>
+  </data>
+  <data name="Friendly" xml:space="preserve">
+    <value>ودود</value>
+  </data>
+  <data name="Friendly support before, during and after your purchase or rental." xml:space="preserve">
+    <value>دعم ودود قبل الشراء أو الاستئجار وأثناءه وبعده.</value>
+  </data>
+  <data name="from {0}" xml:space="preserve">
+    <value>من {0}</value>
+  </data>
+  <data name="from {0}/day" xml:space="preserve">
+    <value>من {0}/يوم</value>
+  </data>
+  <data name="From &lt;strong&gt;{0}&lt;/strong&gt;" xml:space="preserve">
+    <value>من &lt;strong&gt;{0}&lt;/strong&gt;</value>
+  </data>
+  <data name="Fuel" xml:space="preserve">
+    <value>الوقود</value>
+  </data>
+  <data name="Full Name" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Full service history" xml:space="preserve">
+    <value>سجل صيانة كامل</value>
+  </data>
+  <data name="Full vehicle history and honest pricing on every listing." xml:space="preserve">
+    <value>سجل كامل للسيارة وأسعار صادقة في كل عرض.</value>
+  </data>
+  <data name="Get in touch" xml:space="preserve">
+    <value>تواصل معنا</value>
+  </data>
+  <data name="Get on the road in 3 steps" xml:space="preserve">
+    <value>انطلق في طريقك في 3 خطوات</value>
+  </data>
+  <data name="Get Started" xml:space="preserve">
+    <value>ابدأ الآن</value>
+  </data>
+  <data name="Gold" xml:space="preserve">
+    <value>ذهبي</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>أخضر</value>
+  </data>
+  <data name="Grey" xml:space="preserve">
+    <value>رمادي</value>
+  </data>
+  <data name="Hatchback" xml:space="preserve">
+    <value>هاتشباك</value>
+  </data>
+  <data name="Hi! I'm the CarHub AI assistant. Tell me what you need and I'll find the right car to buy or rent, check availability and calculate prices." xml:space="preserve">
+    <value>مرحباً! أنا المساعد الذكي من CarHub. أخبرني بما تحتاجه وسأجد لك السيارة المناسبة للشراء أو الإيجار، وأتحقق من توفرها وأحسب الأسعار.</value>
+  </data>
+  <data name="Hidden / Sold" xml:space="preserve">
+    <value>مخفية / مباعة</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>مرتفعة</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="How it works" xml:space="preserve">
+    <value>كيف يعمل</value>
+  </data>
+  <data name="How we use it" xml:space="preserve">
+    <value>كيف نستخدمها</value>
+  </data>
+  <data name="Hybrid" xml:space="preserve">
+    <value>هجين</value>
+  </data>
+  <data name="Image URL" xml:space="preserve">
+    <value>رابط الصورة</value>
+  </data>
+  <data name="Images must be 5 MB or smaller." xml:space="preserve">
+    <value>يجب ألا يتجاوز حجم الصورة 5 ميغابايت.</value>
+  </data>
+  <data name="Inbox is empty" xml:space="preserve">
+    <value>صندوق الوارد فارغ</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>مشمول</value>
+  </data>
+  <data name="Incorrect password." xml:space="preserve">
+    <value>كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Inspected, certified and ready to drive home today." xml:space="preserve">
+    <value>مفحوصة ومعتمدة وجاهزة لتقودها إلى منزلك اليوم.</value>
+  </data>
+  <data name="Insurance" xml:space="preserve">
+    <value>التأمين</value>
+  </data>
+  <data name="Invalid email or password." xml:space="preserve">
+    <value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>المخزون</value>
+  </data>
+  <data name="Joined" xml:space="preserve">
+    <value>تاريخ الانضمام</value>
+  </data>
+  <data name="JPG, PNG, WEBP or GIF up to 5 MB." xml:space="preserve">
+    <value>JPG أو PNG أو WEBP أو GIF بحجم أقصاه 5 ميغابايت.</value>
+  </data>
+  <data name="km" xml:space="preserve">
+    <value>كم</value>
+  </data>
+  <data name="License" xml:space="preserve">
+    <value>الترخيص</value>
+  </data>
+  <data name="Listing" xml:space="preserve">
+    <value>نوع العرض</value>
+  </data>
+  <data name="Listing &amp; pricing" xml:space="preserve">
+    <value>العرض والتسعير</value>
+  </data>
+  <data name="Listing Type" xml:space="preserve">
+    <value>نوع العرض</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Looking at the photo…" xml:space="preserve">
+    <value>جارٍ تحليل الصورة…</value>
+  </data>
+  <data name="Looking to" xml:space="preserve">
+    <value>أرغب في</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>منخفضة</value>
+  </data>
+  <data name="Lowest mileage" xml:space="preserve">
+    <value>الأقل ممشى</value>
+  </data>
+  <data name="Lowest mileage first" xml:space="preserve">
+    <value>الأقل ممشى أولاً</value>
+  </data>
+  <data name="Make" xml:space="preserve">
+    <value>الماركة</value>
+  </data>
+  <data name="Make an offer" xml:space="preserve">
+    <value>قدّم عرضاً</value>
+  </data>
+  <data name="Make offers on cars for sale" xml:space="preserve">
+    <value>قدّم عروضك على السيارات المعروضة للبيع</value>
+  </data>
+  <data name="Make or model" xml:space="preserve">
+    <value>الماركة أو الموديل</value>
+  </data>
+  <data name="Making car ownership and rental effortless" xml:space="preserve">
+    <value>نجعل امتلاك السيارات واستئجارها أمراً سهلاً</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>يدوي</value>
+  </data>
+  <data name="Mark read" xml:space="preserve">
+    <value>تحديد كمقروءة</value>
+  </data>
+  <data name="Marking a request as &lt;strong&gt;Completed&lt;/strong&gt; hides the car from the website and rejects other pending offers for it." xml:space="preserve">
+    <value>عند تحديد الطلب على أنه &lt;strong&gt;مكتمل&lt;/strong&gt; تُخفى السيارة من الموقع وتُرفض العروض الأخرى المعلّقة عليها.</value>
+  </data>
+  <data name="Max" xml:space="preserve">
+    <value>الأقصى</value>
+  </data>
+  <data name="Max daily rate" xml:space="preserve">
+    <value>أقصى أجرة يومية</value>
+  </data>
+  <data name="Max price" xml:space="preserve">
+    <value>أقصى سعر</value>
+  </data>
+  <data name="Medium" xml:space="preserve">
+    <value>متوسطة</value>
+  </data>
+  <data name="Member since {0}" xml:space="preserve">
+    <value>عضو منذ {0}</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="Message deleted." xml:space="preserve">
+    <value>تم حذف الرسالة.</value>
+  </data>
+  <data name="Messages" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="Messages are limited to {0} characters." xml:space="preserve">
+    <value>الحد الأقصى لطول الرسالة {0} حرف.</value>
+  </data>
+  <data name="Messages sent from the Contact page will appear here." xml:space="preserve">
+    <value>ستظهر هنا الرسائل المرسلة من صفحة اتصل بنا.</value>
+  </data>
+  <data name="Mileage" xml:space="preserve">
+    <value>الممشى</value>
+  </data>
+  <data name="Mileage (km)" xml:space="preserve">
+    <value>الممشى (كم)</value>
+  </data>
+  <data name="Min" xml:space="preserve">
+    <value>الأدنى</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>الموديل</value>
+  </data>
+  <data name="Mon – Sat, 9:00 – 19:00" xml:space="preserve">
+    <value>الإثنين – السبت، 9:00 – 19:00</value>
+  </data>
+  <data name="Most expensive first" xml:space="preserve">
+    <value>الأغلى أولاً</value>
+  </data>
+  <data name="My Profile" xml:space="preserve">
+    <value>ملفي الشخصي</value>
+  </data>
+  <data name="My Purchase Requests" xml:space="preserve">
+    <value>طلبات الشراء الخاصة بي</value>
+  </data>
+  <data name="My Purchases" xml:space="preserve">
+    <value>مشترياتي</value>
+  </data>
+  <data name="My Rentals" xml:space="preserve">
+    <value>حجوزاتي</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Network error. Check your connection and try again." xml:space="preserve">
+    <value>خطأ في الشبكة. تحقّق من اتصالك وحاول مرة أخرى.</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>جديدة</value>
+  </data>
+  <data name="New conversation" xml:space="preserve">
+    <value>محادثة جديدة</value>
+  </data>
+  <data name="New to CarHub?" xml:space="preserve">
+    <value>جديد على CarHub؟</value>
+  </data>
+  <data name="New: just describe the car you want - in English or Arabic" xml:space="preserve">
+    <value>جديد: صف السيارة التي تريدها فحسب - بالعربية أو الإنجليزية</value>
+  </data>
+  <data name="Newest listings" xml:space="preserve">
+    <value>الأحدث</value>
+  </data>
+  <data name="Newest models first" xml:space="preserve">
+    <value>الموديلات الأحدث أولاً</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="No Anthropic API key is configured." xml:space="preserve">
+    <value>لم يتم إعداد مفتاح Anthropic API.</value>
+  </data>
+  <data name="No cars found." xml:space="preserve">
+    <value>لم يتم العثور على سيارات.</value>
+  </data>
+  <data name="No cars match your filters" xml:space="preserve">
+    <value>لا توجد سيارات تطابق عوامل التصفية</value>
+  </data>
+  <data name="No description provided." xml:space="preserve">
+    <value>لا يوجد وصف.</value>
+  </data>
+  <data name="No featured cars yet." xml:space="preserve">
+    <value>لا توجد سيارات مميزة بعد.</value>
+  </data>
+  <data name="No hidden fees. The price you see is the price you pay." xml:space="preserve">
+    <value>لا رسوم خفية. السعر الذي تراه هو السعر الذي تدفعه.</value>
+  </data>
+  <data name="No limit" xml:space="preserve">
+    <value>بلا حد</value>
+  </data>
+  <data name="No purchase requests found." xml:space="preserve">
+    <value>لم يتم العثور على طلبات شراء.</value>
+  </data>
+  <data name="No purchase requests yet" xml:space="preserve">
+    <value>لا توجد طلبات شراء بعد</value>
+  </data>
+  <data name="No purchase requests yet." xml:space="preserve">
+    <value>لا توجد طلبات شراء بعد.</value>
+  </data>
+  <data name="No really similar car in your inventory yet - treat this as a rough guide." xml:space="preserve">
+    <value>لا توجد في مخزونك سيارة مشابهة فعلاً بعد - اعتبر هذا تقديراً تقريبياً.</value>
+  </data>
+  <data name="No rentals found." xml:space="preserve">
+    <value>لم يتم العثور على حجوزات.</value>
+  </data>
+  <data name="No rentals yet" xml:space="preserve">
+    <value>لا توجد حجوزات بعد</value>
+  </data>
+  <data name="No rentals yet." xml:space="preserve">
+    <value>لا توجد حجوزات بعد.</value>
+  </data>
+  <data name="no specific filters - showing all cars." xml:space="preserve">
+    <value>لا توجد عوامل تصفية محددة - يتم عرض كل السيارات.</value>
+  </data>
+  <data name="Not available" xml:space="preserve">
+    <value>غير متاحة</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="Notes for our team" xml:space="preserve">
+    <value>ملاحظات لفريقنا</value>
+  </data>
+  <data name="nothing could be recognised" xml:space="preserve">
+    <value>لم يتم التعرّف على أي شيء</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>السعر المعروض</value>
+  </data>
+  <data name="Offers" xml:space="preserve">
+    <value>العروض</value>
+  </data>
+  <data name="Only cars that pass our strict inspection make it to the site." xml:space="preserve">
+    <value>لا تُعرض على الموقع إلا السيارات التي تجتاز فحصنا الصارم.</value>
+  </data>
+  <data name="Only JPG, PNG, WEBP or GIF images are allowed." xml:space="preserve">
+    <value>يُسمح فقط بالصور بصيغة JPG أو PNG أو WEBP أو GIF.</value>
+  </data>
+  <data name="Only JPG, PNG, WEBP or GIF photos are supported." xml:space="preserve">
+    <value>الصيغ المدعومة للصور هي JPG وPNG وWEBP وGIF فقط.</value>
+  </data>
+  <data name="Only pending requests can be withdrawn." xml:space="preserve">
+    <value>يمكن سحب الطلبات قيد الانتظار فقط.</value>
+  </data>
+  <data name="Open menu" xml:space="preserve">
+    <value>فتح القائمة</value>
+  </data>
+  <data name="Opening hours" xml:space="preserve">
+    <value>ساعات العمل</value>
+  </data>
+  <data name="or use filters" xml:space="preserve">
+    <value>أو استخدم عوامل التصفية</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>برتقالي</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="Our showroom" xml:space="preserve">
+    <value>صالة العرض لدينا</value>
+  </data>
+  <data name="Our story" xml:space="preserve">
+    <value>قصتنا</value>
+  </data>
+  <data name="Our team is here 7 days a week to help you on the road." xml:space="preserve">
+    <value>فريقنا متواجد 7 أيام في الأسبوع لمساعدتك على الطريق.</value>
+  </data>
+  <data name="Our values" xml:space="preserve">
+    <value>قيمنا</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Page not found" xml:space="preserve">
+    <value>الصفحة غير موجودة</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>الصفحات</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+  </data>
+  <data name="Passwords do not match." xml:space="preserve">
+    <value>كلمتا المرور غير متطابقتين.</value>
+  </data>
+  <data name="Passwords must be at least {0} characters." xml:space="preserve">
+    <value>يجب ألا تقل كلمة المرور عن {0} أحرف.</value>
+  </data>
+  <data name="Passwords must have at least one digit (0-9)." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رقم واحد على الأقل (0-9).</value>
+  </data>
+  <data name="Passwords must have at least one lowercase letter (a-z)." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل (a-z).</value>
+  </data>
+  <data name="Passwords must have at least one symbol." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على رمز واحد على الأقل.</value>
+  </data>
+  <data name="Passwords must have at least one uppercase letter (A-Z)." xml:space="preserve">
+    <value>يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل (A-Z).</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="Pending purchase requests" xml:space="preserve">
+    <value>طلبات شراء قيد الانتظار</value>
+  </data>
+  <data name="Pending rentals" xml:space="preserve">
+    <value>حجوزات قيد الانتظار</value>
+  </data>
+  <data name="People" xml:space="preserve">
+    <value>الأشخاص</value>
+  </data>
+  <data name="Personal details" xml:space="preserve">
+    <value>البيانات الشخصية</value>
+  </data>
+  <data name="Petrol" xml:space="preserve">
+    <value>بنزين</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>الهاتف</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>رقم الهاتف</value>
+  </data>
+  <data name="Photo" xml:space="preserve">
+    <value>الصورة</value>
+  </data>
+  <data name="Photo Credits" xml:space="preserve">
+    <value>مصادر الصور</value>
+  </data>
+  <data name="Photographer" xml:space="preserve">
+    <value>المصوّر</value>
+  </data>
+  <data name="Photos were resized for this site. License details are on each source page." xml:space="preserve">
+    <value>تم تغيير أحجام الصور لتناسب هذا الموقع. تفاصيل الترخيص متوفرة في صفحة كل مصدر.</value>
+  </data>
+  <data name="Pick your rental dates or send a purchase request in a few clicks." xml:space="preserve">
+    <value>اختر تواريخ الإيجار أو أرسل طلب شراء ببضع نقرات.</value>
+  </data>
+  <data name="Pick-up Date" xml:space="preserve">
+    <value>تاريخ الاستلام</value>
+  </data>
+  <data name="Pick-up date cannot be in the past." xml:space="preserve">
+    <value>لا يمكن أن يكون تاريخ الاستلام في الماضي.</value>
+  </data>
+  <data name="Pickup" xml:space="preserve">
+    <value>بيك أب</value>
+  </data>
+  <data name="Please review: {0}." xml:space="preserve">
+    <value>يرجى المراجعة: {0}.</value>
+  </data>
+  <data name="Please try again in a moment." xml:space="preserve">
+    <value>يرجى المحاولة مرة أخرى بعد قليل.</value>
+  </data>
+  <data name="Please type a message." xml:space="preserve">
+    <value>يرجى كتابة رسالة.</value>
+  </data>
+  <data name="Popular makes" xml:space="preserve">
+    <value>الماركات الشائعة</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>السابق</value>
+  </data>
+  <data name="Price ($)" xml:space="preserve">
+    <value>السعر ($)</value>
+  </data>
+  <data name="Price: high to low" xml:space="preserve">
+    <value>السعر: من الأعلى إلى الأقل</value>
+  </data>
+  <data name="Price: low to high" xml:space="preserve">
+    <value>السعر: من الأقل إلى الأعلى</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>سياسة الخصوصية</value>
+  </data>
+  <data name="Professional" xml:space="preserve">
+    <value>احترافي</value>
+  </data>
+  <data name="Purchase request" xml:space="preserve">
+    <value>طلب شراء</value>
+  </data>
+  <data name="Purchase Requests" xml:space="preserve">
+    <value>طلبات الشراء</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>بنفسجي</value>
+  </data>
+  <data name="Quality" xml:space="preserve">
+    <value>الجودة</value>
+  </data>
+  <data name="Questions about a car, financing or a rental? We usually reply within a few hours." xml:space="preserve">
+    <value>لديك سؤال عن سيارة أو التمويل أو الإيجار؟ نرد عادةً خلال ساعات قليلة.</value>
+  </data>
+  <data name="Quick search understood &lt;strong dir=&quot;auto&quot;&gt;&quot;{0}&quot;&lt;/strong&gt; as:" xml:space="preserve">
+    <value>فهم البحث السريع &lt;strong dir=&quot;auto&quot;&gt;&quot;{0}&quot;&lt;/strong&gt; على أنه:</value>
+  </data>
+  <data name="range {0} – {1}" xml:space="preserve">
+    <value>النطاق {0} – {1}</value>
+  </data>
+  <data name="Ready to find your perfect car?" xml:space="preserve">
+    <value>هل أنت مستعد للعثور على سيارتك المثالية؟</value>
+  </data>
+  <data name="Real human support" xml:space="preserve">
+    <value>دعم بشري حقيقي</value>
+  </data>
+  <data name="Recent purchase requests" xml:space="preserve">
+    <value>أحدث طلبات الشراء</value>
+  </data>
+  <data name="Recent rentals" xml:space="preserve">
+    <value>أحدث الحجوزات</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>أحمر</value>
+  </data>
+  <data name="Registered customers" xml:space="preserve">
+    <value>عميل مسجّل</value>
+  </data>
+  <data name="Registered users" xml:space="preserve">
+    <value>المستخدمون المسجلون</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>مرفوض</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>تذكرني</value>
+  </data>
+  <data name="Rent" xml:space="preserve">
+    <value>الإيجار</value>
+  </data>
+  <data name="Rent a Car" xml:space="preserve">
+    <value>استأجر سيارة</value>
+  </data>
+  <data name="Rent a car from today" xml:space="preserve">
+    <value>استأجر سيارة بدءاً من اليوم</value>
+  </data>
+  <data name="Rent by the day for as long as you need, and cancel for free." xml:space="preserve">
+    <value>استأجر باليوم للمدة التي تحتاجها، وألغِ مجاناً.</value>
+  </data>
+  <data name="Rental" xml:space="preserve">
+    <value>الإيجار</value>
+  </data>
+  <data name="Rental revenue (confirmed + completed)" xml:space="preserve">
+    <value>إيرادات الإيجار (المؤكدة + المكتملة)</value>
+  </data>
+  <data name="Rentals" xml:space="preserve">
+    <value>الحجوزات</value>
+  </data>
+  <data name="Rentals are limited to {0} days." xml:space="preserve">
+    <value>الحد الأقصى لمدة الحجز {0} يوماً.</value>
+  </data>
+  <data name="Replace the current description with an AI-written one?" xml:space="preserve">
+    <value>هل تريد استبدال الوصف الحالي بوصف يكتبه الذكاء الاصطناعي؟</value>
+  </data>
+  <data name="Reply" xml:space="preserve">
+    <value>رد</value>
+  </data>
+  <data name="Request #{0}" xml:space="preserve">
+    <value>طلب رقم {0}</value>
+  </data>
+  <data name="Request #{0} marked as {1}." xml:space="preserve">
+    <value>تم تغيير حالة الطلب رقم {0} إلى: {1}.</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>معرّف الطلب:</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Reset filters" xml:space="preserve">
+    <value>إعادة تعيين عوامل التصفية</value>
+  </data>
+  <data name="Return Date" xml:space="preserve">
+    <value>تاريخ الإرجاع</value>
+  </data>
+  <data name="Return date must be after the pick-up date." xml:space="preserve">
+    <value>يجب أن يكون تاريخ الإرجاع بعد تاريخ الاستلام.</value>
+  </data>
+  <data name="Roadside support" xml:space="preserve">
+    <value>مساعدة على الطريق</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>الدور</value>
+  </data>
+  <data name="Sale &amp; Rent" xml:space="preserve">
+    <value>للبيع والإيجار</value>
+  </data>
+  <data name="Sale Price" xml:space="preserve">
+    <value>سعر البيع</value>
+  </data>
+  <data name="Sale price ($)" xml:space="preserve">
+    <value>سعر البيع ($)</value>
+  </data>
+  <data name="Sales revenue (completed)" xml:space="preserve">
+    <value>إيرادات المبيعات (المكتملة)</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>حفظ التغييرات</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Search Cars" xml:space="preserve">
+    <value>ابحث عن سيارة</value>
+  </data>
+  <data name="Search make or model" xml:space="preserve">
+    <value>ابحث بالماركة أو الموديل</value>
+  </data>
+  <data name="Seats" xml:space="preserve">
+    <value>المقاعد</value>
+  </data>
+  <data name="Sedan" xml:space="preserve">
+    <value>سيدان</value>
+  </data>
+  <data name="Send" xml:space="preserve">
+    <value>إرسال</value>
+  </data>
+  <data name="Send Message" xml:space="preserve">
+    <value>إرسال الرسالة</value>
+  </data>
+  <data name="Send Request" xml:space="preserve">
+    <value>إرسال الطلب</value>
+  </data>
+  <data name="Send us a message" xml:space="preserve">
+    <value>أرسل لنا رسالة</value>
+  </data>
+  <data name="Send your offer and a sales advisor will contact you to arrange a test drive, financing and paperwork." xml:space="preserve">
+    <value>أرسل عرضك وسيتواصل معك أحد مستشاري المبيعات لترتيب تجربة القيادة والتمويل والأوراق اللازمة.</value>
+  </data>
+  <data name="Sent {0}" xml:space="preserve">
+    <value>أُرسل في {0}</value>
+  </data>
+  <data name="Short" xml:space="preserve">
+    <value>مختصر</value>
+  </data>
+  <data name="Showing &lt;strong&gt;{0}&lt;/strong&gt; car" xml:space="preserve">
+    <value>عرض &lt;strong&gt;{0}&lt;/strong&gt; سيارة</value>
+  </data>
+  <data name="Showing &lt;strong&gt;{0}&lt;/strong&gt; cars" xml:space="preserve">
+    <value>عرض &lt;strong&gt;{0}&lt;/strong&gt; سيارات</value>
+  </data>
+  <data name="Showroom" xml:space="preserve">
+    <value>صالة العرض</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+  <data name="Sign in to manage your rentals, follow your purchase offers and book your next ride in seconds." xml:space="preserve">
+    <value>سجّل الدخول لإدارة حجوزاتك ومتابعة عروض الشراء الخاصة بك وحجز سيارتك القادمة في ثوانٍ.</value>
+  </data>
+  <data name="Silver" xml:space="preserve">
+    <value>فضي</value>
+  </data>
+  <data name="Site Administrator" xml:space="preserve">
+    <value>مدير الموقع</value>
+  </data>
+  <data name="Some car photos on this site are used under free licenses from Wikimedia Commons." xml:space="preserve">
+    <value>بعض صور السيارات في هذا الموقع مستخدمة بموجب تراخيص حرة من ويكيميديا كومنز.</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>حدث خطأ ما</value>
+  </data>
+  <data name="Something went wrong with the assistant. Please try again." xml:space="preserve">
+    <value>حدث خطأ في المساعد. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Something went wrong. Please try again." xml:space="preserve">
+    <value>حدث خطأ ما. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Sorry about that. Our team has been notified." xml:space="preserve">
+    <value>نعتذر عن ذلك. تم إبلاغ فريقنا.</value>
+  </data>
+  <data name="Sorry, I can't help with that request. I can help you find, compare, buy or rent a car on CarHub." xml:space="preserve">
+    <value>عذراً، لا يمكنني المساعدة في هذا الطلب. يمكنني مساعدتك في البحث عن سيارة أو مقارنتها أو شرائها أو استئجارها على CarHub.</value>
+  </data>
+  <data name="Sorry, I couldn't come up with an answer. Could you rephrase your question?" xml:space="preserve">
+    <value>عذراً، لم أتمكن من التوصل إلى إجابة. هل يمكنك إعادة صياغة سؤالك؟</value>
+  </data>
+  <data name="Sorry, this car is already booked for some of those dates. Please choose different dates." xml:space="preserve">
+    <value>عذراً، هذه السيارة محجوزة في بعض هذه التواريخ. يرجى اختيار تواريخ أخرى.</value>
+  </data>
+  <data name="Sort by" xml:space="preserve">
+    <value>ترتيب حسب</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>الموضوع</value>
+  </data>
+  <data name="Suggest prices (AI)" xml:space="preserve">
+    <value>اقترح الأسعار (ذكاء اصطناعي)</value>
+  </data>
+  <data name="Suggested daily rate" xml:space="preserve">
+    <value>الأجرة اليومية المقترحة</value>
+  </data>
+  <data name="Suggested sale price" xml:space="preserve">
+    <value>سعر البيع المقترح</value>
+  </data>
+  <data name="SUV" xml:space="preserve">
+    <value>SUV</value>
+  </data>
+  <data name="Switch language" xml:space="preserve">
+    <value>تغيير اللغة</value>
+  </data>
+  <data name="Thanks for reaching out! Our team will get back to you shortly." xml:space="preserve">
+    <value>شكراً لتواصلك معنا! سيرد عليك فريقنا قريباً.</value>
+  </data>
+  <data name="The {0} field is not a valid email address." xml:space="preserve">
+    <value>{0} ليس بريداً إلكترونياً صحيحاً.</value>
+  </data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve">
+    <value>{0} ليس رقم هاتف صحيحاً.</value>
+  </data>
+  <data name="The {0} field is not a valid URL." xml:space="preserve">
+    <value>{0} ليس رابطاً صحيحاً.</value>
+  </data>
+  <data name="The {0} field is required." xml:space="preserve">
+    <value>حقل {0} مطلوب.</value>
+  </data>
+  <data name="The {0} field must be at least {1} characters." xml:space="preserve">
+    <value>يجب ألا يقل طول {0} عن {1} حرفاً.</value>
+  </data>
+  <data name="The {0} field must be at most {1} characters." xml:space="preserve">
+    <value>يجب ألا يزيد طول {0} عن {1} حرفاً.</value>
+  </data>
+  <data name="The {0} field must be between {1} and {2}." xml:space="preserve">
+    <value>يجب أن تكون قيمة {0} بين {1} و{2}.</value>
+  </data>
+  <data name="The {0} field must be between {2} and {1} characters." xml:space="preserve">
+    <value>يجب أن يكون طول {0} بين {2} و{1} حرفاً.</value>
+  </data>
+  <data name="The AI assistant is misconfigured (invalid API key)." xml:space="preserve">
+    <value>إعدادات المساعد الذكي غير صحيحة (مفتاح API غير صالح).</value>
+  </data>
+  <data name="The AI assistant is not configured yet. Add an Anthropic API key to enable it." xml:space="preserve">
+    <value>لم يتم إعداد المساعد الذكي بعد. أضف مفتاح Anthropic API لتفعيله.</value>
+  </data>
+  <data name="The AI assistant isn't configured on this server yet. An administrator needs to add an Anthropic API key or switch to the local Ollama engine." xml:space="preserve">
+    <value>لم يتم إعداد المساعد الذكي على هذا الخادم بعد. يجب على المسؤول إضافة مفتاح Anthropic API أو التبديل إلى محرك Ollama المحلي.</value>
+  </data>
+  <data name="The AI model '{0}' isn't downloaded yet. Run: ollama pull {0}" xml:space="preserve">
+    <value>لم يتم تنزيل نموذج الذكاء الاصطناعي '{0}' بعد. نفّذ الأمر: ollama pull {0}</value>
+  </data>
+  <data name="The AI returned an invalid answer. Please try again." xml:space="preserve">
+    <value>أعاد الذكاء الاصطناعي إجابة غير صالحة. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="The assistant is busy right now. Please try again in a moment." xml:space="preserve">
+    <value>المساعد مشغول حالياً. يرجى المحاولة مرة أخرى بعد لحظات.</value>
+  </data>
+  <data name="The car or page you're looking for may have been sold or moved." xml:space="preserve">
+    <value>ربما تم بيع السيارة أو نقل الصفحة التي تبحث عنها.</value>
+  </data>
+  <data name="The car wasn't recognised with certainty; only the general details were filled in." xml:space="preserve">
+    <value>لم يتم التعرّف على السيارة بشكل مؤكد، لذا عُبّئت البيانات العامة فقط.</value>
+  </data>
+  <data name="The Claude API request failed. Please try again." xml:space="preserve">
+    <value>فشل الطلب إلى Claude API. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="The email '{0}' is already registered." xml:space="preserve">
+    <value>البريد الإلكتروني '{0}' مسجل مسبقاً.</value>
+  </data>
+  <data name="The email '{0}' is not valid." xml:space="preserve">
+    <value>البريد الإلكتروني '{0}' غير صحيح.</value>
+  </data>
+  <data name="The field {0} must be a number." xml:space="preserve">
+    <value>يجب أن يكون {0} رقماً.</value>
+  </data>
+  <data name="The field must be a number." xml:space="preserve">
+    <value>يجب أن يكون الحقل رقماً.</value>
+  </data>
+  <data name="The image couldn't be read." xml:space="preserve">
+    <value>تعذّرت قراءة الصورة.</value>
+  </data>
+  <data name="The local AI engine (Ollama) isn't running. Start Ollama and try again." xml:space="preserve">
+    <value>محرك الذكاء الاصطناعي المحلي (Ollama) لا يعمل. شغّل Ollama ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="The local AI engine returned an empty answer." xml:space="preserve">
+    <value>أعاد محرك الذكاء الاصطناعي المحلي رداً فارغاً.</value>
+  </data>
+  <data name="The local AI engine returned an error. Please try again." xml:space="preserve">
+    <value>أعاد محرك الذكاء الاصطناعي المحلي خطأً. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="The local AI model took too long to answer. Please try again." xml:space="preserve">
+    <value>استغرق نموذج الذكاء الاصطناعي المحلي وقتاً طويلاً للرد. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="the make &quot;{0}&quot; is missing" xml:space="preserve">
+    <value>لم تُذكر الماركة &quot;{0}&quot;</value>
+  </data>
+  <data name="the number {0} is not in the facts" xml:space="preserve">
+    <value>الرقم {0} غير موجود في بيانات السيارة</value>
+  </data>
+  <data name="The photo doesn't seem to show a car." xml:space="preserve">
+    <value>يبدو أن الصورة لا تُظهر سيارة.</value>
+  </data>
+  <data name="The photo is too large (maximum 5 MB)." xml:space="preserve">
+    <value>الصورة كبيرة جداً (الحد الأقصى 5 ميغابايت).</value>
+  </data>
+  <data name="The previous conversation got long, so I started a new one." xml:space="preserve">
+    <value>أصبحت المحادثة السابقة طويلة، لذا بدأتُ محادثة جديدة.</value>
+  </data>
+  <data name="The supplied value is invalid for {0}." xml:space="preserve">
+    <value>القيمة المدخلة غير صالحة لحقل {0}.</value>
+  </data>
+  <data name="The supplied value is invalid." xml:space="preserve">
+    <value>القيمة المدخلة غير صالحة.</value>
+  </data>
+  <data name="the text is too short" xml:space="preserve">
+    <value>النص قصير جداً</value>
+  </data>
+  <data name="The value '{0}' is invalid." xml:space="preserve">
+    <value>القيمة '{0}' غير صالحة.</value>
+  </data>
+  <data name="The value '{0}' is not valid for {1}." xml:space="preserve">
+    <value>القيمة '{0}' غير صالحة لحقل {1}.</value>
+  </data>
+  <data name="The value '{0}' is not valid." xml:space="preserve">
+    <value>القيمة '{0}' غير صالحة.</value>
+  </data>
+  <data name="The vision model '{0}' isn't downloaded yet. Run: ollama pull {0}" xml:space="preserve">
+    <value>لم يتم تنزيل نموذج تحليل الصور '{0}' بعد. نفّذ الأمر: ollama pull {0}</value>
+  </data>
+  <data name="The vision model took too long to answer. Please try again." xml:space="preserve">
+    <value>استغرق نموذج تحليل الصور وقتاً طويلاً للرد. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Thinking…" xml:space="preserve">
+    <value>جارٍ التفكير…</value>
+  </data>
+  <data name="This booking can no longer be cancelled." xml:space="preserve">
+    <value>لم يعد بالإمكان إلغاء هذا الحجز.</value>
+  </data>
+  <data name="This file is not an image the browser can read." xml:space="preserve">
+    <value>هذا الملف ليس صورة يستطيع المتصفح قراءتها.</value>
+  </data>
+  <data name="To buy" xml:space="preserve">
+    <value>للشراء</value>
+  </data>
+  <data name="To rent" xml:space="preserve">
+    <value>للإيجار</value>
+  </data>
+  <data name="Toggle navigation" xml:space="preserve">
+    <value>إظهار القائمة</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="Total cars ({0} available)" xml:space="preserve">
+    <value>إجمالي السيارات ({0} متاحة)</value>
+  </data>
+  <data name="Track and manage your car bookings." xml:space="preserve">
+    <value>تابع حجوزات سياراتك وأدِرها.</value>
+  </data>
+  <data name="Track everything from one dashboard" xml:space="preserve">
+    <value>تابع كل شيء من لوحة واحدة</value>
+  </data>
+  <data name="Transmission" xml:space="preserve">
+    <value>ناقل الحركة</value>
+  </data>
+  <data name="Transparency" xml:space="preserve">
+    <value>الشفافية</value>
+  </data>
+  <data name="Trusted by thousands of drivers" xml:space="preserve">
+    <value>موثوق به من آلاف السائقين</value>
+  </data>
+  <data name="Try widening your search or resetting the filters." xml:space="preserve">
+    <value>جرّب توسيع نطاق البحث أو إعادة تعيين عوامل التصفية.</value>
+  </data>
+  <data name="Undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="Unread messages" xml:space="preserve">
+    <value>رسائل غير مقروءة</value>
+  </data>
+  <data name="up to {0}" xml:space="preserve">
+    <value>حتى {0}</value>
+  </data>
+  <data name="up to {0}/day" xml:space="preserve">
+    <value>حتى {0}/يوم</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Upload Image" xml:space="preserve">
+    <value>رفع صورة</value>
+  </data>
+  <data name="Use" xml:space="preserve">
+    <value>استخدم</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>المستخدمون</value>
+  </data>
+  <data name="Van" xml:space="preserve">
+    <value>فان</value>
+  </data>
+  <data name="Vehicle details" xml:space="preserve">
+    <value>بيانات السيارة</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="View all" xml:space="preserve">
+    <value>عرض الكل</value>
+  </data>
+  <data name="View all rentals" xml:space="preserve">
+    <value>عرض كل سيارات الإيجار</value>
+  </data>
+  <data name="View website" xml:space="preserve">
+    <value>عرض الموقع</value>
+  </data>
+  <data name="Visible on website" xml:space="preserve">
+    <value>ظاهرة في الموقع</value>
+  </data>
+  <data name="We confirm your booking and get the car ready for you." xml:space="preserve">
+    <value>نؤكد حجزك ونجهّز السيارة لك.</value>
+  </data>
+  <data name="We couldn't find that page" xml:space="preserve">
+    <value>لم نتمكن من العثور على هذه الصفحة</value>
+  </data>
+  <data name="Welcome back." xml:space="preserve">
+    <value>مرحباً بعودتك.</value>
+  </data>
+  <data name="Welcome to CarHub, {0}!" xml:space="preserve">
+    <value>مرحباً بك في CarHub يا {0}!</value>
+  </data>
+  <data name="What drives us" xml:space="preserve">
+    <value>ما يحفّزنا</value>
+  </data>
+  <data name="What electric or hybrid cars do you have?" xml:space="preserve">
+    <value>ما السيارات الكهربائية أو الهجينة المتوفرة لديكم؟</value>
+  </data>
+  <data name="What we collect" xml:space="preserve">
+    <value>ما البيانات التي نجمعها</value>
+  </data>
+  <data name="When you create an account we store your name, email address and (optionally) your phone number. When you book a rental or send a purchase request we store the details of that request." xml:space="preserve">
+    <value>عند إنشاء حساب نحتفظ باسمك وبريدك الإلكتروني ورقم هاتفك (اختيارياً). وعند حجز سيارة للإيجار أو إرسال طلب شراء نحتفظ بتفاصيل ذلك الطلب.</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>أبيض</value>
+  </data>
+  <data name="Why CarHub" xml:space="preserve">
+    <value>لماذا CarHub</value>
+  </data>
+  <data name="Withdraw" xml:space="preserve">
+    <value>سحب</value>
+  </data>
+  <data name="Withdraw this request?" xml:space="preserve">
+    <value>هل تريد سحب هذا الطلب؟</value>
+  </data>
+  <data name="Write with AI" xml:space="preserve">
+    <value>اكتب بالذكاء الاصطناعي</value>
+  </data>
+  <data name="Writing style" xml:space="preserve">
+    <value>أسلوب الكتابة</value>
+  </data>
+  <data name="Writing…" xml:space="preserve">
+    <value>جارٍ الكتابة…</value>
+  </data>
+  <data name="Written by AI and checked against the car details: no invented numbers or equipment. Feel free to edit it." xml:space="preserve">
+    <value>كتبه الذكاء الاصطناعي وتمت مطابقته مع بيانات السيارة: لا أرقام أو تجهيزات مختلقة. يمكنك تعديله كما تشاء.</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>سنة الصنع</value>
+  </data>
+  <data name="Year: newest first" xml:space="preserve">
+    <value>سنة الصنع: الأحدث أولاً</value>
+  </data>
+  <data name="Years of experience" xml:space="preserve">
+    <value>سنوات من الخبرة</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>أصفر</value>
+  </data>
+  <data name="You already have an open request for this car." xml:space="preserve">
+    <value>لديك بالفعل طلب مفتوح لهذه السيارة.</value>
+  </data>
+  <data name="You can update your profile at any time, and contact us to have your account removed." xml:space="preserve">
+    <value>يمكنك تحديث ملفك الشخصي في أي وقت، والتواصل معنا لحذف حسابك.</value>
+  </data>
+  <data name="You don't have permission to view this page." xml:space="preserve">
+    <value>ليست لديك صلاحية لعرض هذه الصفحة.</value>
+  </data>
+  <data name="You might also like" xml:space="preserve">
+    <value>قد يعجبك أيضاً</value>
+  </data>
+  <data name="You won't be charged now. Pay at pick-up." xml:space="preserve">
+    <value>لن يتم خصم أي مبلغ الآن. الدفع عند الاستلام.</value>
+  </data>
+  <data name="You've sent a lot of messages. Please wait a while and try again." xml:space="preserve">
+    <value>لقد أرسلت عدداً كبيراً من الرسائل. يرجى الانتظار قليلاً ثم المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Your account is locked due to too many failed attempts. Try again in a few minutes." xml:space="preserve">
+    <value>تم قفل حسابك بسبب كثرة المحاولات الفاشلة. حاول مرة أخرى بعد بضع دقائق.</value>
+  </data>
+  <data name="Your booking for the {0} has been submitted! We'll confirm it shortly." xml:space="preserve">
+    <value>تم إرسال حجزك لسيارة {0}! سنؤكده قريباً.</value>
+  </data>
+  <data name="Your booking has been cancelled." xml:space="preserve">
+    <value>تم إلغاء حجزك.</value>
+  </data>
+  <data name="Your choices" xml:space="preserve">
+    <value>خياراتك</value>
+  </data>
+  <data name="Your information is used only to manage your bookings and purchase requests and to contact you about them. We never sell your data." xml:space="preserve">
+    <value>تُستخدم معلوماتك فقط لإدارة حجوزاتك وطلبات الشراء الخاصة بك والتواصل معك بشأنها. ولا نبيع بياناتك أبداً.</value>
+  </data>
+  <data name="Your name" xml:space="preserve">
+    <value>اسمك</value>
+  </data>
+  <data name="Your next car is waiting." xml:space="preserve">
+    <value>سيارتك القادمة بانتظارك.</value>
+  </data>
+  <data name="Your Offer" xml:space="preserve">
+    <value>عرضك</value>
+  </data>
+  <data name="Your Offer ($)" xml:space="preserve">
+    <value>عرضك ($)</value>
+  </data>
+  <data name="Your profile was updated." xml:space="preserve">
+    <value>تم تحديث ملفك الشخصي.</value>
+  </data>
+  <data name="Your purchase request for the {0} was sent. A sales advisor will contact you soon." xml:space="preserve">
+    <value>تم إرسال طلب شراء {0}. سيتواصل معك أحد مستشاري المبيعات قريباً.</value>
+  </data>
+  <data name="Your request was withdrawn." xml:space="preserve">
+    <value>تم سحب طلبك.</value>
+  </data>
+  <data name="Your trusted marketplace to buy quality pre-owned cars and rent the perfect ride for any trip." xml:space="preserve">
+    <value>سوقك الموثوق لشراء سيارات مستعملة عالية الجودة واستئجار السيارة المناسبة لأي رحلة.</value>
+  </data>
+</root>
