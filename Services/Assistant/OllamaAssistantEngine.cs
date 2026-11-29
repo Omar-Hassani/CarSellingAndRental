@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using CarSellingAndRental.Services.SmartSearch;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace CarSellingAndRental.Services.Assistant;
@@ -9,7 +10,7 @@ namespace CarSellingAndRental.Services.Assistant;
 /// Free, local engine for the CarHub assistant: runs an open model (default Qwen 2.5 3B) through Ollama
 /// on the same machine - no API key or internet connection needed. Uses the same tools and instructions as Claude.
 /// </summary>
-public class OllamaAssistantEngine : IAssistantEngine
+public partial class OllamaAssistantEngine : IAssistantEngine
 {
     private const int MaxMessagesPerConversation = 50;
     private const int MaxToolRoundsPerTurn = 6;
@@ -56,8 +57,10 @@ public class OllamaAssistantEngine : IAssistantEngine
             try
             {
                 // Small models tend to answer anything, so a quick classification call keeps the assistant on topic.
-                var text = await IsOnTopicAsync(previousReply, userMessage, ct)
-                    ? await RunTurnAsync(messages, ct)
+                // Clear car questions and follow-ups about cars just shown skip it: no extra call, no misjudgement.
+                var obviouslyOnTopic = SmartSearchRules.IsClearlyAboutCars(userMessage) || IsFollowUpAboutShownCars(previousReply, userMessage);
+                var text = obviouslyOnTopic || await IsOnTopicAsync(previousReply, userMessage, ct)
+                    ? await RunTurnAsync(messages, null, ct)
                     : OffTopicReply(userMessage);
                 if (messages[^1]["role"]?.GetValue<string>() == "user")
                     messages.Add(Message("assistant", text));
@@ -76,25 +79,37 @@ public class OllamaAssistantEngine : IAssistantEngine
         }
     }
 
-    private async Task<string> RunTurnAsync(List<JsonObject> messages, CancellationToken ct)
+    // "note" is extra guidance attached to the request copy of the customer's message (never stored in the history).
+    private async Task<string> RunTurnAsync(List<JsonObject> messages, string? note, CancellationToken ct)
     {
+        var corrected = false;
         for (var round = 0; round < MaxToolRoundsPerTurn; round++)
         {
-            var reply = await ChatAsync(messages, ct);
+            var reply = await ChatAsync(messages, note, ct);
             messages.Add(reply);
 
             var toolCalls = reply["tool_calls"] as JsonArray;
             if (toolCalls is null || toolCalls.Count == 0)
             {
                 var text = reply["content"]?.GetValue<string>()?.Trim() ?? string.Empty;
-                return text.Length > 0 ? text : "Sorry, I couldn't come up with an answer. Could you rephrase your question?";
+                var invented = InventedCarIds(messages, text);
+                if (invented.Count == 0)
+                    return text.Length > 0 ? text : "Sorry, I couldn't come up with an answer. Could you rephrase your question?";
+
+                // The model linked to cars no tool returned (made-up ids): never show them. Drop the reply and ask once more.
+                _logger.LogWarning("Assistant linked to unknown car ids {Ids}", string.Join(", ", invented));
+                messages.RemoveAt(messages.Count - 1);
+                if (corrected) return NoCarsFoundReply(messages);
+                corrected = true;
+                note = $"{note} (Use search_cars to find real cars and link only to cars from the tool results.)".Trim();
+                continue;
             }
 
             foreach (var call in toolCalls)
             {
                 var name = call?["function"]?["name"]?.GetValue<string>() ?? string.Empty;
                 var (result, isError) = await _tools.ExecuteAsync(name, ParseArguments(call?["function"]?["arguments"]));
-                _logger.LogInformation("Assistant tool {Tool} -> {Status}", name, isError ? "error" : "ok");
+                _logger.LogInformation("Assistant tool {Tool}({Args}) -> {Status}", name, call?["function"]?["arguments"]?.ToJsonString(), isError ? "error" : "ok");
                 var toolMessage = Message("tool", isError ? $"Error: {result}" : result);
                 toolMessage["tool_name"] = name;
                 messages.Add(toolMessage);
@@ -159,22 +174,64 @@ public class OllamaAssistantEngine : IAssistantEngine
         }
     }
 
-    private static string OffTopicReply(string userMessage) => userMessage.Any(c => c is >= '؀' and <= 'ۿ')
+    private static bool IsArabic(string text) => text.Any(c => c is >= '؀' and <= 'ۿ');
+
+    private static readonly string[] ReferenceWords =
+        ["first", "second", "third", "last", "it", "its", "this", "that", "these", "those", "one", "more", "them",
+         "الاول", "الاولي", "الثاني", "الثانيه", "الثالث", "الثالثه", "الاخير", "الاخيره", "هذه", "هذا", "عنها", "عنه", "المزيد", "تفاصيل"];
+
+    // "tell me more about the first one" right after a list of cars refers to those cars.
+    private static bool IsFollowUpAboutShownCars(string? previousReply, string userMessage) =>
+        previousReply is not null && CarLinkRegex().IsMatch(previousReply) &&
+        SmartSearchRules.HasAnyWord(userMessage, ReferenceWords) && !SmartSearchRules.IsCreativeTask(userMessage);
+
+    // Car ids linked in the reply ("/Cars/Details/12") that no tool result in this conversation contains.
+    private static List<int> InventedCarIds(List<JsonObject> messages, string reply)
+    {
+        var linked = CarLinkRegex().Matches(reply).Select(m => int.Parse(m.Groups[1].Value)).ToHashSet();
+        if (linked.Count == 0) return [];
+        var known = messages.Where(m => m["role"]?.GetValue<string>() == "tool")
+            .SelectMany(m => ToolIdRegex().Matches(m["content"]?.GetValue<string>() ?? "").Select(x => int.Parse(x.Groups[1].Value)))
+            .ToHashSet();
+        return linked.Where(id => !known.Contains(id)).ToList();
+    }
+
+    private static string NoCarsFoundReply(List<JsonObject> messages) =>
+        IsArabic(messages.LastOrDefault(m => m["role"]?.GetValue<string>() == "user")?["content"]?.GetValue<string>() ?? "")
+            ? "عذرًا، لم أجد سيارات مطابقة الآن. جرّب البحث الذكي في صفحة السيارات أو صِف ما تريد بطريقة أخرى."
+            : "Sorry, I couldn't find matching cars right now. Try the smart search on the Cars page, or describe what you need in another way.";
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"/Cars/Details/(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex CarLinkRegex();
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"""(?:car_)?id""\s*:\s*(\d+)")]
+    private static partial System.Text.RegularExpressions.Regex ToolIdRegex();
+
+    private static string OffTopicReply(string userMessage) => IsArabic(userMessage)
         ? "عذرًا، يمكنني المساعدة فقط في شراء أو استئجار السيارات على CarHub. ما نوع السيارة التي تبحث عنها؟"
         : "Sorry, I can only help with buying or renting cars on CarHub. What kind of car are you looking for?";
 
     private static string Truncate(string text, int max) => text.Length <= max ? text : text[..max] + "...";
 
-    private Task<JsonObject> ChatAsync(List<JsonObject> messages, CancellationToken ct) => SendAsync(new JsonObject
+    // An optional note is appended to the request copy of the customer's latest message; the stored history stays unchanged.
+    private Task<JsonObject> ChatAsync(List<JsonObject> messages, string? note, CancellationToken ct)
+    {
+        var copy = messages.Select(m => (JsonObject)m.DeepClone()).ToList();
+        if (note is not null && copy.FindLastIndex(m => m["role"]?.GetValue<string>() == "user") is var i and >= 0)
+            copy[i]["content"] = $"{copy[i]["content"]?.GetValue<string>()}\n\n{note}";
+        return SendAsync(BuildChatRequest(copy), ct);
+    }
+
+    private JsonObject BuildChatRequest(List<JsonObject> messages) => new()
     {
         ["model"] = _model,
         ["stream"] = false,
         ["keep_alive"] = "30m",
-        ["messages"] = new JsonArray(messages.Select(m => (JsonNode)m.DeepClone()).ToArray()),
+        ["messages"] = new JsonArray(messages.Select(m => (JsonNode)m).ToArray()),
         ["tools"] = CarAssistantTools.ForOllama(),
         // Low temperature keeps answers factual; a larger context fits the tools, results and history.
         ["options"] = new JsonObject { ["temperature"] = 0.2, ["num_ctx"] = 8192 },
-    }, ct);
+    };
 
     private async Task<JsonObject> SendAsync(JsonObject request, CancellationToken ct)
     {

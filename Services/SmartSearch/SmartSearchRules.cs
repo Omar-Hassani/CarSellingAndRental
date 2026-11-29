@@ -121,6 +121,30 @@ public static partial class SmartSearchRules
         return phrases.SelectMany(p => SmartSearchForm.Normalize(p).Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToHashSet();
     });
 
+    private static readonly string[] CarWords = ["car", "cars", "vehicle", "vehicles", "سياره", "سيارات", "عربيه"];
+
+    // Requests that mention cars but aren't about shopping for one ("write a poem about a car").
+    private static readonly string[] TaskWords =
+        ["poem", "story", "joke", "song", "essay", "code", "homework", "translate", "قصيده", "شعر", "قصه", "نكته", "اغنيه", "مقال", "ترجم", "كود", "واجب"];
+
+    /// <summary>
+    /// True for messages that are clearly about finding a car ("ما هي أرخص سيارة للإيجار؟"). The assistant accepts them
+    /// without asking the model, whose topic check sometimes misjudges short questions in a long conversation.
+    /// </summary>
+    public static bool IsClearlyAboutCars(string text) =>
+        !IsCreativeTask(text) &&
+        HasAnyWord(text, CarWords.Concat(Listings.SelectMany(x => x.Words)).Concat(Bodies.SelectMany(x => x.Words))
+            .Concat(Fuels.SelectMany(x => x.Words)).Concat(Gearboxes.SelectMany(x => x.Words)));
+
+    /// <summary>True for writing tasks such as poems, stories or code, even when they mention cars.</summary>
+    public static bool IsCreativeTask(string text) => HasAnyWord(text, TaskWords);
+
+    public static bool HasAnyWord(string text, IEnumerable<string> words)
+    {
+        var s = SmartSearchForm.Normalize(text);
+        return words.Any(w => Has(s, w));
+    }
+
     private static T? First<T>(string s, (T Value, string[] Words)[] table) where T : struct =>
         table.Where(x => x.Words.Any(w => Has(s, w))).Select(x => (T?)x.Value).FirstOrDefault();
 
