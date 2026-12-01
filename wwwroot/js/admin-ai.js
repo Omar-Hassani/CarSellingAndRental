@@ -97,20 +97,43 @@
     const photoResult = document.getElementById('ai-photo-result');
     let undo = null;
 
-    // Shrinks the photo in the browser (max 768 px): the vision model reads it much faster and still recognises the car.
-    const resized = file => new Promise((resolve, reject) => {
+    // Draws the photo on a canvas whose longest side is at most maxSide pixels.
+    const scaled = (file, maxSide) => new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
-            const scale = Math.min(1, 768 / Math.max(img.width, img.height));
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
             const canvas = document.createElement('canvas');
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             URL.revokeObjectURL(img.src);
-            resolve(canvas.toDataURL('image/jpeg', 0.9));
+            resolve(canvas);
         };
         img.onerror = () => reject(new Error(t('This file is not an image the browser can read.')));
         img.src = URL.createObjectURL(file);
+    });
+
+    // The AI gets a small copy (max 768 px): the vision model reads it much faster and still recognises the car.
+    const resized = async file => (await scaled(file, 768)).toDataURL('image/jpeg', 0.9);
+
+    // Phone photos are often bigger than the 5 MB upload limit, so the car could not be saved with them. A photo over
+    // 4.5 MB is replaced, as soon as it is chosen, by a JPEG copy of at most 1920 px (usually well under 1 MB).
+    // Smaller photos are uploaded unchanged.
+    const MaxUploadBytes = 4.5 * 1024 * 1024;
+    const fileInput = form.querySelector('[name="ImageFile"]');
+    fileInput?.addEventListener('change', async () => {
+        const file = fileInput.files?.[0];
+        if (!file || file.size <= MaxUploadBytes) return;
+        try {
+            const canvas = await scaled(file, 1920);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+            if (!blob) return;
+            const copy = new DataTransfer();
+            copy.items.add(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }));
+            fileInput.files = copy.files;
+        } catch {
+            // The browser can't read this file (e.g. HEIC); the server will explain which formats are accepted.
+        }
     });
 
     photoBtn?.addEventListener('click', async () => {

@@ -5,7 +5,8 @@
 }
 
 <form asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Car.Id : null)" method="post" enctype="multipart/form-data">
-    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    @* All problems are listed here (not only under each field), so none goes unnoticed, e.g. a photo error in the side panel. *@
+    <div asp-validation-summary="All" class="alert alert-danger py-2"></div>
     <div class="row g-4">
         <div class="col-xl-8">
             <div class="panel p-4 mb-4">
@@ -152,5 +153,6 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
     <script>window.carId = @(isEdit ? Model.Car.Id : "null");</script>
+    <script>document.querySelector(".validation-summary-errors")?.scrollIntoView({ block: "center" });</script>
     <script src="~/js/admin-ai.js" asp-append-version="true"></script>
 }

@@ -45,6 +45,12 @@ builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
         ValidationLocalization.Localize(options, factory.Create(typeof(SharedResource)));
         options.ModelMetadataDetailsProviders.Add(new LocalizedPropertyNames(factory.Create(typeof(SharedResource))));
     });
+// Write Arabic letters as they are in the HTML (not as &#x...; entities): the Arabic pages are much smaller.
+builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(options =>
+    options.TextEncoderSettings = new System.Text.Encodings.Web.TextEncoderSettings(
+        System.Text.Unicode.UnicodeRanges.BasicLatin, System.Text.Unicode.UnicodeRanges.Latin1Supplement,
+        System.Text.Unicode.UnicodeRanges.GeneralPunctuation, System.Text.Unicode.UnicodeRanges.Arabic,
+        System.Text.Unicode.UnicodeRanges.ArabicPresentationFormsA, System.Text.Unicode.UnicodeRanges.ArabicPresentationFormsB));
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
     options.DefaultRequestCulture = new RequestCulture(Languages.English);
