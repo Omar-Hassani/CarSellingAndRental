@@ -70,7 +70,7 @@ public class AiToolsController(ILogger<AiToolsController> logger, IStringLocaliz
         if (image.Length > PhotoRules.MaxImageBytes)
             return BadRequest(new { error = l["The photo is too large (maximum 5 MB)."].Value });
         if (PhotoRules.DetectMediaType(image) is not { } mediaType)
-            return BadRequest(new { error = l["Only JPG, PNG, WEBP or GIF photos are supported."].Value });
+            return BadRequest(new { error = l["Only JPG, JFIF, PNG, WEBP or GIF photos are supported."].Value });
 
         var makes = await db.Cars.Select(c => c.Make).Distinct().OrderBy(m => m).ToListAsync(ct);
         try

@@ -71,7 +71,7 @@ Administrators manage the fleet, bookings, sales and messages from a dedicated d
 ### 🛠️ For administrators (`/Admin`)
 
 - **Dashboard** — total and available cars, pending rentals and purchase requests, unread messages, rental and sales revenue, and the latest activity.
-- **Car management** — add, edit and delete cars; upload a photo (JPG / PNG / WEBP / GIF, up to 5 MB) or use an image URL; show or hide listings; mark cars as *featured* on the home page.
+- **Car management** — add, edit and delete cars; upload a photo (JPG / JFIF / PNG / WEBP / GIF, up to 5 MB) or use an image URL; show or hide listings; mark cars as *featured* on the home page.
 - **Rental management** — filter by status and move bookings through *Pending → Confirmed → Completed / Cancelled*; confirming a booking that overlaps another confirmed one is blocked.
 - **Purchase management** — accept, reject or complete offers. Completing a sale automatically **hides the car** and **rejects all other pending offers** for it.
 - **Users** — list of registered users with their roles.
@@ -193,7 +193,7 @@ One click on **Use** copies the suggestion into the price field.
 
 Choose the car's photo and click **Auto-fill details from photo**. A vision model ([`PhotoAnalyzer`](Services/AdminAi/PhotoAnalyzer.cs)) recognises the **make, model, approximate year, body type, colour and typical seats** and fills them into the form; the filled fields are highlighted and can be undone with one click.
 
-- The photo is resized in the browser (max 768 px) before upload, and the server accepts only real JPG/PNG/WEBP/GIF data (checked by file signature), up to 5 MB.
+- The photo is resized in the browser (max 768 px) before upload, and the server accepts only real JPG/JFIF/PNG/WEBP/GIF data (checked by file signature), up to 5 MB.
 - The answer is a JSON form (*structured output*) and every value is validated: years must be plausible, colours and body types come from fixed lists, and known brands are matched to the inventory's spelling.
 - With a *low-confidence* answer only the general details (brand, body type, colour) are filled — a guessed model or year would mislead more than help.
 - Only uploaded files or the site's own images are analysed; the server never downloads photos from other websites.

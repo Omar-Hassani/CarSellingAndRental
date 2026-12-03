@@ -125,9 +125,9 @@
                 <img id="image-preview" src="@Model.Car.DisplayImage" class="image-preview mb-3" alt="@L["Preview"]" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
                 <div class="mb-3">
                     <label asp-for="ImageFile" class="form-label"></label>
-                    <input asp-for="ImageFile" type="file" accept="image/*" class="form-control" />
+                    <input asp-for="ImageFile" type="file" accept="image/*,.jfif" class="form-control" />
                     <span asp-validation-for="ImageFile"></span>
-                    <div class="form-text">@L["JPG, PNG, WEBP or GIF up to 5 MB."]</div>
+                    <div class="form-text">@L["JPG, JFIF, PNG, WEBP or GIF up to 5 MB."]</div>
                 </div>
                 <div class="mb-1">
                     <label asp-for="Car.ImageUrl" class="form-label">@L["…or image URL"]</label>

@@ -617,8 +617,8 @@
   <data name="Joined" xml:space="preserve">
     <value>تاريخ الانضمام</value>
   </data>
-  <data name="JPG, PNG, WEBP or GIF up to 5 MB." xml:space="preserve">
-    <value>JPG أو PNG أو WEBP أو GIF بحجم أقصاه 5 ميغابايت.</value>
+  <data name="JPG, JFIF, PNG, WEBP or GIF up to 5 MB." xml:space="preserve">
+    <value>JPG أو JFIF أو PNG أو WEBP أو GIF بحجم أقصاه 5 ميغابايت.</value>
   </data>
   <data name="km" xml:space="preserve">
     <value>كم</value>
@@ -830,11 +830,11 @@
   <data name="Only cars that pass our strict inspection make it to the site." xml:space="preserve">
     <value>لا تُعرض على الموقع إلا السيارات التي تجتاز فحصنا الصارم.</value>
   </data>
-  <data name="Only JPG, PNG, WEBP or GIF images are allowed." xml:space="preserve">
-    <value>يُسمح فقط بالصور بصيغة JPG أو PNG أو WEBP أو GIF.</value>
+  <data name="Only JPG, JFIF, PNG, WEBP or GIF images are allowed." xml:space="preserve">
+    <value>يُسمح فقط بالصور بصيغة JPG أو JFIF أو PNG أو WEBP أو GIF.</value>
   </data>
-  <data name="Only JPG, PNG, WEBP or GIF photos are supported." xml:space="preserve">
-    <value>الصيغ المدعومة للصور هي JPG وPNG وWEBP وGIF فقط.</value>
+  <data name="Only JPG, JFIF, PNG, WEBP or GIF photos are supported." xml:space="preserve">
+    <value>الصيغ المدعومة للصور هي JPG وJFIF وPNG وWEBP وGIF فقط.</value>
   </data>
   <data name="Only pending requests can be withdrawn." xml:space="preserve">
     <value>يمكن سحب الطلبات قيد الانتظار فقط.</value>

@@ -8,7 +8,8 @@ namespace CarSellingAndRental.Areas.Admin.Controllers;
 
 public class CarsController : AdminControllerBase
 {
-    private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".png", ".webp", ".gif"];
+    // .jfif is a JPEG file with another name (Windows often saves downloaded photos this way).
+    private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".jfif", ".png", ".webp", ".gif"];
     private const long MaxImageBytes = 5 * 1024 * 1024;
 
     private readonly ApplicationDbContext _db;
@@ -146,7 +147,7 @@ public class CarsController : AdminControllerBase
         {
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
             if (!AllowedImageExtensions.Contains(ext))
-                ModelState.AddModelError(nameof(model.ImageFile), _l["Only JPG, PNG, WEBP or GIF images are allowed."]);
+                ModelState.AddModelError(nameof(model.ImageFile), _l["Only JPG, JFIF, PNG, WEBP or GIF images are allowed."]);
             if (file.Length > MaxImageBytes)
                 ModelState.AddModelError(nameof(model.ImageFile), _l["Images must be 5 MB or smaller."]);
         }
@@ -157,7 +158,9 @@ public class CarsController : AdminControllerBase
         var folder = Path.Combine(_env.WebRootPath, "uploads", "cars");
         Directory.CreateDirectory(folder);
 
-        var fileName = $"{Guid.NewGuid():N}{Path.GetExtension(file.FileName).ToLowerInvariant()}";
+        // JFIF photos are saved as .jpg so every browser and server treats them as normal JPEG images.
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant() is ".jfif" ? ".jpg" : Path.GetExtension(file.FileName).ToLowerInvariant();
+        var fileName = $"{Guid.NewGuid():N}{extension}";
         await using var stream = System.IO.File.Create(Path.Combine(folder, fileName));
         await file.CopyToAsync(stream);
         return $"/uploads/cars/{fileName}";
