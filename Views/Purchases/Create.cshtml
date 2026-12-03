@@ -10,7 +10,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index" asp-route-type="Sale">@L["Cars for Sale"]</a></li>
-                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id">@car.Title</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id"><bdi>@car.Title</bdi></a></li>
                 <li class="breadcrumb-item active" aria-current="page">@L["Buy"]</li>
             </ol>
         </nav>
@@ -58,7 +58,7 @@
                         <img src="@car.DisplayImage" alt="@car.Title" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
                     </div>
                     <div class="car-card-body">
-                        <h5 class="car-card-title mb-2">@car.Title</h5>
+                        <h5 class="car-card-title mb-2"><bdi>@car.Title</bdi></h5>
                         <ul class="car-specs">
                             <li><i class="bi bi-speedometer2"></i>@car.Mileage.ToString("N0") @L["km"]</li>
                             <li><i class="bi @car.FuelType.FuelIcon()"></i>@L.For(car.FuelType)</li>

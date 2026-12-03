@@ -30,7 +30,7 @@
                     <div class="flex-grow-1">
                         <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
                             <h5 class="mb-0">
-                                <a asp-controller="Cars" asp-action="Details" asp-route-id="@p.CarId" class="text-reset text-decoration-none">@p.Car?.Title</a>
+                                <a asp-controller="Cars" asp-action="Details" asp-route-id="@p.CarId" class="text-reset text-decoration-none"><bdi>@p.Car?.Title</bdi></a>
                             </h5>
                             <span class="badge @p.Status.BadgeClass()">@L.For(p.Status)</span>
                         </div>

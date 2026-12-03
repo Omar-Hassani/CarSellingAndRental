@@ -11,7 +11,7 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">@L["Home"]</a></li>
                 <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index">@L["Cars"]</a></li>
-                <li class="breadcrumb-item active" aria-current="page">@car.Title</li>
+                <li class="breadcrumb-item active" aria-current="page"><bdi>@car.Title</bdi></li>
             </ol>
         </nav>
     </div>
@@ -31,7 +31,7 @@
                     @if (!car.IsAvailable) { <span class="badge badge-soft-danger">@L["Currently unavailable"]</span> }
                 </div>
 
-                <h2 class="mb-3">@car.Title</h2>
+                <h2 class="mb-3"><bdi>@car.Title</bdi></h2>
 
                 <div class="spec-grid mb-4">
                     <div class="spec-item"><i class="bi bi-calendar3"></i><div><div class="k">@L["Year"]</div><div class="v">@car.Year</div></div></div>
@@ -42,7 +42,7 @@
                     <div class="spec-item"><i class="bi bi-people"></i><div><div class="k">@L["Seats"]</div><div class="v">@car.Seats</div></div></div>
                     @if (!string.IsNullOrEmpty(car.Color))
                     {
-                        <div class="spec-item"><i class="bi bi-palette"></i><div><div class="k">@L["Color"]</div><div class="v">@car.Color</div></div></div>
+                        <div class="spec-item"><i class="bi bi-palette"></i><div><div class="k">@L["Color"]</div><div class="v">@L[car.Color!]</div></div></div>
                     }
                 </div>
 

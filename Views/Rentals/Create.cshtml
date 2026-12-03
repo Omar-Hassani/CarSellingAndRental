@@ -11,7 +11,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Index" asp-route-type="Rent">@L["Rentals"]</a></li>
-                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id">@car.Title</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Cars" asp-action="Details" asp-route-id="@car.Id"><bdi>@car.Title</bdi></a></li>
                 <li class="breadcrumb-item active" aria-current="page">@L["Book"]</li>
             </ol>
         </nav>
@@ -64,7 +64,7 @@
                         <div class="d-flex gap-3 align-items-center mb-4">
                             <img src="@car.DisplayImage" alt="@car.Title" class="rounded-3" style="width: 120px; height: 80px; object-fit: cover" onerror="this.onerror=null;this.src='/images/car-placeholder.svg';" />
                             <div>
-                                <h5 class="mb-1">@car.Title</h5>
+                                <h5 class="mb-1"><bdi>@car.Title</bdi></h5>
                                 <div class="text-muted small">@L.For(car.Transmission) · @L.For(car.FuelType) · @L["{0} seats", car.Seats]</div>
                             </div>
                         </div>

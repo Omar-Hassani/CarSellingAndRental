@@ -266,6 +266,9 @@
   <data name="Browse Rentals" xml:space="preserve">
     <value>تصفح سيارات الإيجار</value>
   </data>
+  <data name="Burgundy" xml:space="preserve">
+    <value>عنابي</value>
+  </data>
   <data name="Buy" xml:space="preserve">
     <value>الشراء</value>
   </data>
