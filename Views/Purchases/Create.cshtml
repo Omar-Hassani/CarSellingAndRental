@@ -29,12 +29,9 @@
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label asp-for="OfferPrice" class="form-label"></label>
-                                <div class="input-group">
-                                    <span class="input-group-text">$</span>
-                                    <input asp-for="OfferPrice" class="form-control" step="100" />
-                                </div>
-                                <span asp-validation-for="OfferPrice"></span>
+                                @* The price is fixed (the car's sale price): shown as text, not an editable field. *@
+                                <label class="form-label">@L["Sale Price"]</label>
+                                <div class="form-control bg-light fw-semibold">@car.Price.Money()</div>
                             </div>
                             <div class="col-md-6">
                                 <label asp-for="Phone" class="form-label"></label>

@@ -56,6 +56,11 @@ public class PurchasesController : Controller
         if (car is null) return NotFound();
         model.Car = car;
 
+        // The buyer can't choose the price: it is always the car's sale price from the database,
+        // whatever the browser sends.
+        model.OfferPrice = car.Price!.Value;
+        ModelState.Remove(nameof(model.OfferPrice));
+
         var userId = _userManager.GetUserId(User)!;
         var hasOpenRequest = await _db.PurchaseRequests.AnyAsync(p =>
             p.CarId == car.Id && p.UserId == userId &&
