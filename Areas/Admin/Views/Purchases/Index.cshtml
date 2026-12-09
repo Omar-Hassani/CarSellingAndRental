@@ -12,13 +12,13 @@
     }
 </div>
 
-<div class="alert alert-info border-0 small"><i class="bi bi-info-circle me-1"></i>@H["Marking a request as <strong>Completed</strong> hides the car from the website and rejects other pending offers for it."]</div>
+<div class="alert alert-info border-0 small"><i class="bi bi-info-circle me-1"></i>@H["Marking a request as <strong>Completed</strong> hides the car from the website and rejects other pending requests for it."]</div>
 
 <div class="panel">
     <div class="table-responsive">
         <table class="table table-hover">
             <thead>
-                <tr><th>#</th><th>@L["Car"]</th><th>@L["Customer"]</th><th>@L["Asking / Offer"]</th><th>@L["Date"]</th><th>@L["Status"]</th><th>@L["Update"]</th></tr>
+                <tr><th>#</th><th>@L["Car"]</th><th>@L["Customer"]</th><th>@L["Price"]</th><th>@L["Date"]</th><th>@L["Status"]</th><th>@L["Update"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var p in Model)
@@ -37,7 +37,6 @@
                             <div class="small text-muted">@p.User?.Email · @p.Phone</div>
                         </td>
                         <td class="text-nowrap">
-                            <div class="small text-muted">@(p.Car?.Price.Money())</div>
                             <div class="fw-semibold">@p.OfferPrice.Money()</div>
                         </td>
                         <td class="small text-muted text-nowrap">@p.CreatedAt.ToLocalTime().LongDate()</td>

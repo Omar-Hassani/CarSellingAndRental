@@ -42,6 +42,7 @@
         </nav>
         <div class="sidebar-foot">
             <a asp-area="" asp-controller="Home" asp-action="Index" class="d-block mb-2"><i class="bi bi-box-arrow-up-right me-2"></i>@L["View website"]</a>
+            <a asp-area="" asp-controller="Account" asp-action="ChangePassword" class="d-block mb-2"><i class="bi bi-key me-2"></i>@L["Change Password"]</a>
             <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
                 <button type="submit" class="btn btn-link p-0 text-danger text-decoration-none"><i class="bi bi-box-arrow-right me-2"></i>@L["Logout"]</button>
             </form>

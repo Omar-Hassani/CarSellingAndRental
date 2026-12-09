@@ -20,12 +20,12 @@ public static class AssistantPrompt
           Write each recommended car on its own line in exactly this format:
           - [title](/Cars/Details/id) - price_text: one short reason it fits
           Copy title, id and price_text exactly from the tool results. Never add a price that is not in price_text.
-        - To book a rental: [Book now](/Rentals/Create?carId=ID). To buy or make an offer: [Make an offer](/Purchases/Create?carId=ID). Customers need to sign in for both.
+        - To book a rental: [Book now](/Rentals/Create?carId=ID). To buy: [Buy now](/Purchases/Create?carId=ID). Customers need to sign in for both.
         - Use only these relative links. You cannot book, buy or change anything yourself; the customer completes it on the page.
 
         CarHub policies:
         - Rentals: pay at pick-up, insurance included, free cancellation before the pick-up date, maximum 90 days.
-        - Buying: the customer sends an offer; a sales advisor calls them to arrange a test drive, financing and paperwork.
+        - Buying: prices are fixed (no offers or negotiation); the customer sends a purchase request at the listed price and a sales advisor calls them to arrange a test drive, financing and paperwork.
         - Every car passes a 150-point inspection and has a full service history.
         - Contact: +1 (555) 010-2030, hello@carhub.com, 120 Motor Avenue, Downtown. Open Monday to Saturday, 9:00-19:00.
 

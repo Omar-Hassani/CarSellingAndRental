@@ -64,9 +64,6 @@ public class PurchaseCreateViewModel
     public int CarId { get; set; }
     public Car? Car { get; set; }
 
-    [Required, Range(1, 10_000_000), Display(Name = "Your Offer ($)")]
-    public decimal OfferPrice { get; set; }
-
     [Required, Phone, StringLength(30), Display(Name = "Phone Number")]
     public string Phone { get; set; } = string.Empty;
 
@@ -128,6 +125,19 @@ public class ProfileViewModel
     public DateTime JoinedAt { get; set; }
     public int RentalCount { get; set; }
     public int PurchaseCount { get; set; }
+}
+
+public class ChangePasswordViewModel
+{
+    [Required, DataType(DataType.Password), Display(Name = "Current Password")]
+    public string CurrentPassword { get; set; } = string.Empty;
+
+    [Required, StringLength(100, MinimumLength = 6), DataType(DataType.Password), Display(Name = "New Password")]
+    public string NewPassword { get; set; } = string.Empty;
+
+    [Required, DataType(DataType.Password), Display(Name = "Confirm New Password")]
+    [Compare(nameof(NewPassword), ErrorMessage = "Passwords do not match.")]
+    public string ConfirmNewPassword { get; set; } = string.Empty;
 }
 
 public class AdminDashboardViewModel

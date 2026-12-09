@@ -44,7 +44,6 @@ public class PurchasesController : Controller
         {
             CarId = carId,
             Car = car,
-            OfferPrice = car.Price!.Value,
             Phone = user?.PhoneNumber ?? string.Empty
         });
     }
@@ -55,11 +54,6 @@ public class PurchasesController : Controller
         var car = await GetSellableCar(model.CarId);
         if (car is null) return NotFound();
         model.Car = car;
-
-        // The buyer can't choose the price: it is always the car's sale price from the database,
-        // whatever the browser sends.
-        model.OfferPrice = car.Price!.Value;
-        ModelState.Remove(nameof(model.OfferPrice));
 
         var userId = _userManager.GetUserId(User)!;
         var hasOpenRequest = await _db.PurchaseRequests.AnyAsync(p =>
@@ -74,7 +68,8 @@ public class PurchasesController : Controller
         {
             CarId = car.Id,
             UserId = userId,
-            OfferPrice = model.OfferPrice,
+            // The price is always the car's listed price, read from the database; the form does not send one.
+            OfferPrice = car.Price!.Value,
             Phone = model.Phone,
             Message = model.Message
         });

@@ -8,7 +8,7 @@
         <h2 class="display-6 fw-bold">@L["Your next car is waiting."]</h2>
         <ul class="list-unstyled text-white-50 mt-3 mb-0">
             <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--accent)"></i>@L["Book rentals in under a minute"]</li>
-            <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--accent)"></i>@L["Make offers on cars for sale"]</li>
+            <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color: var(--accent)"></i>@L["Buy cars at clear, fixed prices"]</li>
             <li><i class="bi bi-check-circle-fill me-2" style="color: var(--accent)"></i>@L["Track everything from one dashboard"]</li>
         </ul>
     </div>
@@ -17,13 +17,13 @@
             <h2 class="fw-bold mb-1">@L["Create your account"]</h2>
             <p class="text-muted mb-4">@L["Already have one?"] <a asp-action="Login">@L["Sign in"]</a></p>
 
-            <form asp-action="Register" method="post">
+            <form asp-action="Register" method="post" autocomplete="off">
                 <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
                 <div class="mb-3">
                     <label asp-for="FullName" class="form-label"></label>
                     <div class="input-icon">
                         <i class="bi bi-person"></i>
-                        <input asp-for="FullName" class="form-control" autocomplete="name" />
+                        <input asp-for="FullName" class="form-control" autocomplete="off" />
                     </div>
                     <span asp-validation-for="FullName"></span>
                 </div>
@@ -31,7 +31,7 @@
                     <label asp-for="Email" class="form-label"></label>
                     <div class="input-icon">
                         <i class="bi bi-envelope"></i>
-                        <input asp-for="Email" class="form-control" autocomplete="email" />
+                        <input asp-for="Email" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" />
                     </div>
                     <span asp-validation-for="Email"></span>
                 </div>
@@ -39,19 +39,25 @@
                     <label asp-for="PhoneNumber" class="form-label"></label> <span class="text-muted small">@L["(optional)"]</span>
                     <div class="input-icon">
                         <i class="bi bi-telephone"></i>
-                        <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" />
+                        <input asp-for="PhoneNumber" class="form-control" autocomplete="off" />
                     </div>
                     <span asp-validation-for="PhoneNumber"></span>
                 </div>
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
                         <label asp-for="Password" class="form-label"></label>
-                        <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                        <div class="password-field">
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                            <button type="button" class="password-toggle" aria-label="@L["Show password"]" data-show-label="@L["Show password"]" data-hide-label="@L["Hide password"]"><i class="bi bi-eye"></i></button>
+                        </div>
                         <span asp-validation-for="Password"></span>
                     </div>
                     <div class="col-md-6">
                         <label asp-for="ConfirmPassword" class="form-label"></label>
-                        <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                        <div class="password-field">
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                            <button type="button" class="password-toggle" aria-label="@L["Show password"]" data-show-label="@L["Show password"]" data-hide-label="@L["Hide password"]"><i class="bi bi-eye"></i></button>
+                        </div>
                         <span asp-validation-for="ConfirmPassword"></span>
                     </div>
                 </div>

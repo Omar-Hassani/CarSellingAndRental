@@ -277,6 +277,17 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -.01em; }
 .input-icon { position: relative; }
 .input-icon > i { position: absolute; inset-inline-start: .9rem; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .input-icon .form-control { padding-inline-start: 2.6rem; }
+/* Show/hide password eye button */
+.password-field { position: relative; }
+.password-field .form-control { padding-inline-end: 2.8rem; }
+.password-field .password-toggle {
+    position: absolute; inset-inline-end: .4rem; top: 50%; transform: translateY(-50%);
+    border: 0; background: transparent; color: var(--muted); padding: .25rem .5rem; line-height: 1; border-radius: .375rem;
+}
+.password-field .password-toggle:hover, .password-field .password-toggle:focus-visible { color: var(--accent); }
+.password-field .password-toggle > i { position: static; transform: none; color: inherit; font-size: 1.1rem; }
+/* Hide the browser's built-in reveal button (Edge) so there is only one eye */
+.password-field input::-ms-reveal, .password-field input::-ms-clear { display: none; }
 .field-validation-error, .validation-summary-errors { color: #dc2626; font-size: .85rem; }
 .validation-summary-errors ul { margin: 0; padding-inline-start: 1rem; }
 .validation-summary-valid { display: none; }

@@ -179,9 +179,6 @@
   <data name="Asking {0}" xml:space="preserve">
     <value>السعر المطلوب {0}</value>
   </data>
-  <data name="Asking / Offer" xml:space="preserve">
-    <value>السعر المطلوب / المعروض</value>
-  </data>
   <data name="Asking price" xml:space="preserve">
     <value>السعر المطلوب</value>
   </data>
@@ -224,9 +221,6 @@
   <data name="Book {0}" xml:space="preserve">
     <value>حجز {0}</value>
   </data>
-  <data name="Book or make an offer" xml:space="preserve">
-    <value>احجز أو قدّم عرضاً</value>
-  </data>
   <data name="Book rentals in under a minute" xml:space="preserve">
     <value>احجز سيارة للإيجار في أقل من دقيقة</value>
   </data>
@@ -260,9 +254,6 @@
   <data name="Browse hand-picked, inspected cars for sale and a flexible rental fleet. Transparent prices, no hidden fees and booking in under a minute." xml:space="preserve">
     <value>تصفّح سيارات مختارة بعناية ومفحوصة للبيع، وأسطولاً مرناً للإيجار. أسعار شفافة، بلا رسوم خفية، وحجز في أقل من دقيقة.</value>
   </data>
-  <data name="Browse our cars for sale and make an offer." xml:space="preserve">
-    <value>تصفح سياراتنا المعروضة للبيع وقدّم عرضك.</value>
-  </data>
   <data name="Browse Rentals" xml:space="preserve">
     <value>تصفح سيارات الإيجار</value>
   </data>
@@ -274,9 +265,6 @@
   </data>
   <data name="Buy {0}" xml:space="preserve">
     <value>شراء {0}</value>
-  </data>
-  <data name="Buy / Make an Offer" xml:space="preserve">
-    <value>اشترِ / قدّم عرضاً</value>
   </data>
   <data name="Buy &amp; Rent Cars" xml:space="preserve">
     <value>شراء واستئجار السيارات</value>
@@ -373,9 +361,6 @@
   </data>
   <data name="Coupe" xml:space="preserve">
     <value>كوبيه</value>
-  </data>
-  <data name="Create a free account to book rentals, send offers and track everything in one place." xml:space="preserve">
-    <value>أنشئ حساباً مجانياً لحجز السيارات وتقديم العروض ومتابعة كل شيء في مكان واحد.</value>
   </data>
   <data name="Create Account" xml:space="preserve">
     <value>إنشاء حساب</value>
@@ -508,9 +493,6 @@
   </data>
   <data name="Flexible rentals" xml:space="preserve">
     <value>إيجار مرن</value>
-  </data>
-  <data name="Follow the status of your offers." xml:space="preserve">
-    <value>تابع حالة عروضك.</value>
   </data>
   <data name="For Rent" xml:space="preserve">
     <value>للإيجار</value>
@@ -659,12 +641,6 @@
   <data name="Make" xml:space="preserve">
     <value>الماركة</value>
   </data>
-  <data name="Make an offer" xml:space="preserve">
-    <value>قدّم عرضاً</value>
-  </data>
-  <data name="Make offers on cars for sale" xml:space="preserve">
-    <value>قدّم عروضك على السيارات المعروضة للبيع</value>
-  </data>
   <data name="Make or model" xml:space="preserve">
     <value>الماركة أو الموديل</value>
   </data>
@@ -676,9 +652,6 @@
   </data>
   <data name="Mark read" xml:space="preserve">
     <value>تحديد كمقروءة</value>
-  </data>
-  <data name="Marking a request as &lt;strong&gt;Completed&lt;/strong&gt; hides the car from the website and rejects other pending offers for it." xml:space="preserve">
-    <value>عند تحديد الطلب على أنه &lt;strong&gt;مكتمل&lt;/strong&gt; تُخفى السيارة من الموقع وتُرفض العروض الأخرى المعلّقة عليها.</value>
   </data>
   <data name="Max" xml:space="preserve">
     <value>الأقصى</value>
@@ -823,12 +796,6 @@
   </data>
   <data name="nothing could be recognised" xml:space="preserve">
     <value>لم يتم التعرّف على أي شيء</value>
-  </data>
-  <data name="Offer" xml:space="preserve">
-    <value>السعر المعروض</value>
-  </data>
-  <data name="Offers" xml:space="preserve">
-    <value>العروض</value>
   </data>
   <data name="Only cars that pass our strict inspection make it to the site." xml:space="preserve">
     <value>لا تُعرض على الموقع إلا السيارات التي تجتاز فحصنا الصارم.</value>
@@ -1127,14 +1094,71 @@
   <data name="Send us a message" xml:space="preserve">
     <value>أرسل لنا رسالة</value>
   </data>
-  <data name="Send your offer and a sales advisor will contact you to arrange a test drive, financing and paperwork." xml:space="preserve">
-    <value>أرسل عرضك وسيتواصل معك أحد مستشاري المبيعات لترتيب تجربة القيادة والتمويل والأوراق اللازمة.</value>
-  </data>
   <data name="Sent {0}" xml:space="preserve">
     <value>أُرسل في {0}</value>
   </data>
   <data name="Short" xml:space="preserve">
     <value>مختصر</value>
+  </data>
+  <data name="You" xml:space="preserve">
+    <value>أنت</value>
+  </data>
+  <data name="Make admin" xml:space="preserve">
+    <value>جعله مسؤولاً</value>
+  </data>
+  <data name="Make customer" xml:space="preserve">
+    <value>جعله عميلاً</value>
+  </data>
+  <data name="Make {0} an administrator? They will get full access to the admin panel." xml:space="preserve">
+    <value>جعل {0} مسؤولاً؟ سيحصل على صلاحية كاملة للوحة التحكم.</value>
+  </data>
+  <data name="Make {0} a customer?" xml:space="preserve">
+    <value>جعل {0} عميلاً عادياً؟</value>
+  </data>
+  <data name="Delete {0}? Their rentals and purchase requests will also be removed." xml:space="preserve">
+    <value>حذف {0}؟ سيتم أيضاً حذف حجوزاته وطلبات الشراء الخاصة به.</value>
+  </data>
+  <data name="{0} is now an administrator." xml:space="preserve">
+    <value>أصبح {0} مسؤولاً الآن.</value>
+  </data>
+  <data name="{0} is now a customer." xml:space="preserve">
+    <value>أصبح {0} عميلاً الآن.</value>
+  </data>
+  <data name="User {0} has been deleted." xml:space="preserve">
+    <value>تم حذف المستخدم {0}.</value>
+  </data>
+  <data name="You cannot change your own role." xml:space="preserve">
+    <value>لا يمكنك تغيير دورك بنفسك.</value>
+  </data>
+  <data name="You cannot delete your own account." xml:space="preserve">
+    <value>لا يمكنك حذف حسابك بنفسك.</value>
+  </data>
+  <data name="The site needs at least one administrator." xml:space="preserve">
+    <value>يجب أن يبقى في الموقع مسؤول واحد على الأقل.</value>
+  </data>
+  <data name="Change Password" xml:space="preserve">
+    <value>تغيير كلمة المرور</value>
+  </data>
+  <data name="Current Password" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="Confirm New Password" xml:space="preserve">
+    <value>تأكيد كلمة المرور الجديدة</value>
+  </data>
+  <data name="Your password was changed." xml:space="preserve">
+    <value>تم تغيير كلمة المرور بنجاح.</value>
+  </data>
+  <data name="The price is set by the seller and cannot be changed." xml:space="preserve">
+    <value>السعر محدد من البائع ولا يمكن تعديله.</value>
+  </data>
+  <data name="Show password" xml:space="preserve">
+    <value>إظهار كلمة المرور</value>
+  </data>
+  <data name="Hide password" xml:space="preserve">
+    <value>إخفاء كلمة المرور</value>
   </data>
   <data name="Showing &lt;strong&gt;{0}&lt;/strong&gt; car" xml:space="preserve">
     <value>عرض &lt;strong&gt;{0}&lt;/strong&gt; سيارة</value>
@@ -1147,9 +1171,6 @@
   </data>
   <data name="Sign in" xml:space="preserve">
     <value>تسجيل الدخول</value>
-  </data>
-  <data name="Sign in to manage your rentals, follow your purchase offers and book your next ride in seconds." xml:space="preserve">
-    <value>سجّل الدخول لإدارة حجوزاتك ومتابعة عروض الشراء الخاصة بك وحجز سيارتك القادمة في ثوانٍ.</value>
   </data>
   <data name="Silver" xml:space="preserve">
     <value>فضي</value>
@@ -1514,12 +1535,6 @@
   <data name="Your next car is waiting." xml:space="preserve">
     <value>سيارتك القادمة بانتظارك.</value>
   </data>
-  <data name="Your Offer" xml:space="preserve">
-    <value>عرضك</value>
-  </data>
-  <data name="Your Offer ($)" xml:space="preserve">
-    <value>عرضك ($)</value>
-  </data>
   <data name="Your profile was updated." xml:space="preserve">
     <value>تم تحديث ملفك الشخصي.</value>
   </data>
@@ -1531,5 +1546,41 @@
   </data>
   <data name="Your trusted marketplace to buy quality pre-owned cars and rent the perfect ride for any trip." xml:space="preserve">
     <value>سوقك الموثوق لشراء سيارات مستعملة عالية الجودة واستئجار السيارة المناسبة لأي رحلة.</value>
+  </data>
+  <data name="Send a purchase request" xml:space="preserve">
+    <value>أرسل طلب شراء</value>
+  </data>
+  <data name="Send your request and a sales advisor will contact you to arrange a test drive, financing and paperwork." xml:space="preserve">
+    <value>أرسل طلبك وسيتواصل معك أحد مستشاري المبيعات لترتيب تجربة القيادة والتمويل والأوراق اللازمة.</value>
+  </data>
+  <data name="Buy Now" xml:space="preserve">
+    <value>اشترِ الآن</value>
+  </data>
+  <data name="Book or buy" xml:space="preserve">
+    <value>احجز أو اشترِ</value>
+  </data>
+  <data name="Browse our cars for sale and send a purchase request." xml:space="preserve">
+    <value>تصفح سياراتنا المعروضة للبيع وأرسل طلب شراء.</value>
+  </data>
+  <data name="Create a free account to book rentals, buy cars and track everything in one place." xml:space="preserve">
+    <value>أنشئ حساباً مجانياً لحجز السيارات وشرائها ومتابعة كل شيء في مكان واحد.</value>
+  </data>
+  <data name="Follow the status of your purchase requests." xml:space="preserve">
+    <value>تابع حالة طلبات الشراء الخاصة بك.</value>
+  </data>
+  <data name="Buy cars at clear, fixed prices" xml:space="preserve">
+    <value>اشترِ السيارات بأسعار واضحة وثابتة</value>
+  </data>
+  <data name="Marking a request as &lt;strong&gt;Completed&lt;/strong&gt; hides the car from the website and rejects other pending requests for it." xml:space="preserve">
+    <value>عند تحديد الطلب على أنه &lt;strong&gt;مكتمل&lt;/strong&gt; تُخفى السيارة من الموقع وتُرفض طلبات الشراء الأخرى المعلّقة عليها.</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="Purchases" xml:space="preserve">
+    <value>المشتريات</value>
+  </data>
+  <data name="Sign in to manage your rentals, follow your purchase requests and book your next ride in seconds." xml:space="preserve">
+    <value>سجّل الدخول لإدارة حجوزاتك ومتابعة طلبات الشراء الخاصة بك وحجز سيارتك القادمة في ثوانٍ.</value>
   </data>
 </root>

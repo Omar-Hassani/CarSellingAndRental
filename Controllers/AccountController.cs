@@ -134,5 +134,36 @@ public class AccountController : Controller
         return RedirectToAction(nameof(Profile));
     }
 
+    // Every signed-in user (customer or admin) changes only their OWN password:
+    // the account always comes from the sign-in cookie, never from a user id in the request,
+    // and the current password is required.
+    [Authorize, HttpGet]
+    public IActionResult ChangePassword() => View(new ChangePasswordViewModel());
+
+    [Authorize, HttpPost, ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+    {
+        if (!ModelState.IsValid) return View(model);
+
+        var user = await _userManager.GetUserAsync(User);
+        if (user is null) return Challenge();
+
+        var result = await _userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(string.Empty, error.Description);
+            return View(new ChangePasswordViewModel());
+        }
+
+        // Keeps this session signed in; other sessions of the account are signed out (security stamp changed).
+        await _signInManager.RefreshSignInAsync(user);
+        TempData["Success"] = _l["Your password was changed."].Value;
+
+        return await _userManager.IsInRoleAsync(user, DbSeeder.AdminRole)
+            ? RedirectToAction("Index", "Dashboard", new { area = "Admin" })
+            : RedirectToAction(nameof(Profile));
+    }
+
     public IActionResult AccessDenied() => View();
 }

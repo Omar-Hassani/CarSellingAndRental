@@ -6,7 +6,7 @@
 <section class="page-header">
     <div class="container position-relative">
         <h1>@L["My Purchase Requests"]</h1>
-        <p class="mb-0 text-white-50">@L["Follow the status of your offers."]</p>
+        <p class="mb-0 text-white-50">@L["Follow the status of your purchase requests."]</p>
     </div>
 </section>
 
@@ -17,7 +17,7 @@
             <div class="empty-state">
                 <i class="bi bi-bag-x"></i>
                 <h5 class="mt-3">@L["No purchase requests yet"]</h5>
-                <p class="text-muted">@L["Browse our cars for sale and make an offer."]</p>
+                <p class="text-muted">@L["Browse our cars for sale and send a purchase request."]</p>
                 <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-accent">@L["Browse Cars for Sale"]</a>
             </div>
         }
@@ -36,11 +36,11 @@
                         </div>
                         <div class="meta">
                             @L["Sent {0}", p.CreatedAt.ToLocalTime().LongDate()] <span class="mx-2">·</span>
-                            @L["Asking {0}", p.Car?.Price.Money() ?? ""] <span class="mx-2">·</span> @L["Request #{0}", p.Id]
+                            @L["Request #{0}", p.Id]
                         </div>
                     </div>
                     <div class="text-end">
-                        <div class="small text-muted">@L["Your Offer"]</div>
+                        <div class="small text-muted">@L["Price"]</div>
                         <div class="price">@p.OfferPrice.Money()</div>
                         @if (p.Status == PurchaseStatus.Pending)
                         {

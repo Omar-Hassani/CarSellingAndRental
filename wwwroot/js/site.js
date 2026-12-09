@@ -9,6 +9,18 @@ document.addEventListener('submit', e => {
     if (message && !window.confirm(message)) e.preventDefault();
 });
 
+// Show/hide password with the eye button on the sign-in and register pages.
+document.querySelectorAll('.password-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const input = btn.parentElement.querySelector('input');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+        btn.setAttribute('aria-label', show ? btn.dataset.hideLabel : btn.dataset.showLabel);
+        btn.setAttribute('aria-pressed', show);
+    });
+});
+
 // Live rental price calculation on the booking page.
 (function () {
     const form = document.getElementById('rental-form');

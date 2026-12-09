@@ -14,7 +14,7 @@ public class PurchaseRequest
     public string UserId { get; set; } = string.Empty;
     public ApplicationUser? User { get; set; }
 
-    [Column(TypeName = "decimal(18,2)"), Display(Name = "Your Offer")]
+    [Column(TypeName = "decimal(18,2)"), Display(Name = "Price")]
     public decimal OfferPrice { get; set; }
 
     [Required, Phone, StringLength(30)]
