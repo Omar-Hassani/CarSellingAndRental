@@ -91,7 +91,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -.01em; }
     padding: 6rem 0 8rem;
     background:
         linear-gradient(105deg, rgba(15, 23, 42, .95) 0%, rgba(15, 23, 42, .75) 50%, rgba(15, 23, 42, .35) 100%),
-        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1800&q=80') center/cover no-repeat,
+        url('/images/site/hero.jpg') center/cover no-repeat,
         var(--ink);
 }
 .hero-eyebrow {
@@ -269,7 +269,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: -.01em; }
     display: none; color: #fff; padding: 4rem; flex-direction: column; justify-content: flex-end;
     background:
         linear-gradient(0deg, rgba(15, 23, 42, .95), rgba(15, 23, 42, .3)),
-        url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1400&q=80') center/cover, var(--ink);
+        url('/images/site/auth.jpg') center/cover, var(--ink);
 }
 @media (min-width: 992px) { .auth-side { display: flex; } }
 .auth-form { display: flex; align-items: center; justify-content: center; padding: 3rem 1.25rem; }
