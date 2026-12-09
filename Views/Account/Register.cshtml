@@ -23,7 +23,7 @@
                     <label asp-for="FullName" class="form-label"></label>
                     <div class="input-icon">
                         <i class="bi bi-person"></i>
-                        <input asp-for="FullName" class="form-control" autocomplete="off" />
+                        <input asp-for="FullName" class="form-control" autocomplete="off" readonly data-no-autofill />
                     </div>
                     <span asp-validation-for="FullName"></span>
                 </div>
@@ -31,7 +31,7 @@
                     <label asp-for="Email" class="form-label"></label>
                     <div class="input-icon">
                         <i class="bi bi-envelope"></i>
-                        <input asp-for="Email" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" />
+                        <input asp-for="Email" class="form-control" autocomplete="off" readonly data-no-autofill autocapitalize="none" spellcheck="false" />
                     </div>
                     <span asp-validation-for="Email"></span>
                 </div>
@@ -39,7 +39,7 @@
                     <label asp-for="PhoneNumber" class="form-label"></label> <span class="text-muted small">@L["(optional)"]</span>
                     <div class="input-icon">
                         <i class="bi bi-telephone"></i>
-                        <input asp-for="PhoneNumber" class="form-control" autocomplete="off" />
+                        <input asp-for="PhoneNumber" class="form-control" autocomplete="off" readonly data-no-autofill />
                     </div>
                     <span asp-validation-for="PhoneNumber"></span>
                 </div>
@@ -47,7 +47,7 @@
                     <div class="col-md-6">
                         <label asp-for="Password" class="form-label"></label>
                         <div class="password-field">
-                            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                            <input asp-for="Password" class="form-control" autocomplete="new-password" readonly data-no-autofill />
                             <button type="button" class="password-toggle" aria-label="@L["Show password"]" data-show-label="@L["Show password"]" data-hide-label="@L["Hide password"]"><i class="bi bi-eye"></i></button>
                         </div>
                         <span asp-validation-for="Password"></span>
@@ -55,7 +55,7 @@
                     <div class="col-md-6">
                         <label asp-for="ConfirmPassword" class="form-label"></label>
                         <div class="password-field">
-                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                            <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" readonly data-no-autofill />
                             <button type="button" class="password-toggle" aria-label="@L["Show password"]" data-show-label="@L["Show password"]" data-hide-label="@L["Hide password"]"><i class="bi bi-eye"></i></button>
                         </div>
                         <span asp-validation-for="ConfirmPassword"></span>

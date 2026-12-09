@@ -20,7 +20,7 @@
                     <label asp-for="Email" class="form-label"></label>
                     <div class="input-icon">
                         <i class="bi bi-envelope"></i>
-                        <input asp-for="Email" class="form-control" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="you@example.com" />
+                        <input asp-for="Email" class="form-control" autocomplete="off" readonly data-no-autofill autocapitalize="none" spellcheck="false" placeholder="you@example.com" />
                     </div>
                     <span asp-validation-for="Email"></span>
                 </div>
@@ -28,7 +28,7 @@
                     <label asp-for="Password" class="form-label"></label>
                     <div class="input-icon password-field">
                         <i class="bi bi-lock"></i>
-                        <input asp-for="Password" class="form-control" autocomplete="new-password" placeholder="••••••••" />
+                        <input asp-for="Password" class="form-control" autocomplete="new-password" readonly data-no-autofill placeholder="••••••••" />
                         <button type="button" class="password-toggle" aria-label="@L["Show password"]" data-show-label="@L["Show password"]" data-hide-label="@L["Hide password"]"><i class="bi bi-eye"></i></button>
                     </div>
                     <span asp-validation-for="Password"></span>

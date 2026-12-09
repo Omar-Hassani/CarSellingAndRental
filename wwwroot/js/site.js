@@ -21,6 +21,14 @@ document.querySelectorAll('.password-toggle').forEach(btn => {
     });
 });
 
+// Sign-in / register: stop the browser suggesting saved names, e-mails and passwords.
+// Chrome and Edge ignore autocomplete="off" for these fields, but they never fill or suggest
+// into a read-only field. So the fields start read-only (in the markup, before any autofill runs)
+// and become editable as soon as the user focuses them.
+document.querySelectorAll('input[data-no-autofill]').forEach(input => {
+    input.addEventListener('focus', () => input.removeAttribute('readonly'), { once: true });
+});
+
 // Live rental price calculation on the booking page.
 (function () {
     const form = document.getElementById('rental-form');
