@@ -88,6 +88,11 @@ public class CarsController : Controller
                 throw new SmartSearchUnavailableException("Too many AI searches from this visitor.");
             f = await parser.ParseAsync(text, context, ct);
         }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            // The visitor left before the AI finished: nobody is waiting for the results.
+            return new EmptyResult();
+        }
         catch (SmartSearchUnavailableException ex)
         {
             // Without the AI the keyword rules still understand most searches.

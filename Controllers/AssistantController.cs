@@ -52,6 +52,12 @@ public partial class AssistantController : Controller
             var result = await _assistant.AskAsync(ConversationId(), message, ct);
             return Ok(new { reply = result.Text, cars = await CarCardsAsync(result), reset = result.ConversationReset });
         }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            // The browser left (page refreshed, closed or navigated away) before the answer was ready:
+            // nobody is waiting for a reply, so end quietly instead of surfacing an unhandled exception.
+            return new EmptyResult();
+        }
         catch (AssistantUnavailableException ex)
         {
             _logger.LogWarning(ex, "Assistant engine {Engine} unavailable", _assistant.DisplayName);
