@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using Anthropic.Exceptions;
 using CarSellingAndRental.Data;
 using CarSellingAndRental.Helpers;
 using CarSellingAndRental.Services.Assistant;
@@ -63,21 +62,6 @@ public partial class AssistantController : Controller
             _logger.LogWarning(ex, "Assistant engine {Engine} unavailable", _assistant.DisplayName);
             return StatusCode(503, new { error = ex.Message });
         }
-        catch (AnthropicUnauthorizedException ex)
-        {
-            _logger.LogError(ex, "Anthropic API key was rejected");
-            return StatusCode(503, new { error = _l["The AI assistant is misconfigured (invalid API key)."].Value });
-        }
-        catch (Exception ex) when (ex is AnthropicRateLimitException or AnthropicOverloadedException or Anthropic5xxException or AnthropicIOException)
-        {
-            _logger.LogWarning(ex, "Anthropic API temporarily unavailable");
-            return StatusCode(503, new { error = _l["The assistant is busy right now. Please try again in a moment."].Value });
-        }
-        catch (AnthropicException ex)
-        {
-            _logger.LogError(ex, "Anthropic API request failed");
-            return StatusCode(502, new { error = _l["Something went wrong with the assistant. Please try again."].Value });
-        }
     }
 
     [HttpPost, ValidateAntiForgeryToken]
@@ -98,7 +82,7 @@ public partial class AssistantController : Controller
             .Distinct()
             .Take(4)
             .ToList();
-        if (linked.Count == 0) return [];
+        if (linked.Count == 0) return Array.Empty<object>();
 
         var cars = await _db.Cars.Where(c => linked.Contains(c.Id)).ToListAsync();
         return linked

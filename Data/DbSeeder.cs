@@ -21,6 +21,7 @@ public static class DbSeeder
 
         CopyDemoDatabaseIfMissing(db, env);
         await db.Database.EnsureCreatedAsync();
+        if (db.Database.IsSqlite()) await SchemaUpdater.AddMissingTablesAsync(db);
 
         foreach (var role in new[] { AdminRole, CustomerRole })
         {
@@ -64,7 +65,7 @@ public static class DbSeeder
     }
 
     private static IEnumerable<Car> SampleCars() =>
-    [
+    new Car[] {
         new() { Make = "Toyota", Model = "Camry", Year = 2023, ListingType = ListingType.Both, Price = 27500, DailyRate = 55, Mileage = 12000, FuelType = FuelType.Hybrid, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "Silver", IsFeatured = true,
             ImageUrl = "/images/cars/toyota-camry.jpg",
             Description = "Reliable and fuel-efficient hybrid sedan with adaptive cruise control, lane assist, Apple CarPlay and a spacious cabin. One owner, full service history." },
@@ -172,6 +173,18 @@ public static class DbSeeder
             Description = "Premium 7-seat SUV with quattro all-wheel drive, virtual cockpit plus and matrix LED headlights." },
         new() { Make = "BMW", Model = "3 Series", Year = 2023, ListingType = ListingType.Both, Price = 41500, DailyRate = 90, Mileage = 15000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "Grey",
             ImageUrl = "/images/cars/bmw-3-series.jpg",
-            Description = "The definitive sports sedan. Curved display, M Sport package and superb rear-wheel-drive dynamics." }
-    ];
+            Description = "The definitive sports sedan. Curved display, M Sport package and superb rear-wheel-drive dynamics." },
+        new() { Make = "Toyota", Model = "RAV4", Year = 2023, ListingType = ListingType.Both, Price = 33900, DailyRate = 70, Mileage = 14000, FuelType = FuelType.Hybrid, Transmission = TransmissionType.Automatic, BodyType = BodyType.SUV, Seats = 5, Color = "Grey",
+            ImageUrl = "/images/cars/toyota-rav4.jpg",
+            Description = "Plug-in hybrid SUV with all-wheel drive, up to 75 km of electric-only range and Toyota Safety Sense." },
+        new() { Make = "Hyundai", Model = "Accent", Year = 2019, ListingType = ListingType.Rent, DailyRate = 30, Mileage = 48000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.Sedan, Seats = 5, Color = "Black",
+            ImageUrl = "/images/cars/hyundai-accent.jpg",
+            Description = "Economical compact sedan for city driving: low fuel use, easy parking and a roomy boot." },
+        new() { Make = "Kia", Model = "Sorento", Year = 2021, ListingType = ListingType.Sale, Price = 29900, Mileage = 36000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.SUV, Seats = 7, Color = "Red",
+            ImageUrl = "/images/cars/kia-sorento.jpg",
+            Description = "Seven-seat family SUV with a 10.25\" touchscreen, smart cruise control and a spacious third row." },
+        new() { Make = "Toyota", Model = "Land Cruiser Prado", Year = 2025, ListingType = ListingType.Sale, Price = 72500, Mileage = 2000, FuelType = FuelType.Petrol, Transmission = TransmissionType.Automatic, BodyType = BodyType.SUV, Seats = 7, Color = "White",
+            ImageUrl = "/images/cars/toyota-prado.jpg",
+            Description = "New-generation Prado 250 with a 2.4 turbo engine, full-time 4WD and a rugged, modern design." }
+    };
 }

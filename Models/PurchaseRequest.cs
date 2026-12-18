@@ -26,4 +26,7 @@ public class PurchaseRequest
     public PurchaseStatus Status { get; set; } = PurchaseStatus.Pending;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    /// <summary>The deposit paid with the request (null for requests sent before online payment existed).</summary>
+    public Payment? Payment { get; set; }
 }

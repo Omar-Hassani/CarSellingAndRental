@@ -30,6 +30,9 @@ public class Rental
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    /// <summary>The deposit paid with the booking (null for bookings made before online payment existed).</summary>
+    public RentalPayment? Payment { get; set; }
+
     [NotMapped]
     public int Days => Math.Max(1, (EndDate.Date - StartDate.Date).Days);
 }

@@ -4,9 +4,21 @@ using System.Text.Json.Nodes;
 namespace CarSellingAndRental.Services.AdminAi;
 
 /// <summary>Recognises cars in photos with a free local vision model through Ollama (default Qwen 2.5 VL 3B).</summary>
-public class OllamaPhotoAnalyzer(HttpClient http, IConfiguration config, ILogger<OllamaPhotoAnalyzer> logger) : IPhotoAnalyzer
+public class OllamaPhotoAnalyzer : IPhotoAnalyzer
 {
-    private readonly string _model = config["Ollama:VisionModel"] ?? "qwen2.5vl:3b";
+    private readonly HttpClient http;
+    private readonly IConfiguration config;
+    private readonly ILogger<OllamaPhotoAnalyzer> logger;
+
+    public OllamaPhotoAnalyzer(HttpClient http, IConfiguration config, ILogger<OllamaPhotoAnalyzer> logger)
+    {
+        this.http = http;
+        this.config = config;
+        this.logger = logger;
+        _model = config["Ollama:VisionModel"] ?? "qwen2.5vl:3b";
+    }
+
+    private readonly string _model;
 
     public async Task<PhotoFacts> AnalyzeAsync(byte[] image, string mediaType, IReadOnlyList<string> knownMakes, CancellationToken ct)
     {
@@ -22,7 +34,7 @@ public class OllamaPhotoAnalyzer(HttpClient http, IConfiguration config, ILogger
                 ["images"] = new JsonArray(Convert.ToBase64String(image)),
             }),
             ["format"] = PhotoRules.Schema(knownMakes),
-            ["options"] = new JsonObject { ["temperature"] = 0 },
+            ["options"] = OllamaSettings.Options(config, 0, numCtx: null),
         };
 
         HttpResponseMessage response;

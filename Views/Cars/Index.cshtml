@@ -13,7 +13,7 @@
     string PageUrl(int page) => Url.Action("Index", new
     {
         q = Model.Q, make = Model.Make, type = Model.Type, body = Model.Body, fuel = Model.Fuel,
-        transmission = Model.Transmission, minSeats = Model.MinSeats, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice,
+        transmission = Model.Transmission, minSeats = Model.MinSeats, color = Model.Color, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice,
         sort = Model.Sort, ai = Model.Ai, page
     })!;
 
@@ -28,10 +28,22 @@
     if (Model.Fuel is not null) aiChips.Add(L.For(Model.Fuel.Value));
     if (Model.Transmission is not null) aiChips.Add(L.For(Model.Transmission.Value));
     if (Model.MinSeats is not null) aiChips.Add(L["{0}+ seats", Model.MinSeats].Value);
+    if (Model.Color is not null) aiChips.Add(L["Color: {0}", L[Model.Color].Value].Value);
     if (Model.MinPrice is not null) aiChips.Add((perDay ? L["from {0}/day", Model.MinPrice.Money()] : L["from {0}", Model.MinPrice.Money()]).Value);
     if (Model.MaxPrice is not null) aiChips.Add((perDay ? L["up to {0}/day", Model.MaxPrice.Money()] : L["up to {0}", Model.MaxPrice.Money()]).Value);
     var sortNames = new Dictionary<string, string> { ["price_asc"] = L["Cheapest first"].Value, ["price_desc"] = L["Most expensive first"].Value, ["year"] = L["Newest models first"].Value, ["mileage"] = L["Lowest mileage first"].Value };
     if (sortNames.TryGetValue(Model.Sort, out var sortName)) aiChips.Add(sortName);
+
+    // When nothing matches a color, say plainly that this car isn't available in that color
+    // ("لا توجد لدينا BMW باللون الأحمر حالياً") and offer the same search without the color.
+    var carName = Model.Q is not null ? (Model.Make is not null && !Model.Q.StartsWith(Model.Make, StringComparison.OrdinalIgnoreCase) ? $"{Model.Make} {Model.Q}" : Model.Q)
+        : Model.Make ?? L["any car"].Value;
+    var withoutColorUrl = Url.Action("Index", new
+    {
+        q = Model.Q, make = Model.Make, type = Model.Type, body = Model.Body, fuel = Model.Fuel,
+        transmission = Model.Transmission, minSeats = Model.MinSeats, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice,
+        sort = Model.Sort, ai = Model.Ai
+    });
 }
 
 <section class="page-header">
@@ -106,6 +118,15 @@
                         @foreach (var s in new[] { 4, 5, 7, 8 })
                         {
                             <option value="@s" selected="@(s == Model.MinSeats)">@L["{0}+ seats", s]</option>
+                        }
+                    </select>
+
+                    <h6>@L["Color"]</h6>
+                    <select name="color" class="form-select">
+                        <option value="">@L["Any"]</option>
+                        @foreach (var c in CarSellingAndRental.Services.SmartSearch.CarColors.Names)
+                        {
+                            <option value="@c" selected="@(c == Model.Color)">@L[c]</option>
                         }
                     </select>
 
@@ -196,9 +217,18 @@
                 {
                     <div class="empty-state">
                         <i class="bi bi-search"></i>
-                        <h5 class="mt-3">@L["No cars match your filters"]</h5>
-                        <p class="text-muted">@L["Try widening your search or resetting the filters."]</p>
-                        <a asp-action="Index" class="btn btn-accent">@L["Reset filters"]</a>
+                        @if (Model.Color is not null)
+                        {
+                            <h5 class="mt-3"><bdi>@L["Sorry, we don't have {0} in {1} right now.", carName, L[Model.Color].Value]</bdi></h5>
+                            <p class="text-muted">@L["You can see the same search in other colors."]</p>
+                            <a href="@withoutColorUrl" class="btn btn-accent">@L["Show other colors"]</a>
+                        }
+                        else
+                        {
+                            <h5 class="mt-3">@L["No cars match your filters"]</h5>
+                            <p class="text-muted">@L["Try widening your search or resetting the filters."]</p>
+                            <a asp-action="Index" class="btn btn-accent">@L["Reset filters"]</a>
+                        }
                     </div>
                 }
             </div>

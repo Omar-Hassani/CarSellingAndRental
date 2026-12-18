@@ -15,6 +15,7 @@ public enum TransmissionType { Automatic, Manual }
 
 public enum BodyType { Sedan, SUV, Hatchback, Coupe, Convertible, Pickup, Van }
 
-public enum RentalStatus { Pending, Confirmed, Completed, Cancelled }
+// Completed = the customer picked up the car and paid the rest (final). Rejected = declined by the admin; Cancelled = by the customer or because the car was sold.
+public enum RentalStatus { Pending, Confirmed, Completed, Cancelled, Rejected }
 
-public enum PurchaseStatus { Pending, Accepted, Rejected, Completed }
+public enum PurchaseStatus { Pending, Accepted, Rejected, Completed, Withdrawn }

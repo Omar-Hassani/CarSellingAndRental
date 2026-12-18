@@ -40,6 +40,13 @@ public class CarsController : Controller
         if (filter.Fuel.HasValue) query = query.Where(c => c.FuelType == filter.Fuel);
         if (filter.Transmission.HasValue) query = query.Where(c => c.Transmission == filter.Transmission);
         if (filter.MinSeats.HasValue) query = query.Where(c => c.Seats >= filter.MinSeats);
+        // Only the asked color: "White" also matches cars saved as "white", "Pearl" or "أبيض".
+        if (!string.IsNullOrWhiteSpace(filter.Color))
+        {
+            filter.Color = CarColors.Canonical(filter.Color) ?? filter.Color.Trim();
+            var spellings = CarColors.StoredSpellings(filter.Color);
+            query = query.Where(c => c.Color != null && spellings.Contains(c.Color.Trim().ToLower()));
+        }
 
         // Price filters apply to the daily rate when browsing rentals, otherwise the sale price.
         var byRate = filter.Type == ListingType.Rent;
@@ -104,7 +111,7 @@ public class CarsController : Controller
         return RedirectToAction(nameof(Index), new
         {
             ai = f.Ai, aiFailed = f.AiFailed ? true : (bool?)null, q = f.Q, make = f.Make, type = f.Type, body = f.Body, fuel = f.Fuel,
-            transmission = f.Transmission, minSeats = f.MinSeats, minPrice = f.MinPrice, maxPrice = f.MaxPrice, sort = f.Sort,
+            transmission = f.Transmission, minSeats = f.MinSeats, color = f.Color, minPrice = f.MinPrice, maxPrice = f.MaxPrice, sort = f.Sort,
         });
     }
 

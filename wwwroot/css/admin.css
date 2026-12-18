@@ -103,3 +103,12 @@ a.kpi:hover { box-shadow: var(--shadow); color: inherit; }
 .ai-comparables li { display: flex; flex-direction: column; padding: .35rem 0; border-top: 1px dashed #fdba74; }
 .ai-comparables li span { color: #475569; }
 .ai-filled { border-color: #fb923c !important; background: #fff7ed !important; box-shadow: 0 0 0 3px rgba(249, 115, 22, .12); }
+
+/* ---------- Purchase request actions: equal, single-line buttons stacked in a fixed column ---------- */
+.actions-col { width: 150px; }
+.purchase-actions { display: grid; gap: .4rem; width: max-content; min-width: 136px; }
+.purchase-actions form { margin: 0; }
+.purchase-actions .btn { width: 100%; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .4rem .6rem; font-weight: 600; border-radius: 8px; line-height: 1.2; }
+.purchase-actions .btn i { font-size: .95em; }
+.purchase-actions .action-note { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; padding: .4rem .75rem; border-radius: 8px; font-size: .875rem; color: var(--muted); }
+.purchase-actions .action-note.sold { background: #dcfce7; color: #15803d; font-weight: 600; white-space: nowrap; }

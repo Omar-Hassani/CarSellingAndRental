@@ -39,6 +39,14 @@
                             <span class="mx-2">·</span>@(r.Days == 1 ? L["1 day"] : L["{0} days", r.Days])
                             <span class="mx-2">·</span>@L["Booking #{0}", r.Id]
                         </div>
+                        @if (r.Payment is { } pay)
+                        {
+                            <div class="meta mt-1">
+                                <i class="bi bi-credit-card me-1"></i>@L["Deposit {0}", pay.Amount.Money()]
+                                <span class="badge @pay.Status.BadgeClass() ms-1">@L[pay.Status.Label()]</span>
+                                <span class="mx-1">·</span><bdi>@pay.CardBrand •••• @pay.CardLast4</bdi>
+                            </div>
+                        }
                         @if (!string.IsNullOrEmpty(r.Notes))
                         {
                             <div class="meta mt-1"><i class="bi bi-chat-left-text me-1"></i>@r.Notes</div>
@@ -46,9 +54,13 @@
                     </div>
                     <div class="text-end">
                         <div class="price">@r.TotalPrice.Money()</div>
-                        @if (r.Status is RentalStatus.Pending or RentalStatus.Confirmed && r.StartDate > DateTime.Today)
+                        @if (r.Payment is not null)
                         {
-                            <form asp-action="Cancel" asp-route-id="@r.Id" method="post" data-confirm="@L["Cancel this booking?"]" class="mt-2">
+                            <a asp-action="Receipt" asp-route-id="@r.Id" class="btn btn-sm btn-light rounded-pill px-3 mt-2"><i class="bi bi-receipt me-1"></i>@L["Receipt"]</a>
+                        }
+                        @if (r.Status == RentalStatus.Pending)
+                        {
+                            <form asp-action="Cancel" asp-route-id="@r.Id" method="post" data-confirm="@(r.Payment is null ? L["Cancel this booking?"] : L["Cancel this booking? The deposit hold on your card will be released."])" class="mt-2">
                                 <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">@L["Cancel"]</button>
                             </form>
                         }

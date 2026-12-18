@@ -12,6 +12,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Rental> Rentals => Set<Rental>();
     public DbSet<PurchaseRequest> PurchaseRequests => Set<PurchaseRequest>();
     public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
+    public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<RentalPayment> RentalPayments => Set<RentalPayment>();
+    public DbSet<Notification> Notifications => Set<Notification>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
     {
@@ -47,6 +50,37 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             e.Property(p => p.Status).HasConversion<string>();
             e.HasOne(p => p.Car).WithMany(c => c.PurchaseRequests).HasForeignKey(p => p.CarId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne(p => p.User).WithMany().HasForeignKey(p => p.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Payment>(e =>
+        {
+            e.Property(p => p.Status).HasConversion<string>();
+            e.Property(p => p.TransactionId).HasMaxLength(40);
+            e.Property(p => p.CardBrand).HasMaxLength(20);
+            e.Property(p => p.CardLast4).HasMaxLength(4);
+            e.Property(p => p.CardHolder).HasMaxLength(100);
+            e.HasOne(p => p.PurchaseRequest).WithOne(r => r.Payment).HasForeignKey<Payment>(p => p.PurchaseRequestId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(p => p.TransactionId).IsUnique();
+        });
+
+        builder.Entity<RentalPayment>(e =>
+        {
+            e.Property(p => p.Status).HasConversion<string>();
+            e.Property(p => p.TransactionId).HasMaxLength(40);
+            e.Property(p => p.CardBrand).HasMaxLength(20);
+            e.Property(p => p.CardLast4).HasMaxLength(4);
+            e.Property(p => p.CardHolder).HasMaxLength(100);
+            e.HasOne(p => p.Rental).WithOne(r => r.Payment).HasForeignKey<RentalPayment>(p => p.RentalId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(p => p.TransactionId).IsUnique();
+        });
+
+        builder.Entity<Notification>(e =>
+        {
+            e.Property(n => n.Key).HasMaxLength(300);
+            e.Property(n => n.Icon).HasMaxLength(40);
+            e.Property(n => n.Link).HasMaxLength(300);
+            e.HasOne(n => n.User).WithMany().HasForeignKey(n => n.UserId).OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(n => new { n.UserId, n.IsRead });
         });
     }
 }

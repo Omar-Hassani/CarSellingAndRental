@@ -17,7 +17,10 @@ public interface ICarDescriptionWriter
     Task<DescriptionResult> WriteAsync(CarFacts facts, CancellationToken ct);
 }
 
-public class AdminAiUnavailableException(string message, Exception? inner = null) : Exception(message, inner);
+public class AdminAiUnavailableException : Exception
+{
+    public AdminAiUnavailableException(string message, Exception? inner = null) : base(message, inner) { }
+}
 
 /// <summary>
 /// The prompt and the fact check shared by every engine. Small models like to "improve" a listing with a sunroof
@@ -29,11 +32,11 @@ public static partial class DescriptionRules
 
     // Equipment and history claims that are only allowed if the admin typed them (the form has no such fields).
     private static readonly string[] RiskyClaims =
-    [
+    new[] {
         "sunroof", "moonroof", "panoramic", "leather", "navigation", "gps", "heated", "ventilated", "camera", "sensors",
         "bluetooth", "carplay", "android auto", "cruise control", "keyless", "warranty", "one owner", "single owner",
         "first owner", "accident", "never been", "garage kept", "showroom", "mint", "brand new", "service history", "upgraded",
-    ];
+    };
 
     public static string Prompt(CarFacts f)
     {

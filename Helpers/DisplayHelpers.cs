@@ -15,6 +15,7 @@ public static class DisplayHelpers
         RentalStatus.Pending => "badge-soft-warning",
         RentalStatus.Confirmed => "badge-soft-success",
         RentalStatus.Completed => "badge-soft-info",
+        RentalStatus.Cancelled => "badge-soft-muted",
         _ => "badge-soft-danger"
     };
 
@@ -23,7 +24,24 @@ public static class DisplayHelpers
         PurchaseStatus.Pending => "badge-soft-warning",
         PurchaseStatus.Accepted => "badge-soft-success",
         PurchaseStatus.Completed => "badge-soft-info",
+        PurchaseStatus.Withdrawn => "badge-soft-muted",
         _ => "badge-soft-danger"
+    };
+
+    public static string BadgeClass(this PaymentStatus status) => status switch
+    {
+        PaymentStatus.Authorized => "badge-soft-warning",
+        PaymentStatus.Captured => "badge-soft-success",
+        _ => "badge-soft-info"
+    };
+
+    /// <summary>The words shown for a deposit's state (also the translation key).</summary>
+    public static string Label(this PaymentStatus status) => status switch
+    {
+        PaymentStatus.Authorized => "Held on card",
+        PaymentStatus.Captured => "Charged",
+        PaymentStatus.Voided => "Released",
+        _ => "Refunded"
     };
 
     public static string FuelIcon(this FuelType fuel) => fuel switch

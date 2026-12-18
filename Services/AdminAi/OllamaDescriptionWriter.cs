@@ -1,12 +1,25 @@
+using CarSellingAndRental.Helpers;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 
 namespace CarSellingAndRental.Services.AdminAi;
 
 /// <summary>Writes descriptions with the free local model through Ollama, rewriting them if the fact check fails.</summary>
-public class OllamaDescriptionWriter(HttpClient http, IConfiguration config, ILogger<OllamaDescriptionWriter> logger) : ICarDescriptionWriter
+public class OllamaDescriptionWriter : ICarDescriptionWriter
 {
-    private readonly string _model = config["Ollama:Model"] ?? "qwen2.5:3b";
+    private readonly HttpClient http;
+    private readonly IConfiguration config;
+    private readonly ILogger<OllamaDescriptionWriter> logger;
+
+    public OllamaDescriptionWriter(HttpClient http, IConfiguration config, ILogger<OllamaDescriptionWriter> logger)
+    {
+        this.http = http;
+        this.config = config;
+        this.logger = logger;
+        _model = config["Ollama:Model"] ?? "qwen2.5:3b";
+    }
+
+    private readonly string _model;
 
     public async Task<DescriptionResult> WriteAsync(CarFacts facts, CancellationToken ct)
     {
@@ -37,7 +50,7 @@ public class OllamaDescriptionWriter(HttpClient http, IConfiguration config, ILo
             ["stream"] = false,
             ["keep_alive"] = "30m",
             ["messages"] = messages.DeepClone(),
-            ["options"] = new JsonObject { ["temperature"] = 0.6, ["num_ctx"] = 8192 },
+            ["options"] = OllamaSettings.Options(config, 0.6),
         };
 
         HttpResponseMessage response;

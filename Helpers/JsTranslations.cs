@@ -9,7 +9,7 @@ namespace CarSellingAndRental.Helpers;
 public static class JsTranslations
 {
     public static readonly string[] Keys =
-    [
+    new[] {
         // Shared
         "Something went wrong. Please try again.",
 
@@ -47,7 +47,7 @@ public static class JsTranslations
         "Filled from the photo ({0} confidence) - please check before saving:",
         "nothing could be recognised",
         "Undo",
-    ];
+    };
 
     public static Dictionary<string, string> For(IStringLocalizer localizer) =>
         Keys.Distinct().ToDictionary(k => k, k => localizer[k].Value);

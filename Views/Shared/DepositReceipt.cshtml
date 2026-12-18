@@ -1,0 +1,79 @@
+@model DepositReceiptViewModel
+@* The deposit receipt of a purchase request or a rental booking. *@
+@{
+    var pay = Model.Payment;
+    ViewData["Title"] = L["Deposit receipt"].Value;
+}
+
+<section class="page-header no-print">
+    <div class="container position-relative">
+        <h1>@L["Deposit receipt"]</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="@Model.BackController" asp-action="Index">@Model.BackLabel</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Reference</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container" style="max-width: 760px">
+        <div class="receipt">
+            <div class="receipt-head">
+                <div class="brand"><span class="brand-icon"><i class="bi bi-car-front-fill"></i></span> Car<span>Hub</span></div>
+                <div class="text-end">
+                    <div class="receipt-title">@L["Deposit receipt"]</div>
+                    <div class="text-muted small" dir="ltr">@pay.TransactionId</div>
+                </div>
+            </div>
+
+            <div class="receipt-status">
+                <span class="badge @pay.Status.BadgeClass() fs-6">@L[pay.Status.Label()]</span>
+                <span class="text-muted small">
+                    @switch (pay.Status)
+                    {
+                        case PaymentStatus.Authorized: @L["The deposit is held on your card and will only be charged if your request is accepted."] break;
+                        case PaymentStatus.Captured: @L["The deposit was charged when your request was accepted."] break;
+                        case PaymentStatus.Voided: @L["The hold was released: nothing was charged to your card."] break;
+                        default: @L["The deposit was refunded to your card."] break;
+                    }
+                </span>
+            </div>
+
+            <dl class="receipt-rows">
+                <dt>@L["Transaction number"]</dt><dd dir="ltr">@pay.TransactionId</dd>
+                <dt>@L["Request"]</dt><dd>@Model.Reference · <span class="badge @Model.StatusBadge">@Model.StatusText</span></dd>
+                <dt>@L["Date"]</dt><dd>@pay.CreatedAt.ToLocalTime().LongDate() · @pay.CreatedAt.ToLocalTime().ToString("HH:mm")</dd>
+                @if (pay.CapturedAt is { } captured)
+                {
+                    <dt>@L["Charged on"]</dt><dd>@captured.ToLocalTime().LongDate() · @captured.ToLocalTime().ToString("HH:mm")</dd>
+                }
+                @if (pay.ReleasedAt is { } released)
+                {
+                    <dt>@(pay.Status == PaymentStatus.Refunded ? L["Refunded on"] : L["Released on"])</dt><dd>@released.ToLocalTime().LongDate() · @released.ToLocalTime().ToString("HH:mm")</dd>
+                }
+                <dt>@L["Customer"]</dt><dd>@Model.CustomerName <span class="text-muted">(@Model.CustomerEmail)</span></dd>
+                <dt>@L["Card"]</dt><dd dir="ltr" class="text-start">@pay.CardBrand •••• •••• •••• @pay.CardLast4 · @pay.CardHolder</dd>
+                <dt>@L["Car"]</dt><dd><bdi>@Model.CarTitle</bdi></dd>
+                @foreach (var (label, value) in Model.ExtraRows)
+                {
+                    <dt>@label</dt><dd>@value</dd>
+                }
+            </dl>
+
+            <div class="receipt-totals">
+                <div class="row-line"><span>@Model.PriceLabel</span><span>@Model.Price.Money()</span></div>
+                <div class="row-line total"><span>@L["Deposit (10%)"]</span><span>@pay.Amount.Money()</span></div>
+                <div class="row-line"><span class="text-muted">@Model.RestLabel</span><span class="text-muted">@((Model.Price - pay.Amount).Money())</span></div>
+            </div>
+
+            <p class="small text-muted mb-0 mt-3">@L["Issued by the CarHub demo payment gateway: no real money was moved."]</p>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-center mt-4 no-print">
+            <button type="button" class="btn btn-accent" onclick="window.print()"><i class="bi bi-printer me-2"></i>@L["Print receipt"]</button>
+            <a asp-controller="@Model.BackController" asp-action="Index" class="btn btn-light">@Model.BackLabel</a>
+        </div>
+    </div>
+</section>

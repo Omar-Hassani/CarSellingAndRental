@@ -12,21 +12,24 @@
     }
 </div>
 
-<div class="alert alert-info border-0 small"><i class="bi bi-info-circle me-1"></i>@H["Marking a request as <strong>Completed</strong> hides the car from the website and rejects other pending requests for it."]</div>
+<div class="alert alert-info border-0 small">
+    <i class="bi bi-info-circle me-1"></i>@H["<strong>Accepting</strong> a request charges its 10% deposit, hides the car from the website, closes the other requests for it (their holds are released) and cancels its upcoming rental bookings. <strong>Declining</strong> releases the hold; <strong>cancelling an approval</strong> refunds the deposit and shows the car again."]
+</div>
 
 <div class="panel">
     <div class="table-responsive">
-        <table class="table table-hover">
+        <table class="table table-hover align-middle">
             <thead>
-                <tr><th>#</th><th>@L["Car"]</th><th>@L["Customer"]</th><th>@L["Price"]</th><th>@L["Date"]</th><th>@L["Status"]</th><th>@L["Update"]</th></tr>
+                <tr><th>#</th><th>@L["Car"]</th><th>@L["Customer"]</th><th>@L["Price"]</th><th>@L["Deposit"]</th><th>@L["Status"]</th><th class="actions-col">@L["Actions"]</th></tr>
             </thead>
             <tbody>
                 @foreach (var p in Model)
                 {
-                    <tr>
+                    <tr id="request-@p.Id">
                         <td class="text-muted">@p.Id</td>
                         <td>
                             <div class="fw-semibold"><bdi>@p.Car?.Title</bdi></div>
+                            <div class="small text-muted text-nowrap"><i class="bi bi-calendar3 me-1"></i>@p.CreatedAt.ToLocalTime().LongDate()</div>
                             @if (!string.IsNullOrEmpty(p.Message))
                             {
                                 <div class="small text-muted" title="@p.Message"><i class="bi bi-chat-left-text me-1"></i>@(p.Message.Length > 40 ? p.Message[..40] + "…" : p.Message)</div>
@@ -34,23 +37,56 @@
                         </td>
                         <td>
                             <div>@p.User?.FullName</div>
-                            <div class="small text-muted">@p.User?.Email · @p.Phone</div>
+                            <div class="small text-muted text-break">@p.User?.Email</div>
+                            <div class="small text-muted"><bdi dir="ltr">@p.Phone</bdi></div>
                         </td>
+                        <td class="text-nowrap fw-semibold">@p.OfferPrice.Money()</td>
                         <td class="text-nowrap">
-                            <div class="fw-semibold">@p.OfferPrice.Money()</div>
+                            @if (p.Payment is { } pay)
+                            {
+                                <div class="fw-semibold">@pay.Amount.Money()</div>
+                                <span class="badge @pay.Status.BadgeClass()">@L[pay.Status.Label()]</span>
+                                <div class="small text-muted mt-1"><bdi>@pay.CardBrand •••• @pay.CardLast4</bdi>
+                                    · <a asp-area="" asp-controller="Purchases" asp-action="Receipt" asp-route-id="@p.Id">@L["Receipt"]</a></div>
+                            }
+                            else
+                            {
+                                <span class="small text-muted">@L["No online payment"]</span>
+                            }
                         </td>
-                        <td class="small text-muted text-nowrap">@p.CreatedAt.ToLocalTime().LongDate()</td>
                         <td><span class="badge @p.Status.BadgeClass()">@L.For(p.Status)</span></td>
                         <td>
-                            <form asp-action="UpdateStatus" asp-route-id="@p.Id" method="post" class="d-flex gap-1">
-                                <select name="status" class="form-select form-select-sm status-select" aria-label="@L["Status"]">
-                                    @foreach (var s in Enum.GetValues<PurchaseStatus>())
-                                    {
-                                        <option value="@s" selected="@(s == p.Status)">@L.For(s)</option>
-                                    }
-                                </select>
-                                <button type="submit" class="btn btn-sm btn-ink" title="@L["Update"]"><i class="bi bi-check2"></i></button>
-                            </form>
+                            <div class="purchase-actions">
+                                @switch (p.Status)
+                                {
+                                    case PurchaseStatus.Pending:
+                                        <form asp-action="UpdateStatus" asp-route-id="@p.Id" asp-route-status="@PurchaseStatus.Accepted" method="post"
+                                              data-confirm="@L["Accept this request? The deposit will be charged, the car hidden from the website, other requests closed and upcoming bookings cancelled."]">
+                                            <button type="submit" class="btn btn-sm btn-success"><i class="bi bi-check2"></i>@L["Accept"]</button>
+                                        </form>
+                                        <form asp-action="UpdateStatus" asp-route-id="@p.Id" asp-route-status="@PurchaseStatus.Rejected" method="post"
+                                              data-confirm="@L["Decline this request? The deposit hold will be released."]">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg"></i>@L["Decline"]</button>
+                                        </form>
+                                        break;
+                                    case PurchaseStatus.Accepted:
+                                        <form asp-action="UpdateStatus" asp-route-id="@p.Id" asp-route-status="@PurchaseStatus.Completed" method="post"
+                                              data-confirm="@L["Complete this sale? Do this only after the customer has received the car and paid the rest. A completed sale is final and can't be cancelled."]">
+                                            <button type="submit" class="btn btn-sm btn-ink"><i class="bi bi-trophy"></i>@L["Complete sale"]</button>
+                                        </form>
+                                        <form asp-action="UpdateStatus" asp-route-id="@p.Id" asp-route-status="@PurchaseStatus.Rejected" method="post"
+                                              data-confirm="@L["Cancel this approval? The deposit will be refunded and the car shown on the website again."]">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-arrow-counterclockwise"></i>@L["Cancel approval"]</button>
+                                        </form>
+                                        break;
+                                    case PurchaseStatus.Completed:
+                                        <span class="action-note sold"><i class="bi bi-lock-fill"></i>@L["Sold – final"]</span>
+                                        break;
+                                    default:
+                                        <span class="action-note">—</span>
+                                        break;
+                                }
+                            </div>
                         </td>
                     </tr>
                 }

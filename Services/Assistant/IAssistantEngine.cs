@@ -22,7 +22,10 @@ public interface IAssistantEngine
 }
 
 /// <summary>Thrown when the AI engine can't be reached, so the chat can show a helpful message.</summary>
-public class AssistantUnavailableException(string message, Exception? inner = null) : Exception(message, inner);
+public class AssistantUnavailableException : Exception
+{
+    public AssistantUnavailableException(string message, Exception? inner = null) : base(message, inner) { }
+}
 
 /// <summary>One request at a time per conversation, so turns never interleave.</summary>
 internal static class ConversationLocks

@@ -1,7 +1,8 @@
+using CarSellingAndRental.Services.SmartSearch;
+using CarSellingAndRental.Helpers;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using Anthropic.Models.Beta.Messages;
 using CarSellingAndRental.Data;
 using CarSellingAndRental.Models;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,7 @@ namespace CarSellingAndRental.Services.Assistant;
 public class CarAssistantTools
 {
     private const int MaxRentalDays = 90;
-    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
+    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = SnakeCaseLowerNamingPolicy.Instance };
 
     private readonly ApplicationDbContext _db;
 
@@ -27,14 +28,21 @@ public class CarAssistantTools
     /// <summary>Car IDs returned by tools during the current request, used to show car cards in the chat.</summary>
     public HashSet<int> MentionedCarIds { get; } = new();
 
+    /// <summary>
+    /// Set when a search for a color found nothing: the exact sentence to tell the customer ("لا توجد لدينا BMW بلون أحمر").
+    /// It is written here, not by the model, so the brand and color in it are always the ones searched for.
+    /// </summary>
+    public string? NoMatchReply { get; private set; }
+
     /// <summary>A tool definition that doesn't depend on any AI provider.</summary>
     public record ToolSpec(string Name, string Description, Dictionary<string, object> Properties, string[] Required);
 
     public static readonly IReadOnlyList<ToolSpec> Specs =
-    [
+    new ToolSpec[] {
         new("search_cars",
             "Search the cars currently available on CarHub. Use it whenever the customer asks what cars exist, wants recommendations, " +
-            "or describes needs (budget, family size, fuel, gearbox, body type). All filters are optional. Prices are in USD. " +
+            "or describes needs (budget, family size, fuel, gearbox, body type, color). All filters are optional. Prices are in USD. " +
+            "If the customer names a color, pass it in color; when total_matches is 0, tell them plainly that this car is not available in that color. " +
             "For rentals, filter by max_daily_rate; for buying, filter by max_price.",
             new()
             {
@@ -45,16 +53,17 @@ public class CarAssistantTools
                 ["fuel"] = new { type = "string", @enum = Enum.GetNames<FuelType>() },
                 ["transmission"] = new { type = "string", @enum = Enum.GetNames<TransmissionType>() },
                 ["min_seats"] = new { type = "integer", description = "Minimum number of seats" },
+                ["color"] = new { type = "string", description = "Color in English, e.g. White, Black, Red, Silver, Grey, Blue (Arabic names also work: أبيض، أحمر)" },
                 ["max_price"] = new { type = "number", description = "Maximum sale price in USD" },
                 ["max_daily_rate"] = new { type = "number", description = "Maximum rental price per day in USD" },
                 ["sort"] = new { type = "string", @enum = new[] { "price_low", "price_high", "newest", "lowest_mileage" } },
                 ["limit"] = new { type = "integer", description = "How many cars to return, 1-10 (default 6)" },
             },
-            []),
+            Array.Empty<string>()),
         new("get_car_details",
             "Get the full details and description of one car. Pass car_id if you know it from earlier results, otherwise car_name (e.g. \"Kia Rio\"). Never guess an id.",
             CarRef(),
-            []),
+            Array.Empty<string>()),
         new("check_rental_availability",
             "Check whether a rental car is free between two dates and calculate the exact total price. " +
             "Always call this before telling a customer that a car is available or how much a rental costs. Dates are yyyy-MM-dd. " +
@@ -64,13 +73,13 @@ public class CarAssistantTools
                 ["pickup_date"] = new { type = "string", description = "yyyy-MM-dd" },
                 ["return_date"] = new { type = "string", description = "yyyy-MM-dd" },
             },
-            ["pickup_date", "return_date"]),
+            new[] { "pickup_date", "return_date" }),
         new("get_inventory_overview",
             "Summary of the whole inventory: how many cars are for sale and for rent, available brands and body types, and price ranges. " +
             "Use it for general questions like 'what do you have?'.",
             new(),
-            []),
-    ];
+            Array.Empty<string>()),
+    };
 
     // A car can be referred to by id (from earlier results) or by name - small models often can't chain search -> id.
     private static Dictionary<string, object> CarRef() => new()
@@ -78,20 +87,6 @@ public class CarAssistantTools
         ["car_id"] = new { type = "integer", description = "Id from earlier tool results (optional)" },
         ["car_name"] = new { type = "string", description = "Make and model, e.g. \"Toyota Camry\" (use when you don't know the id)" },
     };
-
-    /// <summary>The tools in the Claude (Anthropic API) format.</summary>
-    public static List<BetaToolUnion> ForClaude() => Specs
-        .Select(s => (BetaToolUnion)new BetaTool
-        {
-            Name = s.Name,
-            Description = s.Description,
-            InputSchema = new()
-            {
-                Properties = s.Properties.ToDictionary(p => p.Key, p => JsonSerializer.SerializeToElement(p.Value)),
-                Required = [.. s.Required],
-            },
-        })
-        .ToList();
 
     /// <summary>The tools in the Ollama / OpenAI function-calling format.</summary>
     public static JsonArray ForOllama() => new(Specs
@@ -149,6 +144,12 @@ public class CarAssistantTools
         if (GetEnum<FuelType>(input, "fuel") is { } fuel) query = query.Where(c => c.FuelType == fuel);
         if (GetEnum<TransmissionType>(input, "transmission") is { } gearbox) query = query.Where(c => c.Transmission == gearbox);
         if (GetInt(input, "min_seats") is { } seats) query = query.Where(c => c.Seats >= seats);
+        var color = GetString(input, "color");
+        if (color is not null)
+        {
+            var spellings = CarColors.StoredSpellings(color);
+            query = query.Where(c => c.Color != null && spellings.Contains(c.Color.Trim().ToLower()));
+        }
         if (GetDecimal(input, "max_price") is { } maxPrice) query = query.Where(c => c.Price != null && c.Price <= maxPrice);
         if (GetDecimal(input, "max_daily_rate") is { } maxRate) query = query.Where(c => c.DailyRate != null && c.DailyRate <= maxRate);
 
@@ -166,7 +167,20 @@ public class CarAssistantTools
         var cars = await query.Take(limit).ToListAsync();
         cars.ForEach(c => MentionedCarIds.Add(c.Id));
 
-        return new { total_matches = total, returned = cars.Count, cars = cars.Select(Summary) };
+        // An explicit note, so the model says "not available in that color" instead of offering other colors as if they matched.
+        string? note = null;
+        if (total == 0 && color is not null)
+        {
+            note = $"No available car matches these filters in the color {CarColors.Canonical(color) ?? color}. Tell the customer it is not available in that color; do not present cars of other colors as a match.";
+            var arabic = Languages.IsArabic;
+            var name = string.Join(' ', new[] { GetString(input, "make"), GetString(input, "text") }
+                .Where(x => x is not null).Distinct(StringComparer.OrdinalIgnoreCase));
+            if (name.Length == 0) name = arabic ? "سيارة" : "a car";
+            NoMatchReply = arabic
+                ? $"عذراً، لا توجد لدينا {name} بلون {CarColors.Display(color, true)} حالياً. هل تريد أن أعرض لك الألوان المتوفرة؟"
+                : $"Sorry, we don't have {name} in {CarColors.Display(color, false)} right now. Would you like to see the colors we do have?";
+        }
+        return new { total_matches = total, returned = cars.Count, cars = cars.Select(Summary), note };
     }
 
     private async Task<object> GetCarDetailsAsync(IReadOnlyDictionary<string, JsonElement> input)
@@ -204,7 +218,7 @@ public class CarAssistantTools
         // Same rule as the booking page: pending and confirmed bookings block the dates.
         var conflicts = await _db.Rentals
             .Where(r => r.CarId == id &&
-                        (r.Status == RentalStatus.Pending || r.Status == RentalStatus.Confirmed) &&
+                        (r.Status == RentalStatus.Pending || r.Status == RentalStatus.Confirmed || r.Status == RentalStatus.Completed) &&
                         r.StartDate < end && start < r.EndDate)
             .OrderBy(r => r.StartDate)
             .Select(r => new { from = r.StartDate, to = r.EndDate })
@@ -252,7 +266,7 @@ public class CarAssistantTools
     {
         var haystack = $"{car.Year} {car.Make} {car.Model}".ToLowerInvariant();
         return name.ToLowerInvariant()
-            .Split([' ', '-', ','], StringSplitOptions.RemoveEmptyEntries)
+            .Split(new[] { ' ', '-', ',' }, StringSplitOptions.RemoveEmptyEntries)
             .All(haystack.Contains);
     }
 
@@ -341,5 +355,8 @@ public class CarAssistantTools
             ? date.Date
             : throw new ToolInputException($"{key} must be a date in yyyy-MM-dd format.");
 
-    private class ToolInputException(string message) : Exception(message);
+    private class ToolInputException : Exception
+    {
+        public ToolInputException(string message) : base(message) { }
+    }
 }

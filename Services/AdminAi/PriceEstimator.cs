@@ -13,8 +13,15 @@ public record PriceEstimate(string Kind, decimal Estimate, decimal Low, decimal 
 /// it finds the cars in the inventory most similar to this one, adjusts their prices for the difference in age and
 /// mileage, and averages them - closer cars count more. No language model is involved, so it is fast and explainable.
 /// </summary>
-public class PriceEstimator(ApplicationDbContext db)
+public class PriceEstimator
 {
+    private readonly ApplicationDbContext db;
+
+    public PriceEstimator(ApplicationDbContext db)
+    {
+        this.db = db;
+    }
+
     private const int K = 5;
 
     // How much each difference counts in the similarity distance.

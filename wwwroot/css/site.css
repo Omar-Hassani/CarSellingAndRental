@@ -491,3 +491,63 @@ html[lang="ar"] * { letter-spacing: 0 !important; text-transform: none !importan
 @media (max-width: 991.98px) { .row.g-5 { --bs-gutter-x: 1.5rem; } }
 /* Safety net: nothing may widen the page sideways (clip, unlike hidden, keeps the sticky navbar working). */
 html, body { overflow-x: clip; }
+
+/* ---------- Notifications bell ---------- */
+.notif-bell .notif-btn { position: relative; color: inherit; border-radius: 999px; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0; font-size: 1.15rem; }
+.navbar .notif-bell .notif-btn { color: #fff; }
+.navbar .notif-bell .notif-btn:hover, .navbar .notif-bell .notif-btn.show { background: rgba(255, 255, 255, .08); }
+.admin-topbar .notif-bell .notif-btn { background: var(--bg); color: var(--ink); }
+.notif-count { position: absolute; top: 2px; inset-inline-end: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #dc2626; color: #fff; font-size: .68rem; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--surface); }
+.notif-menu { width: min(380px, calc(100vw - 2rem)); padding: 0; border-radius: 14px; overflow: hidden; }
+.notif-head { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1rem; border-bottom: 1px solid var(--line); }
+.notif-empty { padding: 2rem 1rem; text-align: center; color: var(--muted); display: flex; flex-direction: column; gap: .5rem; align-items: center; }
+.notif-empty i { font-size: 1.6rem; }
+.notif-item { display: flex; gap: .75rem; align-items: flex-start; padding: .8rem 1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.notif-item:hover { background: var(--bg); color: var(--ink); }
+.notif-item > i { font-size: 1.15rem; color: var(--muted); margin-top: .1rem; }
+.notif-item.unread { background: var(--accent-soft); }
+.notif-item.unread > i { color: var(--accent); }
+.notif-text { display: block; font-size: .9rem; line-height: 1.5; }
+.notif-item.unread .notif-text { font-weight: 600; }
+.notif-time { display: block; font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+.notif-menu .notif-item { max-height: none; }
+.notif-all { display: block; text-align: center; padding: .7rem; font-weight: 600; color: var(--accent-dark); text-decoration: none; }
+.notif-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.notif-list .notif-item:last-child { border-bottom: 0; }
+
+/* ---------- Deposit payment ---------- */
+.payment-box { border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; background: var(--bg); }
+.secure-note { font-size: .8rem; color: #15803d; background: #dcfce7; border-radius: 999px; padding: .2rem .7rem; }
+.test-cards { font-size: .85rem; background: #eff6ff; color: #1e3a8a; border-radius: 10px; padding: .75rem .9rem; }
+.test-cards code { color: inherit; background: rgba(255, 255, 255, .7); padding: 0 .3rem; border-radius: 4px; }
+.booked-notice { display: flex; gap: 1rem; align-items: flex-start; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 14px; padding: 1.25rem; }
+.booked-notice > i { font-size: 1.8rem; color: var(--accent); }
+
+/* ---------- Receipt ---------- */
+.receipt { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; }
+.receipt-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 2px dashed var(--line); }
+.receipt-head .brand { color: var(--ink) !important; font-size: 1.4rem; }
+.receipt-title { font-weight: 800; font-size: 1.2rem; }
+.receipt-status { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1.25rem 0; }
+.receipt-rows { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: .55rem 1rem; margin: 0 0 1.25rem; }
+.receipt-rows dt { color: var(--muted); font-weight: 500; }
+.receipt-rows dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.receipt-totals { background: var(--bg); border-radius: 12px; padding: 1rem 1.25rem; }
+.receipt-totals .row-line { display: flex; justify-content: space-between; padding: .3rem 0; }
+.receipt-totals .total { font-size: 1.25rem; font-weight: 800; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .3rem 0; padding: .55rem 0; }
+@media (max-width: 575.98px) {
+    .receipt { padding: 1.25rem; }
+    .receipt-rows { grid-template-columns: 1fr; gap: .1rem; }
+    .receipt-rows dd { margin-bottom: .5rem; }
+}
+@media print {
+    .no-print, header, nav.navbar, footer, #assistant, .alert { display: none !important; }
+    body { background: #fff !important; }
+    .section-sm { padding: 0 !important; }
+    .receipt { border: 0; padding: 0; }
+}
+.test-card { border: 1px dashed #93c5fd; background: rgba(255, 255, 255, .8); border-radius: 8px; padding: .3rem .6rem; font-size: .8rem; color: #1e3a8a; display: inline-flex; gap: .4rem; align-items: center; }
+.test-card:hover { background: #fff; border-style: solid; }
+.test-card code { background: none; padding: 0; }
+.booked-dates { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: .9rem 1rem; }
+.booked-dates h6 { color: #b91c1c; }

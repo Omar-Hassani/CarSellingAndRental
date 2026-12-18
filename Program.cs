@@ -1,4 +1,3 @@
-using Anthropic;
 using CarSellingAndRental;
 using CarSellingAndRental.Data;
 using CarSellingAndRental.Helpers;
@@ -62,26 +61,14 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedCultures = Languages.Supported;
     options.SupportedUICultures = Languages.Supported;
     // The language button sets a cookie; without it the browser's language decides (Accept-Language).
-    options.RequestCultureProviders = [new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider()];
+    options.RequestCultureProviders = new List<IRequestCultureProvider> { new CookieRequestCultureProvider(), new AcceptLanguageHeaderRequestCultureProvider() };
 });
 
-// AI assistant. "Assistant:Provider" picks the engine:
-//   "Ollama"    - free local model (default); needs Ollama running with the model from "Ollama:Model".
-//   "Anthropic" - Claude; the API key comes from User Secrets ("Anthropic:ApiKey") or the ANTHROPIC_API_KEY
-//                 environment variable, never from appsettings.json.
+// AI assistant, smart search and admin AI tools use the free local model through Ollama
+// ("Ollama:Model" / "Ollama:VisionModel"). The Claude engine is not available in this .NET 7 version:
+// the Anthropic library needs System.Text.Json 10, which breaks ASP.NET Core 7.
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<CarAssistantTools>();
-if (string.Equals(builder.Configuration["Assistant:Provider"], "Anthropic", StringComparison.OrdinalIgnoreCase))
-{
-    var anthropicKey = builder.Configuration["Anthropic:ApiKey"] ?? Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
-    if (!string.IsNullOrWhiteSpace(anthropicKey))
-        builder.Services.AddSingleton(new AnthropicClient { ApiKey = anthropicKey });
-    builder.Services.AddScoped<IAssistantEngine, ClaudeAssistantEngine>();
-    builder.Services.AddScoped<ISmartSearchParser, ClaudeSmartSearchParser>();
-    builder.Services.AddScoped<ICarDescriptionWriter, ClaudeDescriptionWriter>();
-    builder.Services.AddScoped<IPhotoAnalyzer, ClaudePhotoAnalyzer>();
-}
-else
 {
     void ConfigureOllama(HttpClient http, TimeSpan timeout)
     {
@@ -98,6 +85,14 @@ else
 // Admin AI tools: the price suggestion is a KNN algorithm over the inventory (no language model needed).
 builder.Services.AddScoped<PriceEstimator>();
 
+// Online deposits for purchase requests. The demo gateway moves no real money (see DemoPaymentGateway for its test cards);
+// to take real payments, register another IPaymentGateway here.
+builder.Services.AddSingleton<CarSellingAndRental.Services.Payments.IPaymentGateway, CarSellingAndRental.Services.Payments.DemoPaymentGateway>();
+builder.Services.AddScoped<CarSellingAndRental.Services.Notifications.NotificationService>();
+builder.Services.AddScoped<CarSellingAndRental.Services.Purchases.PurchaseWorkflow>();
+builder.Services.AddScoped<CarSellingAndRental.Services.Payments.DepositService>();
+builder.Services.AddScoped<CarSellingAndRental.Services.Rentals.RentalWorkflow>();
+
 var app = builder.Build();
 
 await DbSeeder.SeedAsync(app.Services);
@@ -106,19 +101,18 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+    // Only outside development: with the "http" launch profile there is no HTTPS port and the redirect only logs a warning.
+    app.UseHttpsRedirection();
 }
 
 app.UseRequestLocalization();
 app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
-app.UseHttpsRedirection();
-// Serves files uploaded at runtime (wwwroot/uploads), which MapStaticAssets doesn't know about.
+// Serves wwwroot (CSS, JS, images, fonts and files uploaded at runtime).
 app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
-
-app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "areas",
@@ -126,7 +120,6 @@ app.MapControllerRoute(
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

@@ -43,6 +43,7 @@
                     {
                         var currentUser = await UserManager.GetUserAsync(User);
                         var initial = string.IsNullOrEmpty(currentUser?.FullName) ? "U" : currentUser.FullName[..1].ToUpper();
+                        @await Component.InvokeAsync("NotificationBell", new { forAdmins = false })
                         <div class="dropdown">
                             <button class="btn btn-nav-user dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                                 <span class="avatar-sm">@initial</span>
@@ -58,6 +59,7 @@
                                 <li><a class="dropdown-item" asp-area="" asp-controller="Account" asp-action="ChangePassword"><i class="bi bi-key me-2"></i>@L["Change Password"]</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-controller="Rentals" asp-action="Index"><i class="bi bi-calendar-check me-2"></i>@L["My Rentals"]</a></li>
                                 <li><a class="dropdown-item" asp-area="" asp-controller="Purchases" asp-action="Index"><i class="bi bi-bag-check me-2"></i>@L["My Purchases"]</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Notifications" asp-action="Index"><i class="bi bi-bell me-2"></i>@L["Notifications"]</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">

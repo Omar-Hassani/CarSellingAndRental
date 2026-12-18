@@ -1,0 +1,64 @@
+@model CardPaymentViewModel
+@* The 10% deposit card fields, shared by the purchase and booking forms. The card number and CVC go to the
+   payment gateway only; they are never saved or sent back to the page. *@
+<div class="payment-box mt-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <h5 class="mb-0"><i class="bi bi-credit-card-2-front me-2" style="color: var(--accent)"></i>@L["Deposit payment"]</h5>
+        <span class="secure-note"><i class="bi bi-shield-lock me-1"></i>@L["Your card number is never stored"]</span>
+    </div>
+    <div class="row g-3">
+        <div class="col-12">
+            <label asp-for="CardHolder" class="form-label"></label>
+            <input asp-for="CardHolder" class="form-control" autocomplete="cc-name" dir="ltr" />
+            <span asp-validation-for="CardHolder"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="CardNumber" class="form-label"></label>
+            <input asp-for="CardNumber" class="form-control card-input" inputmode="numeric" autocomplete="cc-number" placeholder="•••• •••• •••• ••••" dir="ltr" maxlength="23" />
+            <span asp-validation-for="CardNumber"></span>
+        </div>
+        <div class="col-6">
+            <label asp-for="Expiry" class="form-label"></label>
+            <input asp-for="Expiry" class="form-control" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" dir="ltr" maxlength="7" />
+            <span asp-validation-for="Expiry"></span>
+        </div>
+        <div class="col-6">
+            <label asp-for="Cvc" class="form-label"></label>
+            <input asp-for="Cvc" class="form-control" inputmode="numeric" autocomplete="cc-csc" placeholder="123" dir="ltr" maxlength="4" type="password" />
+            <span asp-validation-for="Cvc"></span>
+        </div>
+    </div>
+    <div class="test-cards mt-3">
+        <div class="fw-semibold mb-1"><i class="bi bi-info-circle me-1"></i>@L["Demo payment gateway: no real money is taken. Test cards:"]</div>
+        <div class="d-flex flex-wrap gap-2 my-2">
+            <button type="button" class="test-card" data-card="4242 4242 4242 4242"><code dir="ltr">4242 4242 4242 4242</code> <span>@L["card accepted"]</span></button>
+        </div>
+        <div class="small text-muted">@L["This is the only card number accepted, for every purchase and every account. Click it to fill in the form."]</div>
+    </div>
+</div>
+
+<script>
+    // Groups the card number in fours and adds the slash in the expiry date while typing.
+    // Arabic (٠-٩) and Persian (۰-۹) digits from an Arabic keyboard become 0-9 first instead of being dropped.
+    (function () {
+        const latin = s => s.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x0660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x06F0);
+        const digits = s => latin(s).replace(/\D/g, '');
+        const num = document.getElementById('CardNumber'), exp = document.getElementById('Expiry'), cvc = document.getElementById('Cvc');
+        const formatNumber = () => { num.value = digits(num.value).slice(0, 19).replace(/(.{4})/g, '$1 ').trim(); };
+        num && num.addEventListener('input', formatNumber);
+        exp && exp.addEventListener('input', e => {
+            // MM/YY, or MM/YYYY when four digits of year are typed
+            let d = digits(exp.value).slice(0, 6);
+            if (d.length > 2 || (d.length === 2 && e.inputType !== 'deleteContentBackward')) d = d.slice(0, 2) + '/' + d.slice(2);
+            exp.value = d;
+        });
+        cvc && cvc.addEventListener('input', () => { cvc.value = digits(cvc.value).slice(0, 4); });
+        // Test cards fill in the form (demo gateway only).
+        document.querySelectorAll('.test-card').forEach(btn => btn.addEventListener('click', () => {
+            num.value = btn.dataset.card;
+            if (!/^\d{2}\/\d{2,4}$/.test(exp.value)) exp.value = '12/' + String(new Date().getFullYear() + 3).slice(2);
+            if (!/^\d{3,4}$/.test(cvc.value)) cvc.value = '123';
+            [num, exp, cvc].forEach(el => { el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
+        }));
+    })();
+</script>

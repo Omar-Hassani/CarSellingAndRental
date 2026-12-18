@@ -56,6 +56,7 @@
             <h1 class="h4 mb-0">@ViewData["Title"]</h1>
             <div class="ms-auto d-flex align-items-center gap-2">
                 <partial name="_LanguageSwitch" model="@("btn btn-light btn-sm lang-switch")" />
+                @await Component.InvokeAsync("NotificationBell", new { forAdmins = true })
                 <span class="avatar-sm text-white">@(string.IsNullOrEmpty(currentUser?.FullName) ? "A" : currentUser.FullName[..1].ToUpper())</span>
                 <span class="d-none d-sm-inline fw-medium">@currentUser?.FullName</span>
             </div>

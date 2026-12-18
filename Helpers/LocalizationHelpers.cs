@@ -10,7 +10,7 @@ public static class Languages
     public const string English = "en";
     public const string Arabic = "ar";
 
-    public static readonly CultureInfo[] Supported = [CreateEnglish(), CreateArabic()];
+    public static readonly CultureInfo[] Supported = new[] { CreateEnglish(), CreateArabic() };
 
     public static bool IsArabic => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == Arabic;
 

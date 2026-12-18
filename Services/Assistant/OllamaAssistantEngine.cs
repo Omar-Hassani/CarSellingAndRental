@@ -1,3 +1,4 @@
+using CarSellingAndRental.Helpers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -22,6 +23,7 @@ public partial class OllamaAssistantEngine : IAssistantEngine
     private readonly CarAssistantTools _tools;
     private readonly ILogger<OllamaAssistantEngine> _logger;
     private readonly string _model;
+    private readonly IConfiguration _config;
     private readonly IStringLocalizer<SharedResource> _l;
 
     public OllamaAssistantEngine(HttpClient http, IMemoryCache cache, CarAssistantTools tools, IConfiguration config, ILogger<OllamaAssistantEngine> logger,
@@ -32,6 +34,7 @@ public partial class OllamaAssistantEngine : IAssistantEngine
         _cache = cache;
         _tools = tools;
         _logger = logger;
+        _config = config;
         _model = config["Ollama:Model"] ?? "qwen2.5:3b";
     }
 
@@ -52,7 +55,7 @@ public partial class OllamaAssistantEngine : IAssistantEngine
             if (messages is null || messages.Count >= MaxMessagesPerConversation)
             {
                 reset = messages is not null;
-                messages = [Message("system", AssistantPrompt.Build())];
+                messages = new List<JsonObject> { Message("system", AssistantPrompt.Build()) };
             }
 
             var turnStart = messages.Count;
@@ -97,6 +100,13 @@ public partial class OllamaAssistantEngine : IAssistantEngine
             {
                 var text = reply["content"]?.GetValue<string>()?.Trim() ?? string.Empty;
                 var invented = InventedCarIds(messages, text);
+                // A color search that found nothing, and no other car shown: use the app's own sentence, so the brand
+                // and color are exactly the ones searched for (the small model sometimes swaps the brand name).
+                if (_tools.NoMatchReply is { } noMatch && _tools.MentionedCarIds.Count == 0)
+                {
+                    reply["content"] = noMatch; // the history keeps the corrected sentence too
+                    return noMatch;
+                }
                 if (invented.Count == 0)
                     return text.Length > 0 ? text : "Sorry, I couldn't come up with an answer. Could you rephrase your question?";
 
@@ -162,7 +172,7 @@ public partial class OllamaAssistantEngine : IAssistantEngine
                 },
                 ["required"] = new JsonArray("category"),
             },
-            ["options"] = new JsonObject { ["temperature"] = 0, ["num_ctx"] = 8192 },
+            ["options"] = OllamaSettings.Options(_config, 0),
         };
 
         var message = await SendAsync(request, ct);
@@ -181,8 +191,8 @@ public partial class OllamaAssistantEngine : IAssistantEngine
     private static bool IsArabic(string text) => text.Any(c => c is >= '؀' and <= 'ۿ');
 
     private static readonly string[] ReferenceWords =
-        ["first", "second", "third", "last", "it", "its", "this", "that", "these", "those", "one", "more", "them",
-         "الاول", "الاولي", "الثاني", "الثانيه", "الثالث", "الثالثه", "الاخير", "الاخيره", "هذه", "هذا", "عنها", "عنه", "المزيد", "تفاصيل"];
+        new[] { "first", "second", "third", "last", "it", "its", "this", "that", "these", "those", "one", "more", "them",
+         "الاول", "الاولي", "الثاني", "الثانيه", "الثالث", "الثالثه", "الاخير", "الاخيره", "هذه", "هذا", "عنها", "عنه", "المزيد", "تفاصيل" };
 
     // "tell me more about the first one" right after a list of cars refers to those cars.
     private static bool IsFollowUpAboutShownCars(string? previousReply, string userMessage) =>
@@ -193,7 +203,7 @@ public partial class OllamaAssistantEngine : IAssistantEngine
     private static List<int> InventedCarIds(List<JsonObject> messages, string reply)
     {
         var linked = CarLinkRegex().Matches(reply).Select(m => int.Parse(m.Groups[1].Value)).ToHashSet();
-        if (linked.Count == 0) return [];
+        if (linked.Count == 0) return new();
         var known = messages.Where(m => m["role"]?.GetValue<string>() == "tool")
             .SelectMany(m => ToolIdRegex().Matches(m["content"]?.GetValue<string>() ?? "").Select(x => int.Parse(x.Groups[1].Value)))
             .ToHashSet();
@@ -234,7 +244,7 @@ public partial class OllamaAssistantEngine : IAssistantEngine
         ["messages"] = new JsonArray(messages.Select(m => (JsonNode)m).ToArray()),
         ["tools"] = CarAssistantTools.ForOllama(),
         // Low temperature keeps answers factual; a larger context fits the tools, results and history.
-        ["options"] = new JsonObject { ["temperature"] = 0.2, ["num_ctx"] = 8192 },
+        ["options"] = OllamaSettings.Options(_config, 0.2),
     };
 
     private async Task<JsonObject> SendAsync(JsonObject request, CancellationToken ct)
@@ -280,7 +290,7 @@ public partial class OllamaAssistantEngine : IAssistantEngine
                 JsonValue v when v.TryGetValue(out string? s) => string.IsNullOrWhiteSpace(s) ? "{}" : s,
                 _ => arguments.ToJsonString(),
             };
-            return JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json) ?? [];
+            return JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json) ?? new();
         }
         catch (JsonException)
         {

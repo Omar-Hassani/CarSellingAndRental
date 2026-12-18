@@ -7,8 +7,17 @@ using Microsoft.Extensions.Localization;
 namespace CarSellingAndRental.Areas.Admin.Controllers;
 
 /// <summary>AI helpers for the car form (admins only, through AdminControllerBase).</summary>
-public class AiToolsController(ILogger<AiToolsController> logger, IStringLocalizer<SharedResource> l) : AdminControllerBase
+public class AiToolsController : AdminControllerBase
 {
+    private readonly ILogger<AiToolsController> logger;
+    private readonly IStringLocalizer<SharedResource> l;
+
+    public AiToolsController(ILogger<AiToolsController> logger, IStringLocalizer<SharedResource> l)
+    {
+        this.logger = logger;
+        this.l = l;
+    }
+
     public record DescriptionRequest(CarFacts Facts);
     public record PriceRequest(CarFacts Facts, int? CarId);
 
@@ -88,13 +97,13 @@ public class AiToolsController(ILogger<AiToolsController> logger, IStringLocaliz
     // Messages from the AI services that contain a value (a number, a word, a model name) are matched to a
     // translation key with a {0} placeholder; fixed messages are looked up as they are.
     private static readonly (Regex Pattern, string Key)[] VariableMessages =
-    [
+    new[] {
         (new Regex(@"^the number (.+) is not in the facts$"), "the number {0} is not in the facts"),
         (new Regex("^\"(.+)\" is not in the facts$"), "\"{0}\" is not in the facts"),
         (new Regex("^the make \"(.+)\" is missing$"), "the make \"{0}\" is missing"),
         (new Regex(@"^The AI model '(.+)' isn't downloaded yet\. Run: ollama pull \1$"), "The AI model '{0}' isn't downloaded yet. Run: ollama pull {0}"),
         (new Regex(@"^The vision model '(.+)' isn't downloaded yet\. Run: ollama pull \1$"), "The vision model '{0}' isn't downloaded yet. Run: ollama pull {0}"),
-    ];
+    };
 
     private string Translate(string message)
     {

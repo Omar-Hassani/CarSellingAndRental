@@ -2,6 +2,8 @@
 @{
     var car = Model.Car!;
     ViewData["Title"] = L["Buy {0}", $"{car.Make} {car.Model}"].Value;
+    var deposit = CarSellingAndRental.Services.Purchases.PurchaseWorkflow.DepositFor(car.Price!.Value);
+    var blocked = ViewData["Blocked"] as string;
 }
 
 <section class="page-header">
@@ -22,9 +24,22 @@
         <div class="row g-4">
             <div class="col-lg-7">
                 <div class="form-card">
+                    @if (blocked is not null)
+                    {
+                        <div class="booked-notice">
+                            <i class="bi bi-calendar2-x"></i>
+                            <div>
+                                <h5 class="mb-1">@L["This car is booked right now"]</h5>
+                                <p class="mb-3">@blocked</p>
+                                <a asp-controller="Cars" asp-action="Index" asp-route-type="Sale" class="btn btn-accent btn-sm">@L["Browse other cars for sale"]</a>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
                     <h4 class="mb-1">@L["Send a purchase request"]</h4>
-                    <p class="text-muted mb-4">@L["Send your request and a sales advisor will contact you to arrange a test drive, financing and paperwork."]</p>
-                    <form asp-action="Create" method="post">
+                    <p class="text-muted mb-4">@L["Pay a 10% deposit to reserve the car. The amount is only held on your card: it is charged when we accept your request, and released if the request is declined or you withdraw it."]</p>
+                    <form asp-action="Create" method="post" autocomplete="on" id="purchase-form">
                         <input type="hidden" asp-for="CarId" />
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
                         <div class="row g-3">
@@ -38,18 +53,21 @@
                             </div>
                             <div class="col-md-6">
                                 <label asp-for="Phone" class="form-label"></label>
-                                <input asp-for="Phone" class="form-control" placeholder="+1 555 000 0000" />
+                                <input asp-for="Phone" class="form-control" placeholder="+1 555 000 0000" autocomplete="tel" />
                                 <span asp-validation-for="Phone"></span>
                             </div>
                             <div class="col-12">
                                 <label asp-for="Message" class="form-label">@L["Message"] <span class="text-muted">@L["(optional)"]</span></label>
-                                <textarea asp-for="Message" class="form-control" rows="4" placeholder="@L["Best time to call, trade-in, financing questions…"]"></textarea>
-                            </div>
-                            <div class="col-12 d-grid d-md-block">
-                                <button type="submit" class="btn btn-accent btn-lg px-4"><i class="bi bi-send-check me-2"></i>@L["Send Request"]</button>
+                                <textarea asp-for="Message" class="form-control" rows="3" placeholder="@L["Best time to call, trade-in, financing questions…"]"></textarea>
                             </div>
                         </div>
+
+                        <partial name="_CardPayment" model="Model" />
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-lock-fill me-2"></i>@L["Hold {0} deposit and send request", deposit.Money()]</button>
+                        </div>
                     </form>
+                    }
                 </div>
             </div>
             <div class="col-lg-5">
@@ -68,6 +86,10 @@
                         <div class="car-card-footer">
                             <span class="text-muted">@L["Asking price"]</span>
                             <span class="price">@car.Price.Money()</span>
+                        </div>
+                        <div class="booking-summary mt-3">
+                            <div class="row-line"><span class="text-muted">@L["Deposit now (10%)"]</span><span class="fw-semibold">@deposit.Money()</span></div>
+                            <div class="row-line"><span class="text-muted">@L["Paid at delivery"]</span><span>@((car.Price!.Value - deposit).Money())</span></div>
                         </div>
                     </div>
                 </div>

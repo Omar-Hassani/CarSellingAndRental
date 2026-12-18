@@ -1,0 +1,15 @@
+@model List<Notification>
+@{
+    ViewData["Title"] = L["Notifications"].Value;
+}
+<section class="page-header">
+    <div class="container position-relative">
+        <h1>@L["Notifications"]</h1>
+        <p class="mb-0 text-white-50">@L["Updates about your purchase requests and bookings."]</p>
+    </div>
+</section>
+<section class="section-sm">
+    <div class="container" style="max-width: 820px">
+        <partial name="_NotificationList" model="Model" />
+    </div>
+</section>

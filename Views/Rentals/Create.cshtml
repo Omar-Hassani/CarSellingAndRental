@@ -46,16 +46,19 @@
 
                         @if (booked.Any())
                         {
-                            <div class="mt-4">
-                                <h6 class="text-muted text-uppercase small fw-semibold">@L["Already booked"]</h6>
+                            <div class="booked-dates mt-4">
+                                <h6 class="small fw-semibold mb-2"><i class="bi bi-calendar2-x me-1"></i>@L["Already booked"]</h6>
                                 <div class="d-flex flex-wrap gap-2">
                                     @foreach (var r in booked)
                                     {
                                         <span class="badge badge-soft-danger">@r.StartDate.ShortDate() – @r.EndDate.ShortDate()</span>
                                     }
                                 </div>
+                                <div class="small text-muted mt-2">@L["These dates are taken. The car is free again on the return day of each booking, so you can book from that day."]</div>
                             </div>
                         }
+
+                        <partial name="_CardPayment" model="Model" />
                     </div>
                 </div>
 
@@ -73,11 +76,13 @@
                             <div class="row-line"><span class="text-muted">@L["Days"]</span><span id="sum-days">—</span></div>
                             <div class="row-line"><span class="text-muted">@L["Insurance"]</span><span class="text-success">@L["Included"]</span></div>
                             <div class="row-line total"><span>@L["Total"]</span><span id="sum-total">—</span></div>
+                            <div class="row-line"><span class="text-muted">@L["Deposit now (10%)"]</span><span id="sum-deposit" class="fw-semibold">—</span></div>
+                            <div class="row-line mb-0"><span class="text-muted">@L["Paid at pick-up"]</span><span id="sum-rest">—</span></div>
                         </div>
                         <div class="d-grid mt-4">
-                            <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-check2-circle me-2"></i>@L["Confirm Booking"]</button>
+                            <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-lock-fill me-2"></i>@L["Hold the deposit and book"]</button>
                         </div>
-                        <p class="small text-muted text-center mt-3 mb-0">@L["You won't be charged now. Pay at pick-up."]</p>
+                        <p class="small text-muted text-center mt-3 mb-0">@L["The deposit is only held on your card now. It is charged when we confirm the booking, and you pay the rest at pick-up."]</p>
                     </div>
                 </div>
             </div>
@@ -87,4 +92,23 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        // The deposit (10% of the total) and what is left to pay at pick-up, next to the total that site.js shows.
+        (function () {
+            const form = document.getElementById('rental-form');
+            const rate = parseFloat(form.dataset.rate);
+            const start = form.querySelector('[name=StartDate]'), end = form.querySelector('[name=EndDate]');
+            const dep = document.getElementById('sum-deposit'), rest = document.getElementById('sum-rest');
+            const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            function update() {
+                const days = Math.round((new Date(end.value) - new Date(start.value)) / 864e5);
+                if (!(days > 0)) { dep.textContent = rest.textContent = '—'; return; }
+                const total = days * rate, deposit = Math.round(total * 10) / 100;
+                dep.textContent = '\u2066' + fmt.format(deposit) + '\u2069';
+                rest.textContent = '\u2066' + fmt.format(total - deposit) + '\u2069';
+            }
+            [start, end].forEach(el => { el.addEventListener('input', update); el.addEventListener('change', update); });
+            update();
+        })();
+    </script>
 }

@@ -1583,4 +1583,412 @@
   <data name="Sign in to manage your rentals, follow your purchase requests and book your next ride in seconds." xml:space="preserve">
     <value>سجّل الدخول لإدارة حجوزاتك ومتابعة طلبات الشراء الخاصة بك وحجز سيارتك القادمة في ثوانٍ.</value>
   </data>
+  <data name="Color: {0}" xml:space="preserve">
+    <value>اللون: {0}</value>
+  </data>
+  <data name="any car" xml:space="preserve">
+    <value>سيارات</value>
+  </data>
+  <data name="Sorry, we don't have {0} in {1} right now." xml:space="preserve">
+    <value>عذراً، لا توجد لدينا {0} بلون {1} حالياً.</value>
+  </data>
+  <data name="You can see the same search in other colors." xml:space="preserve">
+    <value>يمكنك عرض نتائج البحث نفسه بألوان أخرى.</value>
+  </data>
+  <data name="Show other colors" xml:space="preserve">
+    <value>عرض الألوان الأخرى</value>
+  </data>
+  <data name="This car is currently rented out until {0}, so it can't be bought right now. It will be ready for sale again once the booking ends." xml:space="preserve">
+    <value>هذه السيارة مؤجرة حالياً حتى {0}، لذلك لا يمكن شراؤها الآن. ستكون جاهزة للبيع مجدداً بعد انتهاء فترة الحجز.</value>
+  </data>
+  <data name="This car is booked and its renter picks it up within the next 12 hours, so it can't be bought right now. It will be ready for sale again once the booking ends on {0}." xml:space="preserve">
+    <value>هذه السيارة محجوزة، وسيستلمها الشخص الذي حجزها خلال الـ 12 ساعة القادمة، لذلك لا يمكن شراؤها الآن. ستكون جاهزة للبيع مجدداً بعد انتهاء فترة الحجز في {0}.</value>
+  </data>
+  <data name="{0} sent a purchase request for the {1} and paid a {2} deposit (held on the card until you decide)." xml:space="preserve">
+    <value>أرسل {0} طلب شراء للسيارة {1} ودفع عربوناً قدره {2} (محجوز على البطاقة حتى تتخذ قرارك).</value>
+  </data>
+  <data name="Your purchase request for the {0} was sent. A {1} deposit is held on your card ending in {2}; it is only charged if the request is accepted." xml:space="preserve">
+    <value>تم إرسال طلب شراء السيارة {0}. حُجز عربون قدره {1} على بطاقتك المنتهية بـ {2}، ولن يُخصم إلا إذا تمت الموافقة على الطلب.</value>
+  </data>
+  <data name="{0} withdrew the purchase request for the {1}. The {2} deposit hold was released." xml:space="preserve">
+    <value>سحب {0} طلب شراء السيارة {1}، وفُكّ حجز العربون البالغ {2}.</value>
+  </data>
+  <data name="{0} withdrew the purchase request for the {1}." xml:space="preserve">
+    <value>سحب {0} طلب شراء السيارة {1}.</value>
+  </data>
+  <data name="This status change isn't allowed." xml:space="preserve">
+    <value>لا يمكن تغيير حالة الطلب بهذا الشكل.</value>
+  </data>
+  <data name="Another purchase request for this car was already accepted." xml:space="preserve">
+    <value>تمت الموافقة مسبقاً على طلب شراء آخر لهذه السيارة.</value>
+  </data>
+  <data name="The {0} can't be sold yet: it is booked for rental until {1}, and its renter has it or picks it up within 12 hours. Try again after the booking ends." xml:space="preserve">
+    <value>لا يمكن بيع السيارة {0} الآن: فهي محجوزة للإيجار حتى {1}، والشخص الذي حجزها استلمها أو سيستلمها خلال 12 ساعة. حاول مجدداً بعد انتهاء الحجز.</value>
+  </data>
+  <data name="The deposit could not be charged ({0}). The request was not accepted." xml:space="preserve">
+    <value>تعذّر خصم العربون ({0})، ولم تتم الموافقة على الطلب.</value>
+  </data>
+  <data name="Your purchase request for the {0} was accepted! The {1} deposit has been charged. A sales advisor will contact you to complete the sale." xml:space="preserve">
+    <value>تمت الموافقة على طلب شراء السيارة {0}! خُصم العربون البالغ {1}، وسيتواصل معك مستشار المبيعات لإتمام عملية البيع.</value>
+  </data>
+  <data name="The {0} was sold to another buyer, so your purchase request was closed. The {1} deposit hold was released back to your card." xml:space="preserve">
+    <value>بيعت السيارة {0} لمشترٍ آخر، لذلك أُغلق طلب الشراء الخاص بك، وأُعيد العربون البالغ {1} إلى بطاقتك.</value>
+  </data>
+  <data name="The {0} was sold to another buyer, so your purchase request was closed." xml:space="preserve">
+    <value>بيعت السيارة {0} لمشترٍ آخر، لذلك أُغلق طلب الشراء الخاص بك.</value>
+  </data>
+  <data name="The {0} you booked from {1} to {2} has been sold, so your booking was cancelled. You weren't charged anything. Please choose another car to rent." xml:space="preserve">
+    <value>السيارة {0} التي حجزتها من {1} إلى {2} قد بيعت، لذلك أُلغي حجزك. لم يُخصم منك أي مبلغ، يرجى اختيار سيارة أخرى للإيجار.</value>
+  </data>
+  <data name="Your purchase request for the {0} was declined. The {1} deposit hold was released back to your card; nothing was charged." xml:space="preserve">
+    <value>رُفض طلب شراء السيارة {0}، وأُعيد العربون البالغ {1} إلى بطاقتك دون خصم أي مبلغ.</value>
+  </data>
+  <data name="Your purchase request for the {0} was declined." xml:space="preserve">
+    <value>رُفض طلب شراء السيارة {0}.</value>
+  </data>
+  <data name="Your purchase of the {0} is complete. Thank you for buying with CarHub!" xml:space="preserve">
+    <value>اكتملت عملية شراء السيارة {0}. شكراً لشرائك من CarHub!</value>
+  </data>
+  <data name="The approval of your purchase request for the {0} was cancelled. The {1} deposit was refunded to your card." xml:space="preserve">
+    <value>أُلغيت الموافقة على طلب شراء السيارة {0}، وأُعيد العربون البالغ {1} إلى بطاقتك.</value>
+  </data>
+  <data name="The approval of your purchase request for the {0} was cancelled." xml:space="preserve">
+    <value>أُلغيت الموافقة على طلب شراء السيارة {0}.</value>
+  </data>
+  <data name="Your purchase request for the {0} was sent and a {1} deposit is held on your card. It is only charged if the request is accepted." xml:space="preserve">
+    <value>تم إرسال طلب شراء السيارة {0} وحجز عربون قدره {1} على بطاقتك. لن يُخصم المبلغ إلا إذا تمت الموافقة على الطلب.</value>
+  </data>
+  <data name="Your request was withdrawn and the {0} deposit hold was released." xml:space="preserve">
+    <value>تم سحب طلبك وفك حجز العربون البالغ {0}.</value>
+  </data>
+  <data name="This request was sent before online payment existed, so it has no receipt." xml:space="preserve">
+    <value>أُرسل هذا الطلب قبل إضافة الدفع الإلكتروني، لذلك لا يوجد له إيصال.</value>
+  </data>
+  <data name="The card number is not valid. Please check it and try again." xml:space="preserve">
+    <value>رقم البطاقة غير صحيح. يرجى التحقق منه والمحاولة مجدداً.</value>
+  </data>
+  <data name="The card has expired or the expiry date is wrong." xml:space="preserve">
+    <value>البطاقة منتهية الصلاحية أو تاريخ الانتهاء غير صحيح.</value>
+  </data>
+  <data name="The CVC is not valid." xml:space="preserve">
+    <value>رمز التحقق CVC غير صحيح.</value>
+  </data>
+  <data name="Your card was declined. Please use another card." xml:space="preserve">
+    <value>رُفضت بطاقتك. يرجى استخدام بطاقة أخرى.</value>
+  </data>
+  <data name="Your card doesn't have enough funds for the deposit." xml:space="preserve">
+    <value>لا يوجد رصيد كافٍ في بطاقتك لدفع العربون.</value>
+  </data>
+  <data name="The payment could not be completed. Please try again." xml:space="preserve">
+    <value>تعذّر إتمام الدفع. يرجى المحاولة مجدداً.</value>
+  </data>
+  <data name="Name on card" xml:space="preserve">
+    <value>الاسم على البطاقة</value>
+  </data>
+  <data name="Card number" xml:space="preserve">
+    <value>رقم البطاقة</value>
+  </data>
+  <data name="Expiry date" xml:space="preserve">
+    <value>تاريخ الانتهاء</value>
+  </data>
+  <data name="CVC" xml:space="preserve">
+    <value>رمز التحقق (CVC)</value>
+  </data>
+  <data name="Enter the expiry date as MM/YY." xml:space="preserve">
+    <value>أدخل تاريخ الانتهاء بالشكل MM/YY.</value>
+  </data>
+  <data name="The CVC is the 3 or 4 digits on the back of the card." xml:space="preserve">
+    <value>رمز التحقق هو الأرقام الثلاثة أو الأربعة على ظهر البطاقة.</value>
+  </data>
+  <data name="{0} unread notifications" xml:space="preserve">
+    <value>{0} إشعارات غير مقروءة</value>
+  </data>
+  <data name="Notifications" xml:space="preserve">
+    <value>الإشعارات</value>
+  </data>
+  <data name="Mark all as read" xml:space="preserve">
+    <value>تحديد الكل كمقروء</value>
+  </data>
+  <data name="No notifications yet." xml:space="preserve">
+    <value>لا توجد إشعارات بعد.</value>
+  </data>
+  <data name="See all notifications" xml:space="preserve">
+    <value>عرض كل الإشعارات</value>
+  </data>
+  <data name="Updates about your purchase requests and bookings." xml:space="preserve">
+    <value>آخر المستجدات حول طلبات الشراء والحجوزات الخاصة بك.</value>
+  </data>
+  <data name="This car is booked right now" xml:space="preserve">
+    <value>هذه السيارة محجوزة حالياً</value>
+  </data>
+  <data name="Browse other cars for sale" xml:space="preserve">
+    <value>تصفح سيارات أخرى للبيع</value>
+  </data>
+  <data name="Pay a 10% deposit to reserve the car. The amount is only held on your card: it is charged when we accept your request, and released if the request is declined or you withdraw it." xml:space="preserve">
+    <value>ادفع عربوناً بنسبة 10% لحجز السيارة. يُحجز المبلغ على بطاقتك فقط: يُخصم عند الموافقة على طلبك، ويُعاد إليك إذا رُفض الطلب أو سحبته.</value>
+  </data>
+  <data name="Deposit payment" xml:space="preserve">
+    <value>دفع العربون</value>
+  </data>
+  <data name="Your card number is never stored" xml:space="preserve">
+    <value>لا نحفظ رقم بطاقتك أبداً</value>
+  </data>
+  <data name="Demo payment gateway: no real money is taken. Test cards:" xml:space="preserve">
+    <value>بوابة دفع تجريبية: لا يُخصم أي مبلغ حقيقي. بطاقات الاختبار:</value>
+  </data>
+  <data name="card accepted" xml:space="preserve">
+    <value>مقبولة</value>
+  </data>
+  <data name="declined" xml:space="preserve">
+    <value>مرفوضة</value>
+  </data>
+  <data name="insufficient funds" xml:space="preserve">
+    <value>رصيد غير كافٍ</value>
+  </data>
+  <data name="Use any future expiry date and any 3-digit CVC." xml:space="preserve">
+    <value>استخدم أي تاريخ انتهاء مستقبلي وأي رمز تحقق من 3 أرقام.</value>
+  </data>
+  <data name="Hold {0} deposit and send request" xml:space="preserve">
+    <value>احجز عربون {0} وأرسل الطلب</value>
+  </data>
+  <data name="Deposit now (10%)" xml:space="preserve">
+    <value>العربون الآن (10%)</value>
+  </data>
+  <data name="Paid at delivery" xml:space="preserve">
+    <value>يُدفع عند الاستلام</value>
+  </data>
+  <data name="Deposit {0}" xml:space="preserve">
+    <value>العربون {0}</value>
+  </data>
+  <data name="Held on card" xml:space="preserve">
+    <value>محجوز على البطاقة</value>
+  </data>
+  <data name="Charged" xml:space="preserve">
+    <value>تم الخصم</value>
+  </data>
+  <data name="Released" xml:space="preserve">
+    <value>فُكّ الحجز</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>تم الاسترداد</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>الإيصال</value>
+  </data>
+  <data name="Withdraw this request? The deposit hold on your card will be released." xml:space="preserve">
+    <value>هل تريد سحب هذا الطلب؟ سيُفك حجز العربون عن بطاقتك.</value>
+  </data>
+  <data name="Deposit receipt" xml:space="preserve">
+    <value>إيصال دفع العربون</value>
+  </data>
+  <data name="The deposit is held on your card and will only be charged if your request is accepted." xml:space="preserve">
+    <value>العربون محجوز على بطاقتك ولن يُخصم إلا إذا تمت الموافقة على طلبك.</value>
+  </data>
+  <data name="The deposit was charged when your request was accepted." xml:space="preserve">
+    <value>خُصم العربون عند الموافقة على طلبك.</value>
+  </data>
+  <data name="The hold was released: nothing was charged to your card." xml:space="preserve">
+    <value>فُكّ الحجز ولم يُخصم أي مبلغ من بطاقتك.</value>
+  </data>
+  <data name="The deposit was refunded to your card." xml:space="preserve">
+    <value>أُعيد العربون إلى بطاقتك.</value>
+  </data>
+  <data name="Transaction number" xml:space="preserve">
+    <value>رقم العملية</value>
+  </data>
+  <data name="Request" xml:space="preserve">
+    <value>الطلب</value>
+  </data>
+  <data name="Charged on" xml:space="preserve">
+    <value>تاريخ الخصم</value>
+  </data>
+  <data name="Refunded on" xml:space="preserve">
+    <value>تاريخ الاسترداد</value>
+  </data>
+  <data name="Released on" xml:space="preserve">
+    <value>تاريخ فك الحجز</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>البطاقة</value>
+  </data>
+  <data name="Deposit (10%)" xml:space="preserve">
+    <value>العربون (10%)</value>
+  </data>
+  <data name="Issued by the CarHub demo payment gateway: no real money was moved." xml:space="preserve">
+    <value>صادر عن بوابة الدفع التجريبية في CarHub: لم يُحوَّل أي مبلغ حقيقي.</value>
+  </data>
+  <data name="Print receipt" xml:space="preserve">
+    <value>طباعة الإيصال</value>
+  </data>
+  <data name="&lt;strong&gt;Accepting&lt;/strong&gt; a request charges its 10% deposit, hides the car from the website, closes the other requests for it (their holds are released) and cancels its upcoming rental bookings. &lt;strong&gt;Declining&lt;/strong&gt; releases the hold; &lt;strong&gt;cancelling an approval&lt;/strong&gt; refunds the deposit and shows the car again." xml:space="preserve">
+    <value>&lt;strong&gt;الموافقة&lt;/strong&gt; على الطلب تخصم العربون (10%)، وتُخفي السيارة من الموقع، وتُغلق طلبات الشراء الأخرى عليها (ويُفك حجز عرابينها)، وتُلغي حجوزات الإيجار القادمة لها. &lt;strong&gt;الرفض&lt;/strong&gt; يفك حجز العربون، و&lt;strong&gt;إلغاء الموافقة&lt;/strong&gt; يعيد العربون للزبون ويُظهر السيارة في الموقع من جديد.</value>
+  </data>
+  <data name="Deposit" xml:space="preserve">
+    <value>العربون</value>
+  </data>
+  <data name="No online payment" xml:space="preserve">
+    <value>دون دفع إلكتروني</value>
+  </data>
+  <data name="Accept this request? The deposit will be charged, the car hidden from the website, other requests closed and upcoming bookings cancelled." xml:space="preserve">
+    <value>هل تريد الموافقة على هذا الطلب؟ سيُخصم العربون، وتُخفى السيارة من الموقع، وتُغلق الطلبات الأخرى، وتُلغى الحجوزات القادمة.</value>
+  </data>
+  <data name="Accept" xml:space="preserve">
+    <value>موافقة</value>
+  </data>
+  <data name="Decline this request? The deposit hold will be released." xml:space="preserve">
+    <value>هل تريد رفض هذا الطلب؟ سيُفك حجز العربون.</value>
+  </data>
+  <data name="Decline" xml:space="preserve">
+    <value>رفض</value>
+  </data>
+  <data name="Complete sale" xml:space="preserve">
+    <value>إتمام البيع</value>
+  </data>
+  <data name="Cancel this approval? The deposit will be refunded and the car shown on the website again." xml:space="preserve">
+    <value>هل تريد إلغاء الموافقة؟ سيُعاد العربون للزبون وتظهر السيارة في الموقع من جديد.</value>
+  </data>
+  <data name="Cancel approval" xml:space="preserve">
+    <value>إلغاء الموافقة</value>
+  </data>
+  <data name="Cancel this sale? The deposit will be refunded and the car shown on the website again." xml:space="preserve">
+    <value>هل تريد إلغاء عملية البيع؟ سيُعاد العربون للزبون وتظهر السيارة في الموقع من جديد.</value>
+  </data>
+  <data name="Cancel sale" xml:space="preserve">
+    <value>إلغاء البيع</value>
+  </data>
+  <data name="Withdrawn" xml:space="preserve">
+    <value>مسحوب</value>
+  </data>
+  <data name="Click a test card to fill in the form. Made-up numbers are rejected, as with a real gateway." xml:space="preserve">
+    <value>اضغط على بطاقة اختبار لتعبئة النموذج تلقائياً. الأرقام العشوائية تُرفض، تماماً كما في بوابة الدفع الحقيقية.</value>
+  </data>
+  <data name="This is a demo payment gateway: use the test card 4242 4242 4242 4242." xml:space="preserve">
+    <value>هذه بوابة دفع تجريبية: استخدم بطاقة الاختبار 4242 4242 4242 4242.</value>
+  </data>
+  <data name="This is the only card number accepted, for every purchase and every account. Click it to fill in the form." xml:space="preserve">
+    <value>هذا هو رقم البطاقة الوحيد المقبول لكل عمليات الشراء ولكل الحسابات. اضغط عليه لتعبئة النموذج.</value>
+  </data>
+  <data name="This demo payment gateway accepts only the card number 4242 4242 4242 4242." xml:space="preserve">
+    <value>بوابة الدفع التجريبية تقبل رقم بطاقة واحداً فقط: 4242 4242 4242 4242.</value>
+  </data>
+  <data name="A completed sale is final: the customer received the car and paid in full, so it can't be cancelled or changed." xml:space="preserve">
+    <value>عملية البيع المكتملة نهائية: استلم الزبون السيارة ودفع كامل المبلغ، لذلك لا يمكن إلغاؤها أو تغييرها.</value>
+  </data>
+  <data name="The {0} has been sold and delivered, so it can't be shown on the website again." xml:space="preserve">
+    <value>السيارة {0} بيعت وسُلّمت لصاحبها، لذلك لا يمكن إظهارها في الموقع مجدداً.</value>
+  </data>
+  <data name="The {0} has an accepted purchase request. To show it on the website again, cancel the approval from Purchase Requests." xml:space="preserve">
+    <value>على السيارة {0} طلب شراء تمت الموافقة عليه. لإظهارها في الموقع مجدداً، ألغِ الموافقة من صفحة طلبات الشراء.</value>
+  </data>
+  <data name="Complete this sale? Do this only after the customer has received the car and paid the rest. A completed sale is final and can't be cancelled." xml:space="preserve">
+    <value>هل تريد إتمام البيع؟ افعل ذلك فقط بعد أن يستلم الزبون السيارة ويدفع باقي المبلغ. عملية البيع المكتملة نهائية ولا يمكن إلغاؤها.</value>
+  </data>
+  <data name="Sold – final" xml:space="preserve">
+    <value>مُباعة – نهائي</value>
+  </data>
+  <data name="Sorry, this car is already booked from {0} to {1}. It will be available for booking from {2}." xml:space="preserve">
+    <value>عذراً، هذه السيارة محجوزة من {0} إلى {1}. ستكون متاحة للحجز اعتباراً من {2}.</value>
+  </data>
+  <data name="{0} booked the {1} from {2} to {3} and paid a {4} deposit (held on the card until you decide)." xml:space="preserve">
+    <value>حجز {0} السيارة {1} من {2} إلى {3} ودفع عربوناً قدره {4} (محجوز على البطاقة حتى تتخذ قرارك).</value>
+  </data>
+  <data name="Your booking for the {0} from {1} to {2} was sent. A {3} deposit is held on your card ending in {4}; it is only charged if the booking is confirmed." xml:space="preserve">
+    <value>تم إرسال حجزك للسيارة {0} من {1} إلى {2}. حُجز عربون قدره {3} على بطاقتك المنتهية بـ {4}، ولن يُخصم إلا إذا تم تأكيد الحجز.</value>
+  </data>
+  <data name="Only bookings waiting for confirmation can be cancelled here. For a confirmed booking, please contact us." xml:space="preserve">
+    <value>يمكن إلغاء الحجوزات التي تنتظر التأكيد فقط. لإلغاء حجز مؤكد، يرجى التواصل معنا.</value>
+  </data>
+  <data name="{0} cancelled the booking for the {1} ({2} to {3}). The {4} deposit hold was released." xml:space="preserve">
+    <value>ألغى {0} حجز السيارة {1} (من {2} إلى {3})، وفُكّ حجز العربون البالغ {4}.</value>
+  </data>
+  <data name="{0} cancelled the booking for the {1} ({2} to {3})." xml:space="preserve">
+    <value>ألغى {0} حجز السيارة {1} (من {2} إلى {3}).</value>
+  </data>
+  <data name="A completed booking is final: the customer picked up the car and paid in full, so it can't be cancelled or changed." xml:space="preserve">
+    <value>الحجز المكتمل نهائي: استلم الزبون السيارة ودفع كامل المبلغ، لذلك لا يمكن إلغاؤه أو تغييره.</value>
+  </data>
+  <data name="The {0} is no longer on the website (sold or hidden), so this booking can't be confirmed." xml:space="preserve">
+    <value>السيارة {0} لم تعد معروضة في الموقع (مباعة أو مخفية)، لذلك لا يمكن تأكيد هذا الحجز.</value>
+  </data>
+  <data name="The deposit could not be charged ({0}). The booking was not confirmed." xml:space="preserve">
+    <value>تعذّر خصم العربون ({0})، ولم يتم تأكيد الحجز.</value>
+  </data>
+  <data name="Your booking for the {0} from {1} to {2} was confirmed! The {3} deposit has been charged. Pay the rest when you pick up the car." xml:space="preserve">
+    <value>تم تأكيد حجزك للسيارة {0} من {1} إلى {2}! خُصم العربون البالغ {3}، وتدفع الباقي عند استلام السيارة.</value>
+  </data>
+  <data name="Your booking for the {0} from {1} to {2} was declined. The {3} deposit hold was released back to your card; nothing was charged." xml:space="preserve">
+    <value>رُفض حجزك للسيارة {0} من {1} إلى {2}، وأُعيد العربون البالغ {3} إلى بطاقتك دون خصم أي مبلغ.</value>
+  </data>
+  <data name="Your booking for the {0} from {1} to {2} was declined." xml:space="preserve">
+    <value>رُفض حجزك للسيارة {0} من {1} إلى {2}.</value>
+  </data>
+  <data name="The car can only be handed over on or after the pick-up date ({0})." xml:space="preserve">
+    <value>لا يمكن تسليم السيارة قبل تاريخ الاستلام ({0}).</value>
+  </data>
+  <data name="You picked up the {0}. Enjoy your trip! Please return it on {1}." xml:space="preserve">
+    <value>استلمت السيارة {0}. رحلة سعيدة! يرجى إعادتها في {1}.</value>
+  </data>
+  <data name="The confirmation of your booking for the {0} from {1} to {2} was cancelled. The {3} deposit was refunded to your card." xml:space="preserve">
+    <value>أُلغي تأكيد حجزك للسيارة {0} من {1} إلى {2}، وأُعيد العربون البالغ {3} إلى بطاقتك.</value>
+  </data>
+  <data name="The confirmation of your booking for the {0} from {1} to {2} was cancelled." xml:space="preserve">
+    <value>أُلغي تأكيد حجزك للسيارة {0} من {1} إلى {2}.</value>
+  </data>
+  <data name="The {0} you booked from {1} to {2} has been sold, so your booking was cancelled and your {3} deposit was returned to your card. Please choose another car to rent." xml:space="preserve">
+    <value>السيارة {0} التي حجزتها من {1} إلى {2} قد بيعت، لذلك أُلغي حجزك وأُعيد العربون البالغ {3} إلى بطاقتك. يرجى اختيار سيارة أخرى للإيجار.</value>
+  </data>
+  <data name="Your booking for the {0} was sent and a {1} deposit is held on your card. It is only charged if the booking is confirmed." xml:space="preserve">
+    <value>تم إرسال حجزك للسيارة {0} وحجز عربون قدره {1} على بطاقتك. لن يُخصم المبلغ إلا إذا تم تأكيد الحجز.</value>
+  </data>
+  <data name="Your booking was cancelled and the {0} deposit hold was released." xml:space="preserve">
+    <value>تم إلغاء حجزك وفك حجز العربون البالغ {0}.</value>
+  </data>
+  <data name="This booking was made before online payment existed, so it has no receipt." xml:space="preserve">
+    <value>أُنشئ هذا الحجز قبل إضافة الدفع الإلكتروني، لذلك لا يوجد له إيصال.</value>
+  </data>
+  <data name="Rental total" xml:space="preserve">
+    <value>إجمالي الإيجار</value>
+  </data>
+  <data name="Paid at pick-up" xml:space="preserve">
+    <value>يُدفع عند الاستلام</value>
+  </data>
+  <data name="These dates are taken. The car is free again on the return day of each booking, so you can book from that day." xml:space="preserve">
+    <value>هذه التواريخ محجوزة. تصبح السيارة متاحة من جديد في يوم إرجاعها لكل حجز، فيمكنك الحجز اعتباراً من ذلك اليوم.</value>
+  </data>
+  <data name="Hold the deposit and book" xml:space="preserve">
+    <value>احجز العربون وأكّد الحجز</value>
+  </data>
+  <data name="The deposit is only held on your card now. It is charged when we confirm the booking, and you pay the rest at pick-up." xml:space="preserve">
+    <value>يُحجز العربون على بطاقتك الآن فقط، ويُخصم عند تأكيد الحجز، وتدفع الباقي عند الاستلام.</value>
+  </data>
+  <data name="Cancel this booking? The deposit hold on your card will be released." xml:space="preserve">
+    <value>هل تريد إلغاء هذا الحجز؟ سيُفك حجز العربون عن بطاقتك.</value>
+  </data>
+  <data name="&lt;strong&gt;Confirming&lt;/strong&gt; a booking charges its 10% deposit; &lt;strong&gt;declining&lt;/strong&gt; releases the hold; &lt;strong&gt;cancelling a confirmation&lt;/strong&gt; refunds it. When the customer picks up the car and pays the rest, press &lt;strong&gt;Car picked up&lt;/strong&gt;: this is final. The car stays on the website, and its booked dates can't be booked again." xml:space="preserve">
+    <value>&lt;strong&gt;تأكيد&lt;/strong&gt; الحجز يخصم العربون (10%)، و&lt;strong&gt;الرفض&lt;/strong&gt; يفك حجزه، و&lt;strong&gt;إلغاء التأكيد&lt;/strong&gt; يعيده للزبون. وعندما يستلم الزبون السيارة ويدفع الباقي اضغط &lt;strong&gt;تم الاستلام&lt;/strong&gt;: وهذه خطوة نهائية. تبقى السيارة معروضة في الموقع، ولا يمكن حجز تواريخها المحجوزة مرة أخرى.</value>
+  </data>
+  <data name="Confirm this booking? The deposit will be charged." xml:space="preserve">
+    <value>هل تريد تأكيد هذا الحجز؟ سيُخصم العربون.</value>
+  </data>
+  <data name="Decline this booking? The deposit hold will be released." xml:space="preserve">
+    <value>هل تريد رفض هذا الحجز؟ سيُفك حجز العربون.</value>
+  </data>
+  <data name="Mark the car as picked up? Do this only when the customer has received the car and paid the rest. This is final and can't be cancelled." xml:space="preserve">
+    <value>هل استلم الزبون السيارة؟ افعل ذلك فقط بعد أن يستلم الزبون السيارة ويدفع باقي المبلغ. هذه خطوة نهائية ولا يمكن إلغاؤها.</value>
+  </data>
+  <data name="Car picked up" xml:space="preserve">
+    <value>تم الاستلام</value>
+  </data>
+  <data name="Cancel this confirmation? The deposit will be refunded and the dates freed." xml:space="preserve">
+    <value>هل تريد إلغاء التأكيد؟ سيُعاد العربون للزبون وتصبح التواريخ متاحة.</value>
+  </data>
+  <data name="Cancel confirmation" xml:space="preserve">
+    <value>إلغاء التأكيد</value>
+  </data>
+  <data name="Picked up – final" xml:space="preserve">
+    <value>مُستلمة – نهائي</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
 </root>

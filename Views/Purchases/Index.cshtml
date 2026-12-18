@@ -38,13 +38,25 @@
                             @L["Sent {0}", p.CreatedAt.ToLocalTime().LongDate()] <span class="mx-2">·</span>
                             @L["Request #{0}", p.Id]
                         </div>
+                        @if (p.Payment is { } pay)
+                        {
+                            <div class="meta mt-1">
+                                <i class="bi bi-credit-card me-1"></i>@L["Deposit {0}", pay.Amount.Money()]
+                                <span class="badge @pay.Status.BadgeClass() ms-1">@L[pay.Status.Label()]</span>
+                                <span class="mx-1">·</span><bdi>@pay.CardBrand •••• @pay.CardLast4</bdi>
+                            </div>
+                        }
                     </div>
                     <div class="text-end">
                         <div class="small text-muted">@L["Price"]</div>
                         <div class="price">@p.OfferPrice.Money()</div>
+                        @if (p.Payment is not null)
+                        {
+                            <a asp-action="Receipt" asp-route-id="@p.Id" class="btn btn-sm btn-light rounded-pill px-3 mt-2"><i class="bi bi-receipt me-1"></i>@L["Receipt"]</a>
+                        }
                         @if (p.Status == PurchaseStatus.Pending)
                         {
-                            <form asp-action="Withdraw" asp-route-id="@p.Id" method="post" data-confirm="@L["Withdraw this request?"]" class="mt-2">
+                            <form asp-action="Withdraw" asp-route-id="@p.Id" method="post" data-confirm="@(p.Payment is null ? L["Withdraw this request?"] : L["Withdraw this request? The deposit hold on your card will be released."])" class="mt-2">
                                 <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">@L["Withdraw"]</button>
                             </form>
                         }

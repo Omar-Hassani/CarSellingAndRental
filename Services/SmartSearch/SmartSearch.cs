@@ -21,24 +21,27 @@ public record SmartSearchContext(IReadOnlyList<string> Makes, IReadOnlyList<CarN
 
 public record CarName(string Make, string Model);
 
-public class SmartSearchUnavailableException(string message, Exception? inner = null) : Exception(message, inner);
+public class SmartSearchUnavailableException : Exception
+{
+    public SmartSearchUnavailableException(string message, Exception? inner = null) : base(message, inner) { }
+}
 
 public static partial class SmartSearchForm
 {
     public const int MaxTextLength = 300;
 
     private static readonly string[] Fields =
-        ["listing", "make", "model", "body_type", "fuel", "transmission", "min_seats", "min_price", "max_price", "sort"];
-    private static readonly string[] Sorts = ["price_asc", "price_desc", "year", "mileage"];
+        new[] { "listing", "make", "model", "body_type", "fuel", "transmission", "min_seats", "min_price", "max_price", "sort" };
+    private static readonly string[] Sorts = new[] { "price_asc", "price_desc", "year", "mileage" };
 
     // Arabic spellings of the brands, so "تويوتا" can be verified as evidence for Toyota.
     private static readonly Dictionary<string, string[]> MakeAliases = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["Audi"] = ["أودي", "اودي"], ["BMW"] = ["بي ام", "بي إم", "بمو"], ["Chevrolet"] = ["شفروليه", "شيفروليه", "شفر"],
-        ["Ford"] = ["فورد"], ["Honda"] = ["هوندا"], ["Hyundai"] = ["هيونداي", "هونداي"], ["Jeep"] = ["جيب رانجلر", "جيب شيروكي"], // plain "جيب" usually means any SUV
-        ["Kia"] = ["كيا"], ["Land Rover"] = ["لاند روفر", "رنج"], ["Lexus"] = ["لكزس", "ليكزس"], ["Mazda"] = ["مازدا"],
-        ["Mercedes-Benz"] = ["مرسيدس", "مرسيدس بنز", "Mercedes", "Benz"], ["Nissan"] = ["نيسان"], ["Porsche"] = ["بورش"],
-        ["Tesla"] = ["تسلا"], ["Toyota"] = ["تويوتا"], ["Volkswagen"] = ["فولكس", "فولكس فاجن", "VW"],
+        ["Audi"] = new[] { "أودي", "اودي" }, ["BMW"] = new[] { "بي ام", "بي إم", "بمو" }, ["Chevrolet"] = new[] { "شفروليه", "شيفروليه", "شفر" },
+        ["Ford"] = new[] { "فورد" }, ["Honda"] = new[] { "هوندا" }, ["Hyundai"] = new[] { "هيونداي", "هونداي" }, ["Jeep"] = new[] { "جيب رانجلر", "جيب شيروكي" }, // plain "جيب" usually means any SUV
+        ["Kia"] = new[] { "كيا" }, ["Land Rover"] = new[] { "لاند روفر", "رنج" }, ["Lexus"] = new[] { "لكزس", "ليكزس" }, ["Mazda"] = new[] { "مازدا" },
+        ["Mercedes-Benz"] = new[] { "مرسيدس", "مرسيدس بنز", "Mercedes", "Benz" }, ["Nissan"] = new[] { "نيسان" }, ["Porsche"] = new[] { "بورش" },
+        ["Tesla"] = new[] { "تسلا" }, ["Toyota"] = new[] { "تويوتا" }, ["Volkswagen"] = new[] { "فولكس", "فولكس فاجن", "VW" },
     };
 
     private const string Instructions = """
@@ -160,15 +163,15 @@ public static partial class SmartSearchForm
 
     // Words that don't ask for anything specific ("car", "I want", "سيارة"...).
     internal static readonly HashSet<string> GenericWords =
-    [
+    new HashSet<string> {
         "a", "an", "the", "i", "want", "need", "looking", "for", "car", "cars", "vehicle", "auto", "something", "good", "nice", "one", "me", "to", "with",
         "اريد", "ابحث", "عن", "بدي", "ابغى", "سياره", "سيارات", "عربيه", "واحده", "جيده", "لي", "في", "من", "على",
-    ];
+    };
 
     private static bool IsGeneric(string evidence) =>
         Normalize(evidence).Split(' ', StringSplitOptions.RemoveEmptyEntries).All(GenericWords.Contains);
 
-    internal static IEnumerable<string> Names(string make) => MakeAliases.TryGetValue(make, out var aliases) ? [make, .. aliases] : [make];
+    internal static IEnumerable<string> Names(string make) => MakeAliases.TryGetValue(make, out var aliases) ? aliases.Prepend(make) : new[] { make };
 
     private static string? Get(JsonElement item, string name) =>
         item.ValueKind == JsonValueKind.Object && item.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String &&

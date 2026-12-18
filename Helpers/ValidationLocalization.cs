@@ -38,8 +38,15 @@ public class DefaultValidationMessages : IValidationMetadataProvider
 /// Translates the label of properties that have no [Display] attribute (e.g. Email, Password, Make), using the
 /// property name as the key. Properties with [Display(Name = ...)] are already translated by MVC.
 /// </summary>
-public class LocalizedPropertyNames(IStringLocalizer localizer) : IDisplayMetadataProvider
+public class LocalizedPropertyNames : IDisplayMetadataProvider
 {
+    private readonly IStringLocalizer localizer;
+
+    public LocalizedPropertyNames(IStringLocalizer localizer)
+    {
+        this.localizer = localizer;
+    }
+
     public void CreateDisplayMetadata(DisplayMetadataProviderContext context)
     {
         if (context.Key.MetadataKind != ModelMetadataKind.Property) return;
@@ -70,8 +77,15 @@ public static class ValidationLocalization
 }
 
 /// <summary>Identity's account errors (registration, passwords) in the current language.</summary>
-public class LocalizedIdentityErrorDescriber(IStringLocalizer<SharedResource> l) : IdentityErrorDescriber
+public class LocalizedIdentityErrorDescriber : IdentityErrorDescriber
 {
+    private readonly IStringLocalizer<SharedResource> l;
+
+    public LocalizedIdentityErrorDescriber(IStringLocalizer<SharedResource> l)
+    {
+        this.l = l;
+    }
+
     private IdentityError Error(string code, LocalizedString text) => new() { Code = code, Description = text };
 
     public override IdentityError DuplicateEmail(string email) => Error(nameof(DuplicateEmail), l["The email '{0}' is already registered.", email]);

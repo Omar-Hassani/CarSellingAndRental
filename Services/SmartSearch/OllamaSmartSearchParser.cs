@@ -5,9 +5,21 @@ using CarSellingAndRental.Models;
 namespace CarSellingAndRental.Services.SmartSearch;
 
 /// <summary>Smart search with the free local model (Ollama structured output: the reply must match a JSON schema).</summary>
-public class OllamaSmartSearchParser(HttpClient http, IConfiguration config, ILogger<OllamaSmartSearchParser> logger) : ISmartSearchParser
+public class OllamaSmartSearchParser : ISmartSearchParser
 {
-    private readonly string _model = config["Ollama:Model"] ?? "qwen2.5:3b";
+    private readonly HttpClient http;
+    private readonly IConfiguration config;
+    private readonly ILogger<OllamaSmartSearchParser> logger;
+
+    public OllamaSmartSearchParser(HttpClient http, IConfiguration config, ILogger<OllamaSmartSearchParser> logger)
+    {
+        this.http = http;
+        this.config = config;
+        this.logger = logger;
+        _model = config["Ollama:Model"] ?? "qwen2.5:3b";
+    }
+
+    private readonly string _model;
 
     public async Task<CarFilterViewModel> ParseAsync(string text, SmartSearchContext context, CancellationToken ct)
     {
@@ -21,7 +33,7 @@ public class OllamaSmartSearchParser(HttpClient http, IConfiguration config, ILo
                 new JsonObject { ["role"] = "user", ["content"] = text }),
             ["format"] = SmartSearchForm.Schema(),
             // Same context size as the assistant so Ollama doesn't reload the model between the two features.
-            ["options"] = new JsonObject { ["temperature"] = 0, ["num_ctx"] = 8192 },
+            ["options"] = OllamaSettings.Options(config, 0),
         };
 
         HttpResponseMessage response;

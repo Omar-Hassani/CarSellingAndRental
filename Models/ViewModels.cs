@@ -14,6 +14,8 @@ public class CarFilterViewModel
     public decimal? MinPrice { get; set; }
     public decimal? MaxPrice { get; set; }
     public int? MinSeats { get; set; }
+    /// <summary>Color name such as "White" (see CarColors); matches every English/Arabic spelling stored for a car.</summary>
+    public string? Color { get; set; }
     public string Sort { get; set; } = "newest";
     public int Page { get; set; } = 1;
 
@@ -44,7 +46,24 @@ public class CarDetailsViewModel
     public List<Car> SimilarCars { get; set; } = new();
 }
 
-public class RentalCreateViewModel
+/// <summary>The card fields of the 10% deposit, shared by the purchase and booking forms (partial _CardPayment).</summary>
+public class CardPaymentViewModel
+{
+    // Card details for the 10% deposit. They go to the payment gateway only: never saved, logged or sent back to the page.
+    [Required, StringLength(100), Display(Name = "Name on card")]
+    public string CardHolder { get; set; } = string.Empty;
+
+    [Required, StringLength(23), Display(Name = "Card number")]
+    public string CardNumber { get; set; } = string.Empty;
+
+    [Required, RegularExpression(@"^\s*(0?[1-9]|1[0-2])\s*/\s*(\d{2}|\d{4})\s*$", ErrorMessage = "Enter the expiry date as MM/YY."), Display(Name = "Expiry date")]
+    public string Expiry { get; set; } = string.Empty;
+
+    [Required, RegularExpression(@"^\d{3,4}$", ErrorMessage = "The CVC is the 3 or 4 digits on the back of the card."), Display(Name = "CVC")]
+    public string Cvc { get; set; } = string.Empty;
+}
+
+public class RentalCreateViewModel : CardPaymentViewModel
 {
     public int CarId { get; set; }
     public Car? Car { get; set; }
@@ -59,7 +78,7 @@ public class RentalCreateViewModel
     public string? Notes { get; set; }
 }
 
-public class PurchaseCreateViewModel
+public class PurchaseCreateViewModel : CardPaymentViewModel
 {
     public int CarId { get; set; }
     public Car? Car { get; set; }
@@ -152,4 +171,25 @@ public class AdminDashboardViewModel
     public decimal SalesRevenue { get; set; }
     public List<Rental> RecentRentals { get; set; } = new();
     public List<PurchaseRequest> RecentPurchases { get; set; } = new();
+}
+
+/// <summary>The printable deposit receipt, for a purchase request or a rental booking (view Shared/DepositReceipt).</summary>
+public class DepositReceiptViewModel
+{
+    public DepositPayment Payment { get; set; } = null!;
+    /// <summary>"Request #14" or "Booking #7", already translated.</summary>
+    public string Reference { get; set; } = string.Empty;
+    public string StatusText { get; set; } = string.Empty;
+    public string StatusBadge { get; set; } = string.Empty;
+    public string? CustomerName { get; set; }
+    public string? CustomerEmail { get; set; }
+    public string CarTitle { get; set; } = string.Empty;
+    /// <summary>Extra lines such as the rental dates (label, value), already translated.</summary>
+    public List<(string Label, string Value)> ExtraRows { get; set; } = new();
+    public string PriceLabel { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public string RestLabel { get; set; } = string.Empty;
+    /// <summary>The customer's list page this receipt belongs to ("Purchases" or "Rentals") and its title.</summary>
+    public string BackController { get; set; } = string.Empty;
+    public string BackLabel { get; set; } = string.Empty;
 }

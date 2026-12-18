@@ -12,44 +12,44 @@ namespace CarSellingAndRental.Services.SmartSearch;
 public static partial class SmartSearchRules
 {
     private static readonly (ListingType Value, string[] Words)[] Listings =
-    [
-        (ListingType.Rent, ["rent", "rental", "renting", "hire", "per day", "a day", "/day", "weekend", "trip", "vacation", "holiday",
-                            "ايجار", "للايجار", "استئجار", "استيجار", "اجار", "استاجر", "باليوم", "في اليوم", "يوميا", "اسبوع", "رحله", "عطله"]),
-        (ListingType.Sale, ["buy", "buying", "purchase", "for sale", "to own", "شراء", "اشتري", "لشراء", "للبيع", "امتلاك", "تملك"]),
-    ];
+    new[] {
+        (ListingType.Rent, new[] { "rent", "rental", "renting", "hire", "per day", "a day", "/day", "weekend", "trip", "vacation", "holiday",
+                            "ايجار", "للايجار", "استئجار", "استيجار", "اجار", "استاجر", "باليوم", "في اليوم", "يوميا", "اسبوع", "رحله", "عطله" }),
+        (ListingType.Sale, new[] { "buy", "buying", "purchase", "for sale", "to own", "شراء", "اشتري", "لشراء", "للبيع", "امتلاك", "تملك" }),
+    };
 
     private static readonly (BodyType Value, string[] Words)[] Bodies =
-    [
-        (BodyType.SUV, ["suv", "crossover", "4x4", "off-road", "offroad", "دفع رباعي", "جيب", "كروس اوفر"]),
-        (BodyType.Sedan, ["sedan", "saloon", "سيدان", "صالون"]),
-        (BodyType.Hatchback, ["hatchback", "hatch", "هاتشباك", "هاتش باك"]),
-        (BodyType.Coupe, ["coupe", "coupé", "كوبيه", "كوبي"]),
-        (BodyType.Convertible, ["convertible", "cabriolet", "cabrio", "roadster", "مكشوفه", "كشف"]),
-        (BodyType.Pickup, ["pickup", "pick-up", "pick up", "truck", "بيك اب", "بيكاب", "بكب", "وانيت"]),
-        (BodyType.Van, ["van", "minivan", "minibus", "فان", "باص", "ميني باص"]),
-    ];
+    new[] {
+        (BodyType.SUV, new[] { "suv", "crossover", "4x4", "off-road", "offroad", "دفع رباعي", "جيب", "كروس اوفر" }),
+        (BodyType.Sedan, new[] { "sedan", "saloon", "سيدان", "صالون" }),
+        (BodyType.Hatchback, new[] { "hatchback", "hatch", "هاتشباك", "هاتش باك" }),
+        (BodyType.Coupe, new[] { "coupe", "coupé", "كوبيه", "كوبي" }),
+        (BodyType.Convertible, new[] { "convertible", "cabriolet", "cabrio", "roadster", "مكشوفه", "كشف" }),
+        (BodyType.Pickup, new[] { "pickup", "pick-up", "pick up", "truck", "بيك اب", "بيكاب", "بكب", "وانيت" }),
+        (BodyType.Van, new[] { "van", "minivan", "minibus", "فان", "باص", "ميني باص" }),
+    };
 
     private static readonly (FuelType Value, string[] Words)[] Fuels =
-    [
-        (FuelType.Electric, ["electric", "ev", "كهربائيه", "كهربائي", "كهرباء"]),
-        (FuelType.Hybrid, ["hybrid", "هايبرد", "هايبريد", "هجين"]),
-        (FuelType.Diesel, ["diesel", "ديزل", "مازوت"]),
-        (FuelType.Petrol, ["petrol", "gasoline", "gas", "بنزين"]),
-    ];
+    new[] {
+        (FuelType.Electric, new[] { "electric", "ev", "كهربائيه", "كهربائي", "كهرباء" }),
+        (FuelType.Hybrid, new[] { "hybrid", "هايبرد", "هايبريد", "هجين" }),
+        (FuelType.Diesel, new[] { "diesel", "ديزل", "مازوت" }),
+        (FuelType.Petrol, new[] { "petrol", "gasoline", "gas", "بنزين" }),
+    };
 
     private static readonly (TransmissionType Value, string[] Words)[] Gearboxes =
-    [
-        (TransmissionType.Automatic, ["automatic", "auto", "اوتوماتيك", "اتوماتيك", "اوتوماتيكي", "اتوماتيكي", "جير اوتو"]),
-        (TransmissionType.Manual, ["manual", "stick shift", "stick", "يدوي", "جير عادي", "قير عادي"]),
-    ];
+    new[] {
+        (TransmissionType.Automatic, new[] { "automatic", "auto", "اوتوماتيك", "اتوماتيك", "اوتوماتيكي", "اتوماتيكي", "جير اوتو" }),
+        (TransmissionType.Manual, new[] { "manual", "stick shift", "stick", "يدوي", "جير عادي", "قير عادي" }),
+    };
 
     private static readonly (string Value, string[] Words)[] SortWords =
-    [
-        ("price_asc", ["cheap", "cheapest", "budget", "affordable", "economical", "economy", "low cost", "رخيص", "رخيصه", "ارخص", "اقتصادي", "اقتصاديه", "بسعر مناسب"]),
-        ("price_desc", ["luxury", "luxurious", "premium", "expensive", "high end", "فاخره", "فاخر", "فخمه", "فخم", "غاليه"]),
-        ("mileage", ["low mileage", "low km", "ممشى قليل", "مشي قليل", "كيلومترات قليله"]),
-        ("year", ["newest", "latest", "new model", "brand new", "recent", "حديثه", "حديث", "جديده", "موديل جديد"]),
-    ];
+    new[] {
+        ("price_asc", new[] { "cheap", "cheapest", "budget", "affordable", "economical", "economy", "low cost", "رخيص", "رخيصه", "ارخص", "اقتصادي", "اقتصاديه", "بسعر مناسب" }),
+        ("price_desc", new[] { "luxury", "luxurious", "premium", "expensive", "high end", "فاخره", "فاخر", "فخمه", "فخم", "غاليه" }),
+        ("mileage", new[] { "low mileage", "low km", "ممشى قليل", "مشي قليل", "كيلومترات قليله" }),
+        ("year", new[] { "newest", "latest", "new model", "brand new", "recent", "حديثه", "حديث", "جديده", "موديل جديد" }),
+    };
 
     /// <summary>Fills the filters that can be recognised with certainty from known words.</summary>
     public static CarFilterViewModel Extract(string text, SmartSearchContext context)
@@ -61,6 +61,7 @@ public static partial class SmartSearchRules
         result.Body = First(s, Bodies);
         result.Fuel = First(s, Fuels);
         result.Transmission = First(s, Gearboxes);
+        result.Color = CarColors.Find(s);
         result.Sort = SortWords.FirstOrDefault(x => x.Words.Any(w => Has(s, w))).Value ?? "newest";
 
         // A model name also tells us the brand. "Land Cruiser" matches "Land Cruiser 300" (longest written prefix wins),
@@ -116,16 +117,18 @@ public static partial class SmartSearchRules
         var phrases = Listings.SelectMany(x => x.Words)
             .Concat(Bodies.SelectMany(x => x.Words)).Concat(Fuels.SelectMany(x => x.Words))
             .Concat(Gearboxes.SelectMany(x => x.Words)).Concat(SortWords.SelectMany(x => x.Words))
-            .Concat(["family", "big", "large", "عائلي", "عائليه", "عائله", "كبيره", "كبير", "seats", "people", "مقاعد", "ركاب",
-                     "under", "below", "over", "less", "more", "than", "dollars", "usd", "اقل", "باقل", "اكثر", "دولار", "الف"]);
+            .Concat(new[] { "family", "big", "large", "عائلي", "عائليه", "عائله", "كبيره", "كبير", "seats", "people", "مقاعد", "ركاب",
+                     "under", "below", "over", "less", "more", "than", "dollars", "usd", "اقل", "باقل", "اكثر", "دولار", "الف",
+                     "color", "colour", "لون", "لونها", "باللون" })
+            .Concat(CarColors.AllWords);
         return phrases.SelectMany(p => SmartSearchForm.Normalize(p).Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToHashSet();
     });
 
-    private static readonly string[] CarWords = ["car", "cars", "vehicle", "vehicles", "سياره", "سيارات", "عربيه"];
+    private static readonly string[] CarWords = new[] { "car", "cars", "vehicle", "vehicles", "سياره", "سيارات", "عربيه" };
 
     // Requests that mention cars but aren't about shopping for one ("write a poem about a car").
     private static readonly string[] TaskWords =
-        ["poem", "story", "joke", "song", "essay", "code", "homework", "translate", "قصيده", "شعر", "قصه", "نكته", "اغنيه", "مقال", "ترجم", "كود", "واجب"];
+        new[] { "poem", "story", "joke", "song", "essay", "code", "homework", "translate", "قصيده", "شعر", "قصه", "نكته", "اغنيه", "مقال", "ترجم", "كود", "واجب" };
 
     /// <summary>
     /// True for messages that are clearly about finding a car ("ما هي أرخص سيارة للإيجار؟"). The assistant accepts them

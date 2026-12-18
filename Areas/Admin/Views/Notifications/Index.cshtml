@@ -1,0 +1,8 @@
+@model List<Notification>
+@{
+    ViewData["Title"] = L["Notifications"].Value;
+    ViewData["NotifArea"] = "Admin";
+}
+<div class="panel p-4" style="max-width: 860px">
+    <partial name="_NotificationList" model="Model" />
+</div>

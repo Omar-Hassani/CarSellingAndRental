@@ -1,5 +1,6 @@
 using CarSellingAndRental.Data;
 using CarSellingAndRental.Models;
+using CarSellingAndRental.Services.Purchases;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
@@ -9,18 +10,20 @@ namespace CarSellingAndRental.Areas.Admin.Controllers;
 public class CarsController : AdminControllerBase
 {
     // .jfif is a JPEG file with another name (Windows often saves downloaded photos this way).
-    private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".jfif", ".png", ".webp", ".gif"];
+    private static readonly string[] AllowedImageExtensions = new[] { ".jpg", ".jpeg", ".jfif", ".png", ".webp", ".gif" };
     private const long MaxImageBytes = 5 * 1024 * 1024;
 
     private readonly ApplicationDbContext _db;
     private readonly IWebHostEnvironment _env;
     private readonly IStringLocalizer<SharedResource> _l;
+    private readonly PurchaseWorkflow _purchases;
 
-    public CarsController(ApplicationDbContext db, IWebHostEnvironment env, IStringLocalizer<SharedResource> localizer)
+    public CarsController(ApplicationDbContext db, IWebHostEnvironment env, IStringLocalizer<SharedResource> localizer, PurchaseWorkflow purchases)
     {
         _db = db;
         _env = env;
         _l = localizer;
+        _purchases = purchases;
     }
 
     public async Task<IActionResult> Index(string? q)
@@ -71,6 +74,9 @@ public class CarsController : AdminControllerBase
         if (car is null) return NotFound();
 
         ValidateCar(model);
+        // A sold car stays off the website: the "visible" switch can't bring it back.
+        if (model.Car.IsAvailable && await _purchases.FindSaleAsync(id) is { } sale)
+            ModelState.AddModelError(string.Empty, _l[PurchaseWorkflow.SaleBlocksShowingKey(sale), car.Title].Value);
         if (!ModelState.IsValid)
         {
             model.Car.Id = id;
@@ -130,6 +136,11 @@ public class CarsController : AdminControllerBase
         var car = await _db.Cars.FindAsync(id);
         if (car is null) return NotFound();
 
+        if (!car.IsAvailable && await _purchases.FindSaleAsync(id) is { } sale)
+        {
+            TempData["Error"] = _l[PurchaseWorkflow.SaleBlocksShowingKey(sale), car.Title].Value;
+            return RedirectToAction(nameof(Index));
+        }
         car.IsAvailable = !car.IsAvailable;
         await _db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));

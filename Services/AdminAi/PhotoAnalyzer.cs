@@ -21,7 +21,7 @@ public static class PhotoRules
     public const int MaxImageBytes = 5 * 1024 * 1024;
 
     public static readonly string[] Colors =
-        ["White", "Black", "Silver", "Grey", "Blue", "Red", "Green", "Yellow", "Orange", "Brown", "Beige", "Gold", "Purple"];
+        new[] { "White", "Black", "Silver", "Grey", "Blue", "Red", "Green", "Yellow", "Orange", "Brown", "Beige", "Gold", "Purple" };
 
     public const string Prompt = """
         Look at this photo for a car-selling website and identify the vehicle.
@@ -46,10 +46,10 @@ public static class PhotoRules
             ["model"] = new JsonObject { ["type"] = "string" },
             ["year"] = new JsonObject { ["type"] = "integer" },
             ["body_type"] = Enum(System.Enum.GetNames<BodyType>()),
-            ["fuel"] = Enum(["Electric", "unknown"]),
+            ["fuel"] = Enum(new[] { "Electric", "unknown" }),
             ["seats"] = new JsonObject { ["type"] = "integer" },
             ["color"] = Enum(Colors),
-            ["confidence"] = Enum(["high", "medium", "low"]),
+            ["confidence"] = Enum(new[] { "high", "medium", "low" }),
         };
         return new JsonObject
         {
@@ -102,9 +102,9 @@ public static class PhotoRules
             confidence == "low" ? "The car wasn't recognised with certainty; only the general details were filled in." : null);
     }
 
-    private static readonly string[] ElectricBrands = ["Tesla", "Polestar", "Rivian", "Lucid", "BYD"];
+    private static readonly string[] ElectricBrands = new[] { "Tesla", "Polestar", "Rivian", "Lucid", "BYD" };
     private static readonly string[] ElectricModels =
-        ["Taycan", "Leaf", "Ariya", "Ioniq", "EV6", "EV9", "e-tron", "ID.3", "ID.4", "ID.Buzz", "i3", "i4", "i7", "iX", "EQA", "EQB", "EQC", "EQE", "EQS", "Bolt", "Mach-E", "Lightning", "bZ4X", "Zoe", "Kona Electric"];
+        new[] { "Taycan", "Leaf", "Ariya", "Ioniq", "EV6", "EV9", "e-tron", "ID.3", "ID.4", "ID.Buzz", "i3", "i4", "i7", "iX", "EQA", "EQB", "EQC", "EQE", "EQS", "Bolt", "Mach-E", "Lightning", "bZ4X", "Zoe", "Kona Electric" };
 
     private static bool IsKnownElectric(string? make, string? model) =>
         (make is not null && ElectricBrands.Contains(make, StringComparer.OrdinalIgnoreCase)) ||
