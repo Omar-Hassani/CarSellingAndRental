@@ -1,42 +1,15 @@
 @model CarSellingAndRental.ViewComponents.NotificationBellModel
-@using CarSellingAndRental.Services.Notifications
 @{
     var area = Model.ForAdmins ? "Admin" : "";
-    var returnUrl = Context.Request.Path + Context.Request.QueryString;
 }
-<div class="dropdown notif-bell">
-    <button class="btn notif-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"
-            aria-label="@(Model.Unread > 0 ? L["{0} unread notifications", Model.Unread] : L["Notifications"])">
+@* The bell opens the full notifications page; the badge shows how many are unread. *@
+<div class="notif-bell">
+    <a class="btn notif-btn" asp-area="@area" asp-controller="Notifications" asp-action="Index"
+       title="@L["Notifications"]" aria-label="@(Model.Unread > 0 ? L["{0} unread notifications", Model.Unread] : L["Notifications"])">
         <i class="bi @(Model.Unread > 0 ? "bi-bell-fill" : "bi-bell")"></i>
         @if (Model.Unread > 0)
         {
             <span class="notif-count">@(Model.Unread > 9 ? "9+" : Model.Unread.ToString())</span>
         }
-    </button>
-    <div class="dropdown-menu dropdown-menu-end shadow border-0 notif-menu">
-        <div class="notif-head">
-            <strong>@L["Notifications"]</strong>
-            @if (Model.Unread > 0)
-            {
-                <form asp-area="@area" asp-controller="Notifications" asp-action="MarkAllRead" asp-route-returnUrl="@returnUrl" method="post">
-                    <button type="submit" class="btn btn-link btn-sm p-0">@L["Mark all as read"]</button>
-                </form>
-            }
-        </div>
-        @if (!Model.Latest.Any())
-        {
-            <div class="notif-empty"><i class="bi bi-bell-slash"></i>@L["No notifications yet."]</div>
-        }
-        @foreach (var n in Model.Latest)
-        {
-            <a class="notif-item @(n.IsRead ? "" : "unread")" asp-area="@area" asp-controller="Notifications" asp-action="Open" asp-route-id="@n.Id">
-                <i class="bi @n.Icon"></i>
-                <span>
-                    <span class="notif-text">@NotificationService.Render(L, n)</span>
-                    <span class="notif-time">@n.CreatedAt.ToLocalTime().LongDate() · @n.CreatedAt.ToLocalTime().ToString("HH:mm")</span>
-                </span>
-            </a>
-        }
-        <a class="notif-all" asp-area="@area" asp-controller="Notifications" asp-action="Index">@L["See all notifications"]</a>
-    </div>
+    </a>
 </div>
